@@ -1,6 +1,16 @@
 All answers are in JSON format
 
-It consists of required field `success` that states the result of operation, and could be either true or false. Another fields are different for different commands
+It consists of required field `success` that states the result of operation, and could be either true or false. Another fields are different for different commands.
+
+If there is an error, it's text representation will be available in error field:
+```
+{
+    "success": false,
+    "nodeTimestamp": 37489382,
+    "error": "Account is already a delegate"
+}
+```
+
 
 # Account commands
 ## new
