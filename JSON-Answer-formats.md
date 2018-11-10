@@ -2,8 +2,8 @@ All answers are in JSON format
 
 It consists of required field `success` that states the result of operation, and could be either true or false. Another fields are different for different commands
 
-#Account commands
-##new
+# Account commands
+## new
 Result of `account new` command. 
 It returns account field, with address/publicKey/privateKey/passPhrase parameters. 
 **Important:** Do not share passphrase and privateKey with any one. Also you should backup this data to be available to access that account later. 
