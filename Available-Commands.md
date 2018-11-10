@@ -24,6 +24,47 @@ adm: account new
 }
 ```
 
+# Delegate
+Delegate relating commands
+
+## new
+### Description
+To register user as delegate you can use `delegate new` command. 
+If  registers new ADAMANT delegate, if user has enough tokens on account. Return data is in [[JSON format|JSON-Answer-formats#new-1]].
+
+### Command Format
+``` delegate new <name> ```
+Name is delegate name you want to register with. It must be unique. It should not be similar to ADAMANT address. Delegate name can only contain alphanumeric characters with the exception of !@$&_.
+
+Current fee for registering as delegate is 3000 ADM.
+
+### Example
+```
+adm: delegate new "tkf"
+{
+    "success": true,
+    "nodeTimestamp": 37489091,
+    "transaction": {
+        "type": 2,
+        "amount": 0,
+        "timestamp": 37489091,
+        "asset": {
+            "delegate": {
+                "username": "tkf",
+                "publicKey": "ae1cf99ade40ba4b94c8408ad440754e037b1837da256549d9b878629af23150"
+            }
+        },
+        "senderPublicKey": "ae1cf99ade40ba4b94c8408ad440754e037b1837da256549d9b878629af23150",
+        "senderId": "U2509016256839651561",
+        "signature": "fe0b4747c698f9c01abd1680bb5087b8247719c20ec48522b16bc88ab54bf1f7871f2dc21cc5d8060fb10cc0ce520f43fa9e92bfc356449dbe9a9c7ca69ca604",
+        "id": "6132068325824063462",
+        "fee": 300000000000,
+        "relays": 1,
+        "receivedAt": "2018-11-10T14:38:11.224Z"
+    }
+}
+```
+
 # Send
 ## tokens
 ### Description
