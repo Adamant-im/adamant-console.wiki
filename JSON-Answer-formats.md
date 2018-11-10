@@ -33,3 +33,33 @@ It returns transactionId field, with id of the transaction, to get more informat
     "transactionId": "18412470054836757895"
 }
 ``` 
+
+# delegate commands
+## new
+Result of [[delegate new|Available-Commands#new-1]] command. 
+
+It returns [[transaction|Transaction format]] object. Delegate data is available in asset field
+```
+{
+    "success": true,
+    "nodeTimestamp": 37489091,
+    "transaction": {
+        "type": 2,
+        "amount": 0,
+        "timestamp": 37489091,
+        "asset": {
+            "delegate": {
+                "username": "tkf",
+                "publicKey": "ae1cf99ade40ba4b94c8408ad440754e037b1837da256549d9b878629af23150"
+            }
+        },
+        "senderPublicKey": "ae1cf99ade40ba4b94c8408ad440754e037b1837da256549d9b878629af23150",
+        "senderId": "U2509016256839651561",
+        "signature": "fe0b4747c698f9c01abd1680bb5087b8247719c20ec48522b16bc88ab54bf1f7871f2dc21cc5d8060fb10cc0ce520f43fa9e92bfc356449dbe9a9c7ca69ca604",
+        "id": "6132068325824063462",
+        "fee": 300000000000,
+        "relays": 1,
+        "receivedAt": "2018-11-10T14:38:11.224Z"
+    }
+}
+``` 
