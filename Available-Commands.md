@@ -1,3 +1,20 @@
+# Table of contents: 
+- [Account](#account)
+	- [new](#new)
+		- [Description](#description)
+		- [Command Format](#command-format)
+		- [Example](#example)
+- [Delegate](#delegate)
+	- [new](#new-1)
+		- [Description](#description-1)
+		- [Command Format](#command-format-1)
+		- [Example](#example-1)
+- [Send](#send)
+	- [tokens](#tokens)
+		- [Description](#description-2)
+		- [Command Format](#command-format-2)
+		- [Example](#example-2)
+
 
 # Account
 Account commands list actions regarding accounts.
