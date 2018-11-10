@@ -4,8 +4,10 @@ It consists of required field `success` that states the result of operation, and
 
 # Account commands
 ## new
-Result of `account new` command. 
+Result of [[account new|Available-Commands#new]] command. 
+
 It returns account field, with address/publicKey/privateKey/passPhrase parameters. 
+
 **Important:** Do not share passphrase and privateKey with any one. Also you should backup this data to be available to access that account later. 
 ```
 {
@@ -18,3 +20,16 @@ It returns account field, with address/publicKey/privateKey/passPhrase parameter
     }
 }
 ```
+
+# send commands
+## tokens
+Result of [[send tokens|Available-Commands#tokens]] command. 
+
+It returns transactionId field, with id of the transaction, to get more information about this transaction, you can use get transaction command. 
+```
+{
+    "success": true,
+    "nodeTimestamp": 37486967,
+    "transactionId": "18412470054836757895"
+}
+``` 
