@@ -23,3 +23,26 @@ adm: account new
     }
 }
 ```
+
+# Send
+## tokens
+### Description
+To send tokens you can use *send tokens* command
+**Important: ** You need to [[provide account data|Providing sensitive data]]
+### Command Format
+
+``` send tokens <address> <amount> ```
+
+Address must be an address in ADAMANT network.  
+Amount can be written in two ways. If you add ADM in amount, it will transfer needed amount of ADM tokens.
+If you omit it, tool will expect you to provide it with integer amount of tokens to transfer (ADM * 100000000) 
+
+### Example
+```
+adm: send tokens U15531909278942872097 1ADM
+{
+    "success": true,
+    "nodeTimestamp": 37486967,
+    "transactionId": "18412470054836757895"
+}
+```
