@@ -47,7 +47,7 @@ Delegate relating commands
 ## new
 ### Description
 To register user as delegate you can use `delegate new` command. 
-If  registers new ADAMANT delegate, if user has enough tokens on account. Return data is in [[JSON format|JSON-Answer-formats#new-1]].
+It  registers new ADAMANT delegate, if user has enough tokens on account. Return data is in [[JSON format|JSON-Answer-formats#new-1]].
 
 ### Command Format
 ``` delegate new <name> ```
@@ -86,7 +86,8 @@ adm: delegate new "tkf"
 ## tokens
 ### Description
 To send tokens you can use *send tokens* command
-**Important: ** You need to [[provide account data|Providing sensitive data]]
+
+***Important:*** You need to [[provide account data|Providing sensitive data]]
 ### Command Format
 
 ``` send tokens <address> <amount> ```
