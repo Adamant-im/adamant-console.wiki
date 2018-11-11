@@ -4,7 +4,7 @@ This page describes the various options you have for passing sensitive inputs to
 # Passphrases
 ## Using config files
 
-There is passPhrase field in [config file|Configuration File]. If no other data is provided, commands will use data specified in configuration file. 
+There is passPhrase field in [[config file|Configuration File]]. If no other data is provided, commands will use data specified in configuration file. 
 
 
 ## Passing data through command option
