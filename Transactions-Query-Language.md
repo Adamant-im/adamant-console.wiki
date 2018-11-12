@@ -2,7 +2,7 @@ Transactions Queries are consist of multiple pairs of keys values, with , as sep
 
 All parameters join by "OR" by default, to join with "AND" specify AND: in front of the parameter.
 
-Available parameters:
+## Available parameters:
 * `blockId`: Block id of transaction. (String)
 
 **Example**: `blockId=7917597195203393333` will show transactions from block 7917597195203393333
@@ -25,7 +25,7 @@ Available parameters:
 **Example**: `type=0` will show transactions with type 0 (transfer tokens transactions)
 
 
-Available options:
+## Available options:
 
 * `limit`: Limit of transaction to send in response. Default is 20. (Number)
 * `offset`: Offset to load. (Integer number)
@@ -33,7 +33,7 @@ Available options:
 Example: orderBy=timestamp:desc (String)
 
 
-Complex query examples:
+## Complex query examples:
 
 `inId=U15423595369615486571, type=0, limit=1, orderBy=timestamp:desc` - will show 1 last transfer tokens transaction where appear U15423595369615486571
 
