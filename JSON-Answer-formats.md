@@ -80,7 +80,7 @@ Result of [[get block|Available-Commands#block]] command.
 ```
 
 ## delegate
-Result of [[get delegate|Available-Commands#delegate]] command. 
+Result of [[get delegate|Available-Commands#delegate-1]] command. 
 ```
 {
     "success": true,
