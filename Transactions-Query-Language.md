@@ -38,3 +38,5 @@ Example: orderBy=timestamp:desc (String)
 `inId=U15423595369615486571, type=0, limit=1, orderBy=timestamp:desc` - will show 1 last transfer tokens transaction where appear U15423595369615486571
 
 `blockId=7917597195203393333, and:recipientId=U18322695495053155871, orderBy=timestamp:asc` - will show all transactions from block 7917597195203393333 that has U18322695495053155871 as recipient
+
+`recipientId=U18322695495053155871, orderBy=timestamp:desc, limit=100` - last 100 transactions where recipient is U18322695495053155871
