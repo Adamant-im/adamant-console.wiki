@@ -82,6 +82,19 @@ adm: delegate new "tkf"
 }
 ```
 
+# Get
+## address
+### Description
+
+## block
+
+## delegate
+## transaction
+## transactions
+## state
+
+
+
 # Send
 ## tokens
 ### Description
