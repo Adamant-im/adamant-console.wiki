@@ -108,7 +108,7 @@ get command provide easy ability to fetch data from the network, it has followin
 
 ## address
 ### Description
-This command returns information about ADAMANT network address, information returned consist of balance and publicKey. Return data is in [JSON format|JSON Format#].
+This command returns information about ADAMANT network address, information returned consist of balance and publicKey. Return data is in [[JSON format|JSON Format#address]].
 
 ### Command Format
 ``` get address <address> ```
@@ -135,7 +135,7 @@ adm: get address U15531909278942872097
 ```
 ## block
 ### Description
-Returns block informations, contains information about forget, timestamp, signatures, and other fields. See [JSON format|JSON Format#] description.
+Returns block informations, contains information about forget, timestamp, signatures, and other fields. See [[JSON format|JSON Format#block]] description.
 
 ### Command Format
 
@@ -171,7 +171,7 @@ adm: get block 7917597195203393333
 
 ## delegate
 ### Description
-Returns information about delegate and it's productivity. Return data is in [JSON format|JSON Format#].
+Returns information about delegate and it's productivity. Return data is in [[JSON format|JSON Format#delegate]].
 ### Command Format
 
 ``` get delegate <delegate name> ```
@@ -200,7 +200,7 @@ adm: get delegate bash
 ```
 ## transaction
 ### Description
-Provide information about specific transaction. Return data is in [[JSON format|JSON Format#]].
+Provide information about specific transaction. Return data is in [[JSON format|JSON Format#transaction]].
 ### Command Format
 
 ``` get transaction <transaction id> ```
@@ -233,7 +233,7 @@ adm: get transaction 12810335978558620573
 ```
 ## transactions
 ### Description
-Give ability to perform [[complex queries|Transactions Query Language]] to transactions store. Returns transaction array in [[JSON format|JSON Format#]].
+Give ability to perform [[complex queries|Transactions Query Language]] to transactions store. Returns transaction array in [[JSON format|JSON Format#transactions]].
 
 ### Command Format
 
