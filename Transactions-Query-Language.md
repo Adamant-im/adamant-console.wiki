@@ -6,25 +6,25 @@ All parameters are joined with "OR" by default. To join with "AND" specify `AND:
 
 * `blockId`: Block id of transaction (String)
 
-**Example**: `blockId=7917597195203393333` will show transactions from block 7917597195203393333
+Example: `blockId=7917597195203393333` will show transactions from block 7917597195203393333
 
-* `senderId`: Sender address of transaction. (String)
+* `senderId`: Sender address (String)
 
-**Example**: `senderId=U15423595369615486571` will show transactions sent from address U15423595369615486571
+Example: `senderId=U15423595369615486571` will show transactions sent from address U15423595369615486571
 
-* `recipientId`: Recipient of transaction. (String)
+* `recipientId`: Recipient address (String)
 
-**Example**: `recipientId=U18322695495053155871` will show transactions that are sent to address U18322695495053155871
+Example: `recipientId=U18322695495053155871` will show transactions sent to address U18322695495053155871
 
+* `inId`: Recipient or sender address (String)
 
-* `inId`: Recipient or sender address of transaction. (String)
-
-**Example**: `inId=U15423595369615486571` will show transactions from or to address U15423595369615486571
+Example: `inId=U15423595369615486571` will show transactions from or to address U15423595369615486571
 
 * `type`: Transaction type (Number)
 
-**Example**: `type=0` will show transactions with type 0 (transfer tokens transactions)
+Example: `type=0` will show transactions with type 0 only (token transfers transactions).
 
+If `type` is not set, query will choose all types of transactions. You can learn more about ADAMANT transaction types in [APIs](https://aips.adamant.im/all).
 
 ## Available options:
 
