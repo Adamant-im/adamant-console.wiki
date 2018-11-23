@@ -13,8 +13,11 @@ Then, to exit Adamant-console, press Ctrl+C twice.
 If you run Adamant-console with parameters, it will make choosen action and exit.
 
 ```
-adm account new #will execute help command and exit
+adm account new #will create new ADAMANT account and exit
 ```
 
+# Choosing ADAMANT account to interact with
 
-All commands are issued from the default account.
+If command needs an account to run, f. e. `send tokens`, the account can be set in two ways, by editing [config file](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration), or by placing `--passPhrase` command parameter.
+
+Note, that `--passPhrase` command parameter has more priority, than `passPhrase` parameter in config.
