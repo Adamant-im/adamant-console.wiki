@@ -48,6 +48,8 @@ Config file name (config.json) can be overwritten using **ADM_CONFIG_FILENAME** 
 
 Default config file name location (~/.adm) can be overwritten using **ADM_CONFIG_PATH** environment variable.
 
+**Important!** By default, `network` parameter set to `testnet`. If you want to work with mainnet, set the value to `mainnet`. 
+
 Current ADAMANT account (wallet) to interact with is the one with `passPhrase` parameter in config.
 
 Note, that `--passPhrase` command parameter has more priority, than `passPhrase` parameter in config.
