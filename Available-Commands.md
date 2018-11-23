@@ -212,11 +212,16 @@ Returns information about delegate and it's productivity. Return data is in [[JS
 ### Command Format
 
 ``` get delegate <delegate name> ```
-Where delegate name, is registered delegate name in ADAMANT network.
+
+Where `delegate name` is registered delegate name in ADAMANT network.
 
 ### Example
 ```
-adm: get delegate bash
+adm get delegate bash
+```
+
+Answer example:
+```
 {
     "success": true,
     "nodeTimestamp": 37657752,
@@ -235,17 +240,23 @@ adm: get delegate bash
     }
 }
 ```
+
 ## transaction
 ### Description
-Provide information about specific transaction. Return data is in [[JSON format|JSON-Answer-formats#transaction]].
+Provides information about specific transaction. Return data is in [[JSON format|JSON-Answer-formats#transaction]].
 ### Command Format
 
 ``` get transaction <transaction id> ```
-Where transaction id is unique number identifying transaction in ADAMANT network. 
+
+Where `transaction id` is unique number, identifying transaction in ADAMANT network. 
 
 ### Example
 ```
-adm: get transaction 12810335978558620573
+adm get transaction 12810335978558620573
+```
+
+Answer example:
+```
 {
     "success": true,
     "nodeTimestamp": 37658456,
@@ -268,19 +279,25 @@ adm: get transaction 12810335978558620573
     }
 }
 ```
+
 ## transactions
 ### Description
-Give ability to perform [[complex queries|Transactions Query Language]] to transactions store. Returns transaction array in [[JSON format|JSON-Answer-formats#transactions]].
+Gives you ability to perform [[complex queries|Transactions Query Language]] to transactions store. Returns transaction array in [[JSON format|JSON-Answer-formats#transactions]].
 
 ### Command Format
 
 ``` get  transactions <query> ```
-Query must be set of conditions and operators that are describing desired transactions. They must follow [[this rules|Transactions Query Language]]
+
+Query must be set of conditions and operators to choose transactions you need. They must follow [[rules|Transactions Query Language]].
 
 ### Example
 
 ```
 get transactions "inId=U3496974446819433410, and:type=0"
+```
+
+Answer example:
+```
 {
     "success": true,
     "nodeTimestamp": 37658691,
@@ -307,13 +324,11 @@ get transactions "inId=U3496974446819433410, and:type=0"
 }
 ```
 
-
 # Send
 ## tokens
 ### Description
-To send tokens you can use *send tokens* command
+To send tokens from account, you can use `send tokens` command.
 
-***Important:*** You need to [[provide account data|Providing sensitive data]]
 ### Command Format
 
 ``` send tokens <address> <amount> ```
