@@ -1,6 +1,7 @@
-Welcome to the adamant-console wiki!
+Welcome to the Adamant-console Wiki!
+See [general description](https://github.com/Adamant-im/adamant-console/) of this tool.
 
-* [[Installation and Configuration]]
-* [[Running Commands in Adamant-console]]
-* [[Available Commands]]
+* [[Installation and configuration]]
+* [[Running commands in Adamant-console]]
+* [[Available commands]]
 * [[JSON Answer formats]]
