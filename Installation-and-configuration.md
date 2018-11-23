@@ -40,9 +40,9 @@ Config is in JSON format.
 System searches for custom config file in these locations (order priority): 
 `~/.adm/config.json`, `./config.json`.
 
-If no config is found, config.default.json is taken.
+If no config is found, `config.default.json` is taken.
 
-Data in custom config is merged with config.default.json, so you don't need to define already defined values, if you don't want to override them.
+Data in custom config is merged with `config.default.json`, so you don't need to define already defined values, if you don't want to override them.
 
 Config file name (config.json) can be overwritten using **ADM_CONFIG_FILENAME** environment variable.
 
