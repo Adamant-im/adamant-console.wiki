@@ -1,8 +1,9 @@
-All answers are in JSON format
+Here are explanations and examples of Adamant-console answers. All are in JSON format.
 
-It consists of required field `success` that states the result of operation, and could be either true or false. Another fields are different for different commands.
+Answer consists of required field `success` that states the result of operation, and could be either `true` or `false`. Other fields depends on command used.
 
-If there is an error, it's text representation will be available in error field:
+If there is an error, explanation will be available in `error` field:
+
 ```
 {
     "success": false,
@@ -11,14 +12,14 @@ If there is an error, it's text representation will be available in error field:
 }
 ```
 
-
 # Account commands
 ## new
 Result of [[account new|Available-Commands#new]] command. 
 
-It returns account field, with address/publicKey/privateKey/passPhrase parameters. 
+It returns `account` field with address/publicKey/privateKey/passPhrase parameters. 
 
-**Important:** Do not share passphrase and privateKey with any one. Also you should backup this data to be available to access that account later. 
+**Important:** Do not share `passPhrase` and `privateKey` with anyone. Also, you are resposible for saving and backup of this data. Is is *necessary* to have them to access account.
+ 
 ```
 {
     "success": true,
@@ -31,9 +32,11 @@ It returns account field, with address/publicKey/privateKey/passPhrase parameter
 }
 ```
 
-#get commands
+# Get commands
 ## address
+
 Result of [[get address|Available-Commands#address]] command. 
+
 ```
 {
     "success": true,
@@ -54,6 +57,7 @@ Result of [[get address|Available-Commands#address]] command.
 
 ## block
 Result of [[get block|Available-Commands#block]] command. 
+
 ```
 {
     "success": true,
@@ -80,7 +84,9 @@ Result of [[get block|Available-Commands#block]] command.
 ```
 
 ## delegate
+
 Result of [[get delegate|Available-Commands#delegate-1]] command. 
+
 ```
 {
     "success": true,
@@ -103,6 +109,7 @@ Result of [[get delegate|Available-Commands#delegate-1]] command.
 
 ## transaction
 Result of [[get transaction|Available-Commands#transaction]] command. 
+
 ```
 {
     "success": true,
@@ -129,6 +136,7 @@ Result of [[get transaction|Available-Commands#transaction]] command.
 
 ## transactions
 Result of [[get transactions|Available-Commands#transaction]] command. 
+
 ```
 {
     "success": true,
@@ -156,11 +164,12 @@ Result of [[get transactions|Available-Commands#transaction]] command.
 }
 ```
 
-# send commands
+# Send commands
 ## tokens
 Result of [[send tokens|Available-Commands#tokens]] command. 
 
-It returns transactionId field, with id of the transaction, to get more information about this transaction, you can use get transaction command. 
+Then, with `transactionId` you can get transaction's details. 
+
 ```
 {
     "success": true,
@@ -169,11 +178,11 @@ It returns transactionId field, with id of the transaction, to get more informat
 }
 ``` 
 
-# delegate commands
+# Delegate commands
 ## new
 Result of [[delegate new|Available-Commands#new-1]] command. 
 
-It returns [[transaction|Transaction format]] object. Delegate data is available in asset field
+It returns [[transaction|Transaction format]] object. Delegate's data is available in `asset` field.
 ```
 {
     "success": true,
