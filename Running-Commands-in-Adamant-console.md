@@ -21,3 +21,9 @@ adm account new #will create new ADAMANT account and exit
 If command needs an account to run, f. e. `send tokens`, the account can be set in two ways, by editing [config file](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration), or by placing `--passPhrase` command parameter.
 
 Note, that `--passPhrase` command parameter has more priority, than `passPhrase` parameter in config.
+
+Example:
+```
+adm send tokens U15531909278942872097 1ADM --passPhrase="shift credit run sea order flower tribe invest march govern blanket absorb"
+```
+
