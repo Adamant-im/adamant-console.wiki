@@ -138,7 +138,7 @@ This command returns information about ADAMANT network address (account), inform
 ``` get address <address> ```
 
 Address must be initialized address in ADAMANT network.  
-Initialized address is the address that have any transaction.
+Initialized address is the address that has any transaction.
 
 ### Example
 ```
@@ -341,7 +341,7 @@ To set sender account, you can do it [in two ways](https://github.com/Adamant-im
 
 ### Example
 ```
-adm: send tokens U15531909278942872097 1ADM --passPhrase="shift credit run sea order flower tribe invest march govern blanket absorb"
+adm send tokens U15531909278942872097 1ADM --passPhrase="shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
 
 Answer example:
