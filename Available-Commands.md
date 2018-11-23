@@ -333,16 +333,24 @@ To send tokens from account, you can use `send tokens` command.
 
 ``` send tokens <address> <amount> ```
 
-Address must be an address in ADAMANT network.  
-Amount can be written in two ways. If you add ADM in amount, it will transfer needed amount of ADM tokens.
-If you omit it, tool will expect you to provide it with integer amount of tokens to transfer (ADM * 100000000) 
+To set sender account, you can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
+
+`address` must be an address in ADAMANT network. It is a recepient of tokens.
+
+`amount` can be written in two ways. If you add *ADM* to amount, it will transfer amount of ADM tokens (simple to understand). If you omit it, integer amount of 1/10^8 tokens will be transfered (ADM * 100000000).
 
 ### Example
 ```
-adm: send tokens U15531909278942872097 1ADM
+adm: send tokens U15531909278942872097 1ADM --passPhrase="shift credit run sea order flower tribe invest march govern blanket absorb"
+```
+
+Answer example:
+```
 {
     "success": true,
     "nodeTimestamp": 37486967,
     "transactionId": "18412470054836757895"
 }
 ```
+
+Then, with `transactionId` you can get transaction's details.
