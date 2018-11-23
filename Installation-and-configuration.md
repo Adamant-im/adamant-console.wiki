@@ -38,7 +38,7 @@ node index.js
 Config is in JSON format.
 
 System searches for custom config file in these locations (order priority): 
-'~/.adm/config.json', './config.json'.
+`~/.adm/config.json`, `./config.json`.
 
 If no config is found, config.default.json is taken.
 
@@ -48,7 +48,7 @@ Config file name (config.json) can be overwritten using **ADM_CONFIG_FILENAME** 
 
 Default config file name location (~/.adm) can be overwritten using **ADM_CONFIG_PATH** environment variable.
 
-Current ADAMANT account (wallet) to interact with is the one with 'passPhrase' parameter in config.
+Current ADAMANT account (wallet) to interact with is the one with `passPhrase` parameter in config.
 
-Note, that '--passPhrase' command parameter has more priority, than 'passPhrase' parameter in config.
+Note, that `--passPhrase` command parameter has more priority, than `passPhrase` parameter in config.
 
