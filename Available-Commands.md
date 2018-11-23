@@ -32,7 +32,7 @@ No options or parameters are available.
 
 ### Example
 ```
-adm: account new
+adm account new
 ```
 
 Answer example:
@@ -49,22 +49,27 @@ Answer example:
 ```
 
 # Delegate
-Delegate relating commands
+Delegates related commands.
 
 ## new
 ### Description
-To register user as delegate you can use `delegate new` command. 
-It  registers new ADAMANT delegate, if user has enough tokens on account. Return data is in [[JSON format|JSON-Answer-formats#new-1]].
+To register user account as delegate, you can use `delegate new` command. 
+It registers new ADAMANT delegate, if user has enough tokens (the registration fee) on account. Return data is in [[JSON format|JSON-Answer-formats#new-1]].
 
 ### Command Format
 ``` delegate new <name> ```
-Name is delegate name you want to register with. It must be unique. It should not be similar to ADAMANT address. Delegate name can only contain alphanumeric characters with the exception of !@$&_.
+
+Name is delegate name you want to register with. It must be unique in ADAMANT blockchain. It should not be similar to ADAMANT address. Delegate name can only contain alphanumeric characters and symbols !@$&_.
 
 Current fee for registering as delegate is 3000 ADM.
 
 ### Example
 ```
 adm: delegate new "tkf"
+```
+
+Answer example:
+```
 {
     "success": true,
     "nodeTimestamp": 37489091,
@@ -93,21 +98,32 @@ adm: delegate new "tkf"
 
 ## for
 
-### Vote for delegate
+### Description
 
-To vote for delegate you can use *vote for* command 
+To vote for delegate in ADAMANT blockcahin, you can use `vote for` command.
 
-#### Format
+### Command Format
 
+Vote for delegates:
 ``` vote for <publickeys...> ```
 
-To vote for delegate, you must provide their public keys, you can vote for 32 delegates in one command.
+Remove votes from delegates:
+``` vote for -<publickeys...> ```
 
-#### Example
+To vote (or remove vote) for delegate, you must provide their public keys separated by spaces, you can vote for 32 delegates in one command.
+
+Current fee for voting is .., it does not depend on parameters (delegetes) count, and paid for running one command. Removing votes should be paid as well.
+
+### Examples
+Vote for delegates:
 ```
 vote for d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb b0b4d346382aa07b23c0b733d040424532201b9eb22004b66a79d4b44e9d1449
 ```
 
+Remove votes from delegates:
+```
+vote for -d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb -b0b4d346382aa07b23c0b733d040424532201b9eb22004b66a79d4b44e9d1449
+```
 
 # Get
 get command provide easy ability to fetch data from the network, it has following subcommands, that target the type of content to receive: 
