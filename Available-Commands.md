@@ -24,14 +24,19 @@ Interacting with ADAMANT accounts.
 ## new
 ### Description
 Command can be executed as `account new`, it doesn't require any options.
-It generates new ADAMANT account and provide account data in [[JSON format|JSON-Answer-formats#new]].
+It creates new ADAMANT account and provide account data in [[JSON format|JSON-Answer-formats#new]].
 ### Command Format
 ```account new```
-No options or parameters are available
+
+No options or parameters are available.
 
 ### Example
 ```
 adm: account new
+```
+
+Answer example:
+```
 {
     "success": true,
     "account": {
