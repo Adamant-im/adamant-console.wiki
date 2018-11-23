@@ -27,3 +27,33 @@ Example:
 adm send tokens U15531909278942872097 1ADM --passPhrase="shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
 
+# Running commands
+
+You can run any command from bash, or use any programming languages to interact with Adamant-console, like PHP, Python, NodeJS. Here is an example of creating new ADAMANT account in PHP:
+
+```
+<?php
+
+//If Adamant-console installed globally via NPM
+$path_to_adamant_console='adm';
+
+//If Adamant-console installed locally
+//$path_to_adamant_console='node index.js';
+
+//Creating new ADAMANT wallet
+exec($path_to_adamant_console.' account new', $json_answer);
+
+//Processing result 
+$json_answer=implode('', $json_answer);
+$answer=json_decode($json_answer);
+
+if ($answer->success) {
+    echo "\n\nNew ADAMANT wallet ".$answer->account->address." is created. Its passphrase: ".$answer->account->passPhrase."\n\n";
+}
+else {
+    echo "\n\nWallet was not created.\n\n";
+}
+```
+
+
+
