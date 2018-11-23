@@ -79,6 +79,26 @@ adm: delegate new "tkf"
 }
 ```
 
+# Vote
+
+## for
+
+### Vote for delegate
+
+To vote for delegate you can use *vote for* command 
+
+#### Format
+
+``` vote for <publickeys...> ```
+
+To vote for delegate, you must provide their public keys, you can vote for 32 delegates in one command.
+
+#### Example
+```
+vote for d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb b0b4d346382aa07b23c0b733d040424532201b9eb22004b66a79d4b44e9d1449
+```
+
+
 # Get
 get command provide easy ability to fetch data from the network, it has following subcommands, that target the type of content to receive: 
 
