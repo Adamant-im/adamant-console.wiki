@@ -1,6 +1,6 @@
 Welcome to the adamant-console wiki!
 
-* [[Installation]]
+* [[Installation and Configuration]]
 * [[Running Commands in Adamant-console]]
 * [[Available Commands]]
 * [[JSON Answer formats]]
