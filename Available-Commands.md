@@ -65,7 +65,7 @@ Current fee for registering as delegate is 3000 ADM.
 
 ### Example
 ```
-adm: delegate new "tkf"
+adm delegate new "tkf"
 ```
 
 Answer example:
@@ -105,9 +105,11 @@ To vote for delegate in ADAMANT blockcahin, you can use `vote for` command.
 ### Command Format
 
 Vote for delegates:
+
 ``` vote for <publickeys...> ```
 
 Remove votes from delegates:
+
 ``` vote for -<publickeys...> ```
 
 To vote (or remove vote) for delegate, you must provide their public keys separated by spaces, you can vote for 32 delegates in one command.
@@ -126,19 +128,26 @@ vote for -d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb -b0b4
 ```
 
 # Get
-get command provide easy ability to fetch data from the network, it has following subcommands, that target the type of content to receive: 
+Get command provides easy ability to fetch data from the network, they has following subcommands, that target the type of content to receive: 
 
 ## address
 ### Description
-This command returns information about ADAMANT network address, information returned consist of balance and publicKey. Return data is in [[JSON format|JSON-Answer-formats#address]].
+This command returns information about ADAMANT network address (account), information returned consists of balance and publicKey. Return data is in [[JSON format|JSON-Answer-formats#address]].
 
 ### Command Format
 ``` get address <address> ```
-Address must be an address in ADAMANT network.  
+
+Address must be initialized address in ADAMANT network.  
+Initialized address is the address that have any transaction.
 
 ### Example
 ```
-adm: get address U15531909278942872097
+adm get address U15531909278942872097
+```
+
+Answer example:
+
+```
 {
     "success": true,
     "nodeTimestamp": 37656647,
@@ -155,18 +164,24 @@ adm: get address U15531909278942872097
     }
 }
 ```
+
 ## block
 ### Description
-Returns block informations, contains information about forget, timestamp, signatures, and other fields. See [[JSON format|JSON-Answer-formats#block]] description.
+Returns block information, which contains information about forger (`generatorId`), timestamp, signatures, and other fields. See [[JSON format|JSON-Answer-formats#block]] description.
 
 ### Command Format
 
 ``` get block <block Id>  ```
 
-Block id is block number in ADAMANT network.
+`Block id` is block number in ADAMANT network.
+
 ### Example
 ```
-adm: get block 7917597195203393333
+adm get block 7917597195203393333
+```
+
+Answer example:
+```
 {
     "success": true,
     "nodeTimestamp": 37657689,
