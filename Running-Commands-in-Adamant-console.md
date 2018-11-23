@@ -1,4 +1,4 @@
-To run commands in ADAMANT blockchain, [Adamant-console should be installed and configured](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration). If you want to work with mainnet, set the value of `network` paramater to `mainnet` in config-file.
+To run commands in ADAMANT blockchain, [Adamant-console should be installed and configured](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration). If you want to work with mainnet, set the value of `network` parameter to `mainnet` in config-file.
 
 # Adamant-console modes
 
