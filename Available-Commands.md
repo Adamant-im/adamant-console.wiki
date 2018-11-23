@@ -1,8 +1,11 @@
-# Table of contents: 
+Table of contents: 
+
 - [Account](#account)
 	- [new](#new)
 - [Delegate](#delegate)
 	- [new](#new-1)
+- [Vote](#vote)
+	- [for](#for)
 - [Get](#get)
 	- [address](#address)
 	- [block](#block)
@@ -12,9 +15,11 @@
 - [Send](#send)
 	- [tokens](#tokens)
 
+# Mastering Adamant-console commands
+To understand how commands work in general, see [Running commands in Adamant-console](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console).
 
 # Account
-Account commands list actions regarding accounts.
+Interacting with ADAMANT accounts.
 
 ## new
 ### Description
