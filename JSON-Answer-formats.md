@@ -182,7 +182,7 @@ Then, with `transactionId` you can get transaction's details.
 ## new
 Result of [[delegate new|Available-Commands#new-1]] command. 
 
-It returns [[transaction|Transaction format]] object. Delegate's data is available in `asset` field.
+It returns [[#transaction|Transaction format]] object. Delegate's data is available in `asset` field.
 ```
 {
     "success": true,
