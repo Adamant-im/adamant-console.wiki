@@ -1,43 +1,77 @@
-Transactions Queries consist of multiple pairs of keys and values, with `,` as separator.
+Query language used to filter transactions for [`get transactions` command](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands#transactions).
+
+Transaction queries consist of multiple pairs of keys and values, with `,` as separator.
 
 All parameters are joined with "OR" by default. To join with "AND" specify `AND:` in front of key-value pair.
 
-## Available parameters:
+## Available parameters
 
 * `blockId`: Block id of transaction (String)
 
-Example: `blockId=7917597195203393333` will show transactions from block 7917597195203393333
+Example: 
+
+`blockId=7917597195203393333` 
+
+Will show transactions from block 7917597195203393333
 
 * `senderId`: Sender address (String)
 
-Example: `senderId=U15423595369615486571` will show transactions sent from address U15423595369615486571
+Example: 
+
+`senderId=U15423595369615486571` 
+
+Will show transactions sent from address U15423595369615486571
 
 * `recipientId`: Recipient address (String)
 
-Example: `recipientId=U18322695495053155871` will show transactions sent to address U18322695495053155871
+Example: 
+
+`recipientId=U18322695495053155871` 
+
+Will show transactions sent to address U18322695495053155871
 
 * `inId`: Recipient or sender address (String)
 
-Example: `inId=U15423595369615486571` will show transactions from or to address U15423595369615486571
+Example: 
+
+`inId=U15423595369615486571` 
+
+Will show transactions from or to address U15423595369615486571
 
 * `type`: Transaction type (Number)
 
-Example: `type=0` will show transactions with type 0 only (token transfers transactions).
+Example: 
+
+`type=0` 
+
+Will show transactions with type 0 only (token transfers transactions).
 
 If `type` is not set, query will choose all types of transactions. You can learn more about ADAMANT transaction types in [APIs](https://aips.adamant.im/all).
 
-## Available options:
+## Available options
 
-* `limit`: Limit of transaction to send in response. Default is 20. (Number)
-* `offset`: Offset to load. (Integer number)
-* `orderBy`: Name of column to order. After column name must go "desc" or "asc" to choose order type. 
-Example: orderBy=timestamp:desc (String)
+* `limit`: Limit of transactions count returned in response. Default is 20. (Number)
+* `offset`: Offset to returned transactions list. Default is 0. (Number)
+* `orderBy`: Name of field to order by. After column name you must specify `desc` or `asc` to choose order type. (String)
+
+See list of [available fields](https://github.com/Adamant-im/adamant-console/wiki/JSON-Answer-formats#transactions).
+
+Example: 
+
+`orderBy=timestamp:desc`
+
+## Complex query examples
+
+`get transactions "inId=U15423595369615486571, type=0, limit=1, orderBy=timestamp:desc"`
+
+Will get 1 last token transfer transaction where address U15423595369615486571 is recipient or sender.
+
+`get transactions "blockId=7917597195203393333, and:recipientId=U18322695495053155871, orderBy=timestamp:asc"`
+
+Will get all transactions from block 7917597195203393333 where address U18322695495053155871 is recipient.
+
+`get transactions "recipientId=U18322695495053155871, orderBy=timestamp:desc, limit=100"` 
+
+Will get last 100 transactions where recipient address is U18322695495053155871.
 
 
-## Complex query examples:
-
-`inId=U15423595369615486571, type=0, limit=1, orderBy=timestamp:desc` - will show 1 last transfer tokens transaction where appear U15423595369615486571
-
-`blockId=7917597195203393333, and:recipientId=U18322695495053155871, orderBy=timestamp:asc` - will show all transactions from block 7917597195203393333 that has U18322695495053155871 as recipient
-
-`recipientId=U18322695495053155871, orderBy=timestamp:desc, limit=100` - last 100 transactions where recipient is U18322695495053155871
