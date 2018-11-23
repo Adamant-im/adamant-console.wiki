@@ -1,9 +1,10 @@
-Transactions Queries are consist of multiple pairs of keys values, with , as separator.
+Transactions Queries consist of multiple pairs of keys and values, with `,` as separator.
 
-All parameters join by "OR" by default, to join with "AND" specify AND: in front of the parameter.
+All parameters are joined with "OR" by default. To join with "AND" specify `AND:` in front of key-value pair.
 
 ## Available parameters:
-* `blockId`: Block id of transaction. (String)
+
+* `blockId`: Block id of transaction (String)
 
 **Example**: `blockId=7917597195203393333` will show transactions from block 7917597195203393333
 
