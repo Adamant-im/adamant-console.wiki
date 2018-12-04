@@ -293,7 +293,7 @@ Query must be set of conditions and operators to choose transactions you need. T
 ### Example
 
 ```
-get transactions "inId=U3496974446819433410, and:type=0"
+get transactions "inId=U3496974446819433410,and:type=0"
 ```
 
 Answer example:
