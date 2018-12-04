@@ -1,6 +1,6 @@
 ## Starting JSON-RPC Daemon
 
-To start JSON-RPC daemon you need to launch adamant-console with `[[rpc server||Available-Commands#server]]` command. It will start JSON-RPC server on the port from configuration file (by default 5080).
+To start JSON-RPC daemon you need to launch adamant-console with [[rpc server|Available-Commands#server]] command. It will start JSON-RPC server on the port from configuration file (by default 5080).
 
 ## Curl Examples Explained
 
