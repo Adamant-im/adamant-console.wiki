@@ -12,6 +12,8 @@ Table of contents:
 	- [delegate](#delegate-1)
 	- [transaction](#transaction)
 	- [transactions](#transactions)
+- [RPC](#rpc)
+	- [server](#server)
 - [Send](#send)
 	- [tokens](#tokens)
 
@@ -323,6 +325,29 @@ Answer example:
     "count": "1"
 }
 ```
+
+
+# RPC
+Commands related to RPC functionality
+
+## server
+### Description
+To run [[JSON-RPC]] server, you can user `rpc server` command.
+It start JSON-RPC server on port defined in configuration file. 
+
+### Command Format
+``` rpc server ```
+
+### Example
+```
+adm rpc server
+```
+
+Answer example:
+```
+JSON-RPC server listening on port 5080
+```
+
 
 # Send
 ## tokens
