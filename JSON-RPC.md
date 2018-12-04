@@ -9,6 +9,9 @@ The examples also do not include the URL/IP & port combination which must be the
 - [accountNew](#accountNew)
 - [getAddress](#getAddress)
 - [getBlock](#getBlock)
+- [getDelegate](#getDelegate)
+- [getTransaction](#getTransaction)
+- [getTransactions](#getTransactions)
 - [sendTokens](#sendTokens)
 
 ## JSON RPC API Reference
@@ -144,8 +147,148 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlock","params":["14889898444
 	}
 }
 ```
+***
+
+#### getDelegate
+
+Returns information about specific delegate
 
 
+##### Parameters
+`delegate`: delegate name
+
+##### Returns
+
+* `username` - Delegate Username
+* `address` - Delegate Address
+* `publicKey` - Delegate publicKey
+* `vote` - Vote Weight in older system
+* `votesWeight` - Vote Weight in Fair dPoS
+* `producedblocks` - number of forged block
+* `missedblocks` - number of missed blocks
+* `rank` - position in delegate rating
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getDelegate","params":["lake"],"id":68}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 68,
+	"result": {
+		"username": "lake",
+		"address": "U11733940627707637103",
+		"publicKey": "ad52d6dda80bcf930da0b467c24824d40940bbbff3a4989db4878e75ead2d260",
+		"vote": "192659479218070",
+		"votesWeight": "2268634140885",
+		"producedblocks": 61076,
+		"missedblocks": 268,
+		"rate": 106,
+		"rank": 106,
+		"approval": 0.02,
+		"productivity": 0
+	}
+}
+```
+
+***
+
+#### getTransaction
+
+Returns information about specific transaction
+
+
+##### Parameters
+`txId`: transaction id
+
+##### Returns
+
+* `id` - transaction id
+* `timestamp` - transaction timestamp
+* `height` - transaction height
+* `type` - transaction type
+* `amount` - transaction amount
+* `fee` - transaction fee
+* `senderId` - Sender Address
+* `senderPublicKey` - Sender publicKey
+* `recipientId` - Recipient Address (if transaction have recipient)
+* `recipientPublicKey` - Recipient publicKey (if transaction have recipient)
+* `signature` - Transaction signature
+* `confirmations` - confirmations
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getTransaction","params":["9032456563660766013"],"id":69}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 69,
+	"result": {
+		"id": "9032456563660766013",
+		"height": 6470038,
+		"blockId": "8498563092326573696",
+		"type": 9,
+		"timestamp": 39557274,
+		"senderPublicKey": "741d3d1f52e609eef981e9ab370ec1e7c3ff70cafad94691937a2bb6d84bbff2",
+		"senderId": "U9203183357885757380",
+		"recipientId": null,
+		"recipientPublicKey": null,
+		"amount": 0,
+		"fee": 100000,
+		"signature": "c8508a7acc9056e485ec40e9ef3805dd113e4f6ac8088e1ee12ac468b2531e987dff50227b73ea725ab46d1a05f0e9615a1525191b174a4e786871df0c77710f",
+		"signatures": [],
+		"confirmations": 886,
+		"asset": {}
+	}
+}
+```
+
+***
+
+#### getTransactions
+
+Returns transactions with the defined criteria. Conditions are written in [[Transactions-Query-Language|Transactions-Query-Language]]
+
+
+##### Parameters
+`condition`: array of conditions
+
+##### Returns
+
+Array of [transactions](#getTransaction)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactions","params":["inId=U7972131227889954319","type=0","limit=1","orderBy=timestamp:desc"],"id":70}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 70,
+	"result": [{
+		"id": "11851566466898162941",
+		"height": 6471819,
+		"blockId": "3727391880396723759",
+		"type": 0,
+		"timestamp": 39566268,
+		"senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
+		"senderId": "U15423595369615486571",
+		"recipientId": "U9781760580710719871",
+		"recipientPublicKey": "b0b4d346382aa07b23c0b733d040424532201b9eb22004b66a79d4b44e9d1449",
+		"amount": 10000000,
+		"fee": 50000000,
+		"signature": "093aa02d72860c6412bf7a48ca1386687fed9e2a0c0cf50d49ca87dfe88fc3a11f3984b769989212db93461e62ef3adcbac976147bf38b9eccc61bbb95f0390c",
+		"signatures": [],
+		"confirmations": 296,
+		"asset": {}
+	}]
+}
+```
 
 ***
 
