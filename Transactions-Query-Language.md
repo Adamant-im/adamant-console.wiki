@@ -62,15 +62,15 @@ Example:
 
 ## Complex query examples
 
-`get transactions "inId=U15423595369615486571, type=0, limit=1, orderBy=timestamp:desc"`
+`get transactions "inId=U15423595369615486571,type=0,limit=1,orderBy=timestamp:desc"`
 
 Will get 1 last token transfer transaction where address U15423595369615486571 is recipient or sender.
 
-`get transactions "blockId=7917597195203393333, and:recipientId=U18322695495053155871, orderBy=timestamp:asc"`
+`get transactions "blockId=7917597195203393333,and:recipientId=U18322695495053155871,orderBy=timestamp:asc"`
 
 Will get all transactions from block 7917597195203393333 where address U18322695495053155871 is recipient.
 
-`get transactions "recipientId=U18322695495053155871, orderBy=timestamp:desc, limit=100"` 
+`get transactions "recipientId=U18322695495053155871,orderBy=timestamp:desc,limit=100"` 
 
 Will get last 100 transactions where recipient address is U18322695495053155871.
 
