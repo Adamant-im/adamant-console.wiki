@@ -1,3 +1,7 @@
+## Starting JSON-RPC Daemon
+
+To start JSON-RPC daemon you need to launch adamant-console with `[[rpc server||Available-Commands#server]]` command. It will start JSON-RPC server on the port from configuration file (by default 5080).
+
 ## Curl Examples Explained
 
 The curl options below might return a response where the node complains about the content type, this is because the --data option sets the content type to application/x-www-form-urlencoded . If your node does complain, manually set the header by placing -H "Content-Type: application/json" at the start of the call.
