@@ -18,6 +18,8 @@ Table of contents:
 	- [tokens](#tokens)
 
 # Mastering Adamant-console commands
+These commands refer to *CLI* way of interaction. You can use an alternative way, [[JSON RPC]]. 
+
 To understand how commands work in general, see [Running commands in Adamant-console](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console).
 
 # Account
