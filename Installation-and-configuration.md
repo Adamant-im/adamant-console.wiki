@@ -48,9 +48,17 @@ Config file name (config.json) can be overwritten using **ADM_CONFIG_FILENAME** 
 
 Default config file name location (~/.adm) can be overwritten using **ADM_CONFIG_PATH** environment variable.
 
-**Important!** By default, `network` parameter set to `testnet`. If you want to work with mainnet, set the value to `mainnet`. 
+### Setting network and nodes
 
-Current ADAMANT account (wallet) to interact with is the one with `passPhrase` parameter in config.
+By default, `network` parameter set to `testnet`. If you want to work with mainnet, set the value to `mainnet`. 
+
+Adamant-console connects to ADAMANT nodes on your choice, it can be any node, locally installed on your machine, or from other side of the Earth. As Console doesn’t transfer passphrases to nodes, it is safe to connect to any node. Important thing, node you connect should have [API enabled](https://medium.com/adamant-im/how-to-run-your-adamant-node-on-ubuntu-990e391e8fcc#fe7e).
+
+So, you do not need ADAMANT node installed, while you still can do that.
+
+### Setting a passPhrase
+
+You can choose ADAMANT account (wallet) to interact (i. e., to send tokens from) by setting `passPhrase` parameter in config.
 
 Note, that `--passPhrase` command parameter has more priority, than `passPhrase` parameter in config.
 
