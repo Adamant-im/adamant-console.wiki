@@ -1,24 +1,13 @@
 # Installation of Adamant-console
 
-## Using npm directly
+## Install using npm directly
 
 Command below will install adamant-console globally:
 ```
 npm install -g adamant-console
 ```
-After you could use it as in command line as **adm**:
 
-``` 
-adm 
-```
-*(Will enter console utility and wait for your commands. Press Ctrl+C twice to exit Adamant-console.)*
-
-``` 
-adm account new
-```
-*(Will create new ADAMANT account and return to bash.)*
-
-## Build Amanat-console from source
+## Build Adamant-console from source
 If you want to build it from source, clone the repository and install dependencies.
 ```
 git clone https://github.com/Adamant-im/adamant-console/ #fetching code from github
