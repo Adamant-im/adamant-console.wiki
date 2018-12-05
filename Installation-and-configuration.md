@@ -56,6 +56,8 @@ Adamant-console connects to ADAMANT nodes on your choice, it can be any node, lo
 
 So, you do not need ADAMANT node installed, while you still can do that.
 
+If you prefer to use [[JSON RPC]], you may set port for communication using `rpc` / `port` parameter. Default is 5080.
+
 ### Setting a passPhrase
 
 You can choose ADAMANT account (wallet) to interact (i. e., to send tokens from) by setting `passPhrase` parameter in config.
