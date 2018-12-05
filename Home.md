@@ -5,3 +5,4 @@ See [general description](https://github.com/Adamant-im/adamant-console/) of thi
 * [[Running commands in Adamant-console]]
 * [[Available commands]]
 * [[JSON Answer formats]]
+* [[JSON RPC]]
