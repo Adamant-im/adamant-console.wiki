@@ -1,8 +1,8 @@
-## Starting JSON-RPC Daemon
+## Starting JSON-RPC daemon
 
 To start JSON-RPC daemon you need to run Adamant-console with [[rpc server|Available-Commands#server]] command.
 
-## Curl Examples Explained
+## Curl examples explained
 
 *curl* examples below might return a response with error because of default content type, set on machine. On some servers `--data` option set to `application/x-www-form-urlencoded` by default, but we need `application/json`. To fix this, set header by placing `-H "Content-Type: application/json"` for any command you run.
 
