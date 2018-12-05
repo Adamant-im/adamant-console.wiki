@@ -1,6 +1,8 @@
 To run commands in ADAMANT blockchain, [Adamant-console should be installed and configured](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration). If you want to work with mainnet, set the value of `network` parameter to `mainnet` in config-file.
 
-# Adamant-console modes
+There are two ways of interacting with ADAMANT blockchain. You can use *command-line interface (CLI)* or *JSON-RPC* on your choice.
+
+# Adamant-console modes for CLI 
 
 Commands can be run in interactive mode, or non-interactively. 
 
@@ -29,7 +31,7 @@ Example:
 adm send tokens U15531909278942872097 1ADM --passPhrase="shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
 
-# Running commands
+# Running commands in CLI
 
 You can run any command from bash, or use any programming languages to interact with Adamant-console, like PHP, Python, NodeJS. Here is an example of creating new ADAMANT account in PHP:
 
@@ -57,5 +59,8 @@ else {
 }
 ```
 
+# Using JSON-RPC
+
+If you prefer to use *JSON-RPC* instead of CLI, welcome. See [JSON-RPC configuration and usage](https://github.com/Adamant-im/adamant-console/wiki/JSON-RPC).
 
 
