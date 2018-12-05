@@ -4,9 +4,19 @@ To start JSON-RPC daemon you need to run Adamant-console with [[rpc server|Avail
 
 ## Curl Examples Explained
 
-The curl options below might return a response where the node complains about the content type, this is because the --data option sets the content type to application/x-www-form-urlencoded . If your node does complain, manually set the header by placing -H "Content-Type: application/json" at the start of the call.
+*curl* examples below might return a response with error because of default content type, set on machine. On some servers `--data` option set to `application/x-www-form-urlencoded` by default, but we need `application/json`. To fix this, set header by placing `-H "Content-Type: application/json"` for any command you run.
 
-The examples also do not include the URL/IP & port combination which must be the last argument given to curl e.x. 127.0.0.1:5080
+Here is an example:
+```
+curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}' -H “Content-Type: application/json”
+```
+
+The examples below suppose you run locally installed Adamant-console with port number set in configuration file. If you want to override it, set the last argument given to `curl`, like `http://127.0.0.1:5080`. 
+
+Here is an example:
+```
+curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}' -H “Content-Type: application/json” http://127.0.0.1:5080
+```
 
 ## JSON-RPC methods
 
