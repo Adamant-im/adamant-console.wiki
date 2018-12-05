@@ -326,14 +326,12 @@ Answer example:
 }
 ```
 
-
 # RPC
-Commands related to RPC functionality
+[[JSON RPC]] is an alternative way to interact with ADAMANT blockchain. To use JSON-RPC, you need to start RPC daemon on Adamant-console.
 
 ## server
 ### Description
-To run [[JSON-RPC]] server, you can user `rpc server` command.
-It start JSON-RPC server on port defined in configuration file. 
+To run [[JSON RPC]] server, you can user `rpc server` command. It starts JSON-RPC server on port defined in [configuration file](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration#setting-network-and-nodes).
 
 ### Command Format
 ``` rpc server ```
@@ -347,7 +345,6 @@ Answer example:
 ```
 JSON-RPC server listening on port 5080
 ```
-
 
 # Send
 ## tokens
