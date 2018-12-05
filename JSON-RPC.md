@@ -26,6 +26,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 - [getDelegate](#getDelegate)
 - [getTransaction](#getTransaction)
 - [getTransactions](#getTransactions)
+- [getTransactionsReceivedByAddress](#getTransactionsReceivedByAddress)
 - [sendTokens](#sendTokens)
 
 ## JSON RPC API Reference
@@ -299,6 +300,64 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactions","params":["inId
 		"signature": "093aa02d72860c6412bf7a48ca1386687fed9e2a0c0cf50d49ca87dfe88fc3a11f3984b769989212db93461e62ef3adcbac976147bf38b9eccc61bbb95f0390c",
 		"signatures": [],
 		"confirmations": 296,
+		"asset": {}
+	}]
+}
+```
+***
+
+#### getTransactionsReceivedByAddress
+
+Returns transactions with the defined criteria. Conditions are written in [[Transactions-Query-Language|Transactions-Query-Language]]
+
+
+##### Parameters
+`address`: ADAMANT address to fetch information for
+
+##### Returns
+
+Array of [transactions](#getTransaction)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsReceivedByAddress","params":["U9781760580710719871"],"id":80}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 80,
+	"result": [{
+		"id": "7998779498446428408",
+		"height": 6484755,
+		"blockId": "5826271645701856620",
+		"type": 0,
+		"timestamp": 39633602,
+		"senderPublicKey": "d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb",
+		"senderId": "U7972131227889954319",
+		"recipientId": "U9781760580710719871",
+		"recipientPublicKey": "b0b4d346382aa07b23c0b733d040424532201b9eb22004b66a79d4b44e9d1449",
+		"amount": 10000000,
+		"fee": 50000000,
+		"signature": "1d0eafa1256c1fcb8b366c202ff7b1547c66f61db4c466a9a2999d23e7621c8bbc1e1f40a6ffc9341c9d10c3cda964fad53e3ada0f39272ef5b55d8237df2b0f",
+		"signatures": [],
+		"confirmations": 167,
+		"asset": {}
+	}, {
+		"id": "11851566466898162941",
+		"height": 6471819,
+		"blockId": "3727391880396723759",
+		"type": 0,
+		"timestamp": 39566268,
+		"senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
+		"senderId": "U15423595369615486571",
+		"recipientId": "U9781760580710719871",
+		"recipientPublicKey": "b0b4d346382aa07b23c0b733d040424532201b9eb22004b66a79d4b44e9d1449",
+		"amount": 10000000,
+		"fee": 50000000,
+		"signature": "093aa02d72860c6412bf7a48ca1386687fed9e2a0c0cf50d49ca87dfe88fc3a11f3984b769989212db93461e62ef3adcbac976147bf38b9eccc61bbb95f0390c",
+		"signatures": [],
+		"confirmations": 13103,
 		"asset": {}
 	}]
 }
