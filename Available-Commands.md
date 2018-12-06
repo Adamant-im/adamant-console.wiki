@@ -4,18 +4,21 @@ Table of contents:
 	- [new](#new)
 - [Delegate](#delegate)
 	- [new](#new-1)
-- [Vote](#vote)
-	- [for](#for)
 - [Get](#get)
 	- [address](#address)
 	- [block](#block)
 	- [delegate](#delegate-1)
 	- [transaction](#transaction)
 	- [transactions](#transactions)
+- [Node](#node)
+	- [height](#height)
+	- [version](#version)
 - [RPC](#rpc)
 	- [server](#server)
 - [Send](#send)
 	- [tokens](#tokens)
+- [Vote](#vote)
+	- [for](#for)
 
 # Mastering Adamant-console commands
 These commands refer to *CLI* way of interaction. You can use an alternative way, [[JSON RPC]]. 
@@ -325,6 +328,56 @@ Answer example:
         }
     ],
     "count": "1"
+}
+```
+# Node
+Node related commands
+
+## height
+### Description
+Returns current node height. Data returned in [[JSON format|JSON-Answer-formats#height]].
+
+### Command Format
+
+``` node height ```
+
+### Example
+
+```
+node height
+```
+
+Answer example:
+```
+{
+    "success": true,
+    "nodeTimestamp": 39727487,
+    "height": 6502691
+}
+```
+
+## version
+### Description
+Returns current node version. Data returned in [[JSON format|JSON-Answer-formats#version]].
+
+### Command Format
+
+``` node version ```
+
+### Example
+
+```
+node version
+```
+
+Answer example:
+```
+{
+    "success": true,
+    "nodeTimestamp": 39727482,
+    "build": "",
+    "commit": "3b02193d470640ba841ea941f93a042095f6fc60",
+    "version": "0.4.0"
 }
 ```
 
