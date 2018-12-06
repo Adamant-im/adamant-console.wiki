@@ -31,6 +31,17 @@ It returns `account` field with address/publicKey/privateKey/passPhrase paramete
     }
 }
 ```
+# Cient
+## version
+Result of [[client version|Available-Commands#version]] command. 
+It returns `version` field with current client version.
+
+```
+{
+    "success": true,
+    "version": "1.4.0"
+}
+```
 
 # Get commands
 ## address
@@ -178,7 +189,7 @@ It returns `height` field with current node height value
 }
 ```
 ## version
-Result of [[node version|Available-Commands#version]] command. 
+Result of [[node version|Available-Commands#version-1]] command. 
 
 It returns `version` field with current node version value, and `commit` field with hash for current build commit. Commit data can be retrieved from github. (https://github.com/Adamant-im/adamant/commit/[COMMIT_HASH])
  
