@@ -21,12 +21,15 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 ## JSON-RPC methods
 
 - [accountNew](#accountNew)
+- [clientVersion](#clientVersion)
 - [getAddress](#getAddress)
 - [getBlock](#getBlock)
 - [getDelegate](#getDelegate)
 - [getTransaction](#getTransaction)
 - [getTransactions](#getTransactions)
 - [getTransactionsReceivedByAddress](#getTransactionsReceivedByAddress)
+- [nodeHeight](#nodeHeight)
+- [nodeVersion](#nodeVersion)
 - [sendTokens](#sendTokens)
 
 ## JSON RPC API Reference
@@ -62,6 +65,32 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 		"publicKey": "e980d3f88768c143ac78469c64cdea5637e2da7578a46e12d8aba64dbe3da4c5",
 		"privateKey": "d4f8f839513bb20801c132e7993245bc67a564c28b300181bd3abc196cb827c6e980d3f88768c143ac78469c64cdea5637e2da7578a46e12d8aba64dbe3da4c5"
 	}
+}
+```
+
+***
+
+#### clientVersion
+
+Returns current client version
+
+##### Parameters
+none
+
+##### Returns
+
+`String` - client version
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"clientVersion","params":[],"id":83}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 83,
+	"result": "1.4.0"
 }
 ```
 
@@ -360,6 +389,62 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsReceivedByAddress
 		"confirmations": 13103,
 		"asset": {}
 	}]
+}
+```
+
+***
+
+#### nodeHeight
+
+Returns current node height
+
+##### Parameters
+none
+
+##### Returns
+
+`Number` - Node height
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"nodeHeight","params":[],"id":81}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 81,
+	"result": 6504672
+}
+```
+
+***
+
+#### nodeVersion
+
+Returns node version
+
+##### Parameters
+none
+
+##### Returns
+
+* `commit` - Git commit hash for current node build
+* `version` - Current node version
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"nodeVersion","params":[],"id":82}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 82,
+	"result": {
+		"commit": "f78450287405a8787b727f88cc08c81f60c95efb",
+		"version": "0.4.1"
+	}
 }
 ```
 
