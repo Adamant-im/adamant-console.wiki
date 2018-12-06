@@ -164,6 +164,35 @@ Result of [[get transactions|Available-Commands#transaction]] command.
 }
 ```
 
+# Node commands
+## height
+Result of [[node height|Available-Commands#height]] command. 
+
+It returns `height` field with current node height value
+ 
+```
+{
+    "success": true,
+    "nodeTimestamp": 39727487,
+    "height": 6502691
+}
+```
+## version
+Result of [[node version|Available-Commands#version]] command. 
+
+It returns `version` field with current node version value, and `commit` field with hash for current build commit. Commit data can be retrieved from github. (https://github.com/Adamant-im/adamant/commit/[COMMIT_HASH])
+ 
+```
+{
+    "success": true,
+    "nodeTimestamp": 39727482,
+    "build": "",
+    "commit": "3b02193d470640ba841ea941f93a042095f6fc60",
+    "version": "0.4.0"
+}
+```
+
+
 # Send commands
 ## tokens
 Result of [[send tokens|Available-Commands#tokens]] command. 
