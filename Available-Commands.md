@@ -2,6 +2,8 @@ Table of contents:
 
 - [Account](#account)
 	- [new](#new)
+- [Client](#clietn)
+	- [version](#version)
 - [Delegate](#delegate)
 	- [new](#new-1)
 - [Get](#get)
@@ -12,7 +14,7 @@ Table of contents:
 	- [transactions](#transactions)
 - [Node](#node)
 	- [height](#height)
-	- [version](#version)
+	- [version](#version-1)
 - [RPC](#rpc)
 	- [server](#server)
 - [Send](#send)
@@ -52,6 +54,27 @@ Answer example:
         "publicKey": "d4934ceb46d7325c29df3723d3d7191387d417f43ecd3d235e7cda002161e98b",
         "privateKey": "414006a9af3cc4d97c3cb329c0abaabc70a6c234f6c1145b92f924987d2dbd17d4934ceb46d7325c29df3723d3d7191387d417f43ecd3d235e7cda002161e98b"
     }
+}
+```
+# Client 
+Client (ADAMANT-console) related commands.
+
+## version
+### Description
+To get current client version, you can use `client version` command. Return data is in [[JSON format|JSON-Answer-formats#version-1]].
+### Command Format
+``` client version ```
+
+### Example
+```
+adm client version
+```
+
+Answer example:
+```
+{
+    "success": true,
+    "version": "1.4.0"
 }
 ```
 
