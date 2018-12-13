@@ -24,6 +24,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 - [clientVersion](#clientVersion)
 - [getAddress](#getAddress)
 - [getBlock](#getBlock)
+- [getBlocks](#getBlocks)
 - [getDelegate](#getDelegate)
 - [getTransaction](#getTransaction)
 - [getTransactions](#getTransactions)
@@ -191,6 +192,50 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlock","params":["14889898444
 		"confirmations": 54,
 		"totalForged": "100000000"
 	}
+}
+```
+***
+
+
+#### getBlocks
+
+Returns blocks for the defined criteria. Conditions are written in [[Transactions-Query-Language|Transactions-Query-Language]]
+
+
+##### Parameters
+`condition`: array of conditions
+
+##### Returns
+
+Array of [blocks](#getBlock)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBlocks","params":["height=1","orderBy=timestamp:desc"],"id":96}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 96,
+	"result": [{
+		"id": "13096746075322409574",
+		"version": 0,
+		"timestamp": 0,
+		"height": 1,
+		"previousBlock": null,
+		"numberOfTransactions": 207,
+		"totalAmount": 9800000000000000,
+		"totalFee": 0,
+		"reward": 0,
+		"payloadLength": 687822,
+		"payloadHash": "bd330166898377fb28743ceef5e43a5d9d0a3efd9b3451fb7bc53530bb0a6d64",
+		"generatorPublicKey": "2efef768fc41949aaf5124d7a3663ae843fec87c930494ce37a54d83383b634d",
+		"generatorId": "U13113937065479682572",
+		"blockSignature": "aefc9475863a15f31de6a3271154c4e8d8241e63965ef92ff87ec297b74ff393c6f5e1244e91a7f69033d6da4222cd2dea5df1fd631eac8f9c01c11dec917a0b",
+		"confirmations": 6630494,
+		"totalForged": "0"
+	}]
 }
 ```
 ***
