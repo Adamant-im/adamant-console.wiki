@@ -28,6 +28,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 - [getTransaction](#getTransaction)
 - [getTransactions](#getTransactions)
 - [getTransactionsInBlockById](#getTransactionsInBlockById)
+- [getTransactionsInBlockByHeight](#getTransactionsInBlockByHeight)
 - [getTransactionsReceivedByAddress](#getTransactionsReceivedByAddress)
 - [nodeHeight](#nodeHeight)
 - [nodeVersion](#nodeVersion)
@@ -377,6 +378,47 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsInBlockById","par
 
 ***
 
+#### getTransactionsInBlockByHeight
+
+Returns transactions within specific Block by its height
+
+##### Parameters
+`height`: Height of the block to fetch transactions for
+
+##### Returns
+
+Array of [transactions](#getTransaction)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsInBlockByHeight","params":["6627558"],"id":95}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 95,
+	"result": [{
+		"id": "585831903148012085",
+		"height": 6627558,
+		"blockId": "5404511181402858957",
+		"type": 0,
+		"timestamp": 40353194,
+		"senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
+		"senderId": "U15423595369615486571",
+		"recipientId": "U6403295799329051468",
+		"recipientPublicKey": null,
+		"amount": 10000000,
+		"fee": 50000000,
+		"signature": "7b15e4fa993e8a83674d499e23cc1e92e7b8e329305bd638b52b7bf8d8ef309e5e3918fe2265824569e444b8e7118e8bf7077aedf91065bb0c411545d1a49a02",
+		"signatures": [],
+		"confirmations": 2200,
+		"asset": {}
+	}]
+}
+```
+
+***
 
 #### getTransactionsReceivedByAddress
 
