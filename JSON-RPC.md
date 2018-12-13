@@ -8,14 +8,14 @@ To start JSON-RPC daemon you need to run Adamant-console with [[rpc server|Avail
 
 Here is an example:
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}' -H “Content-Type: application/json”
+curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}' -H "Content-Type: application/json"
 ```
 
 The examples below suppose you run locally installed Adamant-console with port number set in configuration file. If you want to override it, set the last argument given to `curl`, like `http://127.0.0.1:5080`. 
 
 Here is an example:
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}' -H “Content-Type: application/json” http://127.0.0.1:5080
+curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}' -H "Content-Type: application/json" http://127.0.0.1:5080
 ```
 
 ## JSON-RPC methods
