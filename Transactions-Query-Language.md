@@ -4,7 +4,7 @@ Transaction queries consist of multiple pairs of keys and values, with `,` as se
 
 All parameters are joined with "OR" by default. To join with "AND" specify `AND:` in front of key-value pair.
 
-## Available parameters
+## Available parameters for Transaction Filter
 
 * `blockId`: Block id of transaction (String)
 
@@ -78,6 +78,34 @@ Example:
 Will show transactions with type 0 only (token transfers transactions).
 
 If `type` is not set, query will choose all types of transactions. You can learn more about ADAMANT transaction types in [APIs](https://aips.adamant.im/all).
+
+## Available parameters for Blocks Filter
+
+* `blockId`: Block id of transaction (String)
+
+Example: 
+
+`blockId=7917597195203393333` 
+
+Will show transactions from block 7917597195203393333
+
+* `generatorPublicKey`: PublicKey of block generator
+
+Example: 
+
+`generatorPublicKey=150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6` 
+
+Will return blocks forged by delegate with publicKey "150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6"
+
+
+* `height`: Height of block (integer)
+
+Example: 
+
+`height=100` 
+
+Will show block with height 100
+
 
 ## Available options
 
