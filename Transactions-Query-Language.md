@@ -14,6 +14,30 @@ Example:
 
 Will show transactions from block 7917597195203393333
 
+* `fromHeight`: Starting height of transaction (integer)
+
+Example: 
+
+`fromHeight=10` 
+
+Will show transactions starting from block with height 10
+
+* `minAmount`: Transactions with amount not less than specified (integer)
+
+Example: 
+
+`minAmount=5000000` 
+
+Will show transactions with minimum transferred amount 0.5 ADM
+
+* `maxAmount`: Transactions with amount not more than specified (integer)
+
+Example: 
+
+`maxAmount=5000000` 
+
+Will show transactions with maximum transferred amount 0.5 ADM
+
 * `senderId`: Sender address (String)
 
 Example: 
@@ -37,6 +61,13 @@ Example:
 `inId=U15423595369615486571` 
 
 Will show transactions from or to address U15423595369615486571
+* `toHeight`: Finishing height of transaction (integer)
+
+Example: 
+
+`toHeight=10` 
+
+Will show transactions ending at block with height 10
 
 * `type`: Transaction type (Number)
 
