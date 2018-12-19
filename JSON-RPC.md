@@ -586,7 +586,7 @@ It send tokens to specific ADAMANT address
 ##### Parameters
 * `address`: ADAMANT address to send tokens to
 * `amount`: Amount of tokens to send
-* `passphrase` (optional): passphrase of account to use, if not given the one from config is used.
+* `passPhrase` (optional): passphrase of account to use, if not given the one from config is used.
 
 ##### Returns
 
