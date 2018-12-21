@@ -441,7 +441,7 @@ To set sender account, you can do it [in two ways](https://github.com/Adamant-im
 
 ### Example
 ```
-adm send tokens U15531909278942872097 1ADM --passPhrase="shift credit run sea order flower tribe invest march govern blanket absorb"
+adm send tokens U15531909278942872097 1ADM --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
 
 Answer example:
