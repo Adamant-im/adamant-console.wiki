@@ -34,6 +34,8 @@ Interacting with ADAMANT accounts.
 ### Description
 Command can be executed as `account new`, it doesn't require any options.
 It creates new ADAMANT account and provide account data in [[JSON format|JSON-Answer-formats#new]].
+
+Account is created locally, and passPhrase/ privateKey created locally. It is safe.
 ### Command Format
 ```account new```
 
