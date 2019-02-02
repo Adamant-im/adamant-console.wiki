@@ -1,4 +1,4 @@
-There are two ways of interacting with ADAMANT blockchain. You can use command-line interface (CLI) or JSON-RPC on your choice. This page describes JSON RPC commands. It can be useful to look [alternative CLI commands](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands/) also.
+There are two ways of interacting with ADAMANT blockchain. You can use command-line interface (CLI) or JSON-RPC on your choice. This page describes JSON RPC commands. It can be useful to look at [alternative CLI commands](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands/) also.
 
 To run commands with JSON-RPC, daemon should be started, and [Adamant-console should be installed and configured](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration).
 
@@ -52,10 +52,10 @@ none
 
 ##### Returns
 
-* `address` — Generated wallet's address
-* `passPhrase` — Generated wallet's passphrase
-* `publicKey` — Generated wallet's publicKey
-* `privateKey`— Generated wallet's privateKey
+* `address` — generated wallet's address
+* `passPhrase` — generated wallet's passphrase
+* `publicKey` — generated wallet's publicKey
+* `privateKey`— generated wallet's privateKey
 
 ##### Example
 ```js
@@ -107,21 +107,19 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clientVersion","params":[],"id":
 
 Returns information about specific ADAMANT address (account). 
 
-Address must be registered in network, it means it should have at least one income transaction. 
+Address must be registered in network, it means it should have at least one income transaction. Other way method will throw `not found` error.
 
 Public key will be `null` if adress has no outcome transations, such accounts are not [initilized](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd). It is impossible to send messages to uninitilized accounts.
-
-Please note that if account hasn't made any receiving/sending transaction, it can throw not found error.
 
 ##### Parameters
 `address`: ADAMANT address to fetch information for
 
 ##### Returns
 
-* `address` - address name
-* `unconfirmedBalance` - unconfirmed balance
-* `balance` - confirmed balance
-* `publicKey` - account publickey
+* `address` — address (account) id, like U1575910021083268491
+* `unconfirmedBalance` — unconfirmed (pending) balance
+* `balance` — confirmed balance
+* `publicKey` — account public key
 
 ##### Example
 ```js
@@ -150,28 +148,26 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getAddress","params":["U79721312
 
 #### getBlock
 
-Returns information about specific block
-
+Returns information about specific block in blockchain.
 
 ##### Parameters
 `block`: block number
 
 ##### Returns
 
-* `id` - Block number
-* `timestamp` - Block timestamp
-* `height` - block height
-* `previousBlock` - Previous block number
-* `numberOfTransactions` - number of transactions in block
-* `totalAmount` - total amount of tokens in this block (fee + forged)
-* `totalFee` - 
-* `reward` - 
-* `payloadLength` - 
-* `payloadHash` - 
-* `generatorPublicKey` - Public key of block forger
-* `generatorId` - Address of block forger
-* `blockSignature` - block signature
-* `confirmations` - confirmations
+* `id` — block number
+* `timestamp` — block timestamp
+* `height` — block height
+* `previousBlock` — previous block number
+* `numberOfTransactions` — number of transactions in block
+* `totalAmount` — total amount transferred in block
+* `totalFee` — total fee for all transactions in block
+* `reward` — reward of this block forger
+* `totalForged` — totalFee + reward
+* `generatorPublicKey` — public key of block forger
+* `generatorId` — address of block forger
+* `blockSignature` — block signature
+* `confirmations` — confirmations by network
 
 ##### Example
 ```js
