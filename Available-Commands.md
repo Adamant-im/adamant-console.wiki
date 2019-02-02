@@ -414,6 +414,10 @@ Answer example:
 ### Description
 To run [[JSON RPC]] server, you can user `rpc server` command. It starts JSON-RPC server on port defined in [configuration file](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration#setting-network-and-nodes).
 
+When you start RPC server, machine will turn into listening mode and bash will be unavailable. To run JSON RPC commands from the same machine, you should use run new instance/ terminal window.
+
+To stop RPC server, press `Cltl + C`.
+
 ### Command Format
 ``` rpc server ```
 
