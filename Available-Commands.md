@@ -444,7 +444,7 @@ To set sender account, you can do it [in two ways](https://github.com/Adamant-im
 
 `address` must be an address in ADAMANT network. It is a recepient of tokens.
 
-`amount` can be written in two ways. If you add *ADM* to amount, it will transfer amount of ADM tokens (simple to understand). If you omit it, integer amount of 1/10^8 tokens will be transfered (ADM * 100000000).
+`amount` can be written in two ways. If you add *ADM* to amount, it will transfer amount of ADM tokens (simple to understand). If you omit it, integer amount of 1/10^8 tokens will be transfered (1 ADM = 100000000).
 
 ### Example
 ```
