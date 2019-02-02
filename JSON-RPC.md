@@ -203,7 +203,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlock","params":["14889898444
 
 #### getBlocks
 
-Returns blocks for the defined criteria. Conditions are written in [[Transactions-Query-Language|Transactions-Query-Language]]
+Returns blocks for the defined criteria. Conditions are written in [[Transactions-Query-Language|Transactions-Query-Language]].
 
 
 ##### Parameters
@@ -211,7 +211,7 @@ Returns blocks for the defined criteria. Conditions are written in [[Transaction
 
 ##### Returns
 
-Array of [blocks](#getBlock)
+Array of [blocks](#getBlock).
 
 ##### Example
 ```js
@@ -246,7 +246,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlocks","params":["height=1",
 
 #### getDelegate
 
-Returns information about specific delegate
+Returns information about specific delegate.
 
 
 ##### Parameters
@@ -254,14 +254,14 @@ Returns information about specific delegate
 
 ##### Returns
 
-* `username` - Delegate Username
-* `address` - Delegate Address
-* `publicKey` - Delegate publicKey
-* `vote` - Vote Weight in older system
-* `votesWeight` - Vote Weight in Fair dPoS
-* `producedblocks` - number of forged block
-* `missedblocks` - number of missed blocks
-* `rank` - position in delegate rating
+* `username` — delegate's Username
+* `address` — delegate's Address
+* `publicKey` — delegate's publicKey
+* `vote` — vote weight in older system (not used)
+* `votesWeight` — vote weight in Fair dPoS
+* `producedblocks` — number of forged block
+* `missedblocks` — number of missed blocks
+* `rank` — position in delegate rating
 
 ##### Example
 ```js
@@ -292,26 +292,25 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getDelegate","params":["lake"],"
 
 #### getTransaction
 
-Returns information about specific transaction
-
+Returns information about specific transaction.
 
 ##### Parameters
 `txId`: transaction id
 
 ##### Returns
 
-* `id` - transaction id
-* `timestamp` - transaction timestamp
-* `height` - transaction height
-* `type` - transaction type
-* `amount` - transaction amount
-* `fee` - transaction fee
-* `senderId` - Sender Address
-* `senderPublicKey` - Sender publicKey
-* `recipientId` - Recipient Address (if transaction have recipient)
-* `recipientPublicKey` - Recipient publicKey (if transaction have recipient)
-* `signature` - Transaction signature
-* `confirmations` - confirmations
+* `id` — transaction id
+* `timestamp` — transaction timestamp
+* `height` — transaction height
+* `type` — transaction type
+* `amount` — transaction amount
+* `fee` — transaction fee
+* `senderId` — sender Address
+* `senderPublicKey` — sender's publicKey
+* `recipientId` — recipient Address (if transaction has recipient)
+* `recipientPublicKey` — recipient's publicKey (if transaction has recipient)
+* `signature` — transaction signature
+* `confirmations` — confirmations number
 
 ##### Example
 ```js
@@ -346,15 +345,14 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransaction","params":["90324
 
 #### getTransactions
 
-Returns transactions with the defined criteria. Conditions are written in [[Transactions-Query-Language|Transactions-Query-Language]]
-
+Returns transactions with the defined criteria. Conditions are written in [[Transactions-Query-Language|Transactions-Query-Language]].
 
 ##### Parameters
 `condition`: array of conditions
 
 ##### Returns
 
-Array of [transactions](#getTransaction)
+Array of [transactions](#getTransaction).
 
 ##### Example
 ```js
@@ -387,14 +385,14 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactions","params":["inId
 ***
 #### getTransactionsInBlockById
 
-Returns transactions within specific Block by BlockId
+Returns transactions within specific Block by BlockId.
 
 ##### Parameters
-`blockId`: Block id to fetch transactions for
+`blockId`: block id to fetch transactions for
 
 ##### Returns
 
-Array of [transactions](#getTransaction)
+Array of [transactions](#getTransaction).
 
 ##### Example
 ```js
@@ -429,10 +427,10 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsInBlockById","par
 
 #### getTransactionsInBlockByHeight
 
-Returns transactions within specific Block by its height
+Returns transactions within specific Block by its height.
 
 ##### Parameters
-`height`: Height of the block to fetch transactions for
+`height`: height of the block to fetch transactions for
 
 ##### Returns
 
@@ -478,7 +476,7 @@ Returns received transactions for specific ADAMANT address.
 
 ##### Returns
 
-Array of [transactions](#getTransaction)
+Array of [transactions](#getTransaction).
 
 ##### Example
 ```js
@@ -529,14 +527,14 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsReceivedByAddress
 
 #### nodeHeight
 
-Returns current node height
+Returns current node height.
 
 ##### Parameters
 none
 
 ##### Returns
 
-`Number` - Node height
+`Number` result — node height
 
 ##### Example
 ```js
@@ -555,15 +553,15 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"nodeHeight","params":[],"id":81}
 
 #### nodeVersion
 
-Returns node version
+Returns node version.
 
 ##### Parameters
 none
 
 ##### Returns
 
-* `commit` - Git commit hash for current node build
-* `version` - Current node version
+* `commit` — Git commit hash for current node build
+* `version` — current node version
 
 ##### Example
 ```js
@@ -585,17 +583,16 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"nodeVersion","params":[],"id":82
 
 #### sendTokens
 
-It send tokens to specific ADAMANT address
+Send tokens to specific ADAMANT address.
 
 ##### Parameters
 * `address`: ADAMANT address to send tokens to
-* `amount`: Amount of tokens to send
-* `passPhrase` (optional): passphrase of account to use, if not given the one from config is used.
+* `amount`: amount to send. It is integer amount of 1/10^8 ADM tokens (1 ADM = 100000000)
+* `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
 
 ##### Returns
 
-`Number` - new transaction Id
-
+`Number` — transaction Id
 
 ##### Example
 ```js
