@@ -191,7 +191,7 @@ It returns `height` field with current node height value
 ## version
 Result of [[node version|Available-Commands#version-1]] command. 
 
-It returns `version` field with current node version value, and `commit` field with hash for current build commit. Commit data can be retrieved from github. (https://github.com/Adamant-im/adamant/commit/[COMMIT_HASH])
+It returns `version` field with current node version value, and `commit` field with hash of current build GitHub commit. Commit data can be retrieved from GitHub with the link like https://github.com/Adamant-im/adamant/commit/[COMMIT_HASH].
  
 ```
 {
