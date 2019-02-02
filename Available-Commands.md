@@ -169,8 +169,7 @@ This command returns information about ADAMANT network address (account), inform
 ### Command Format
 ``` get address <address> ```
 
-Address must be initialized address in ADAMANT network.  
-Initialized address is the address that has any transaction.
+Address must be [initialized address in ADAMANT network](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd).  
 
 ### Example
 ```
