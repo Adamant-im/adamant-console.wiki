@@ -6,6 +6,8 @@ To run commands with JSON-RPC, daemon should be started, and [Adamant-console sh
 
 To start JSON-RPC daemon you need to run Adamant-console with [[rpc server|Available-Commands#server]] command.
 
+It is **highly recommended** to run RPC server locally, as commands and results will contain sensetive data like passPhrase.
+
 ## Curl examples explained
 
 *curl* examples below might return a response with error because of default content type, set on machine. On some servers `--data` option set to `application/x-www-form-urlencoded` by default, but `application/json` is needed. To fix this, set header by placing `-H "Content-Type: application/json"` for any command you run.
