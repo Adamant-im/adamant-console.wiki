@@ -1,17 +1,21 @@
+There are two ways of interacting with ADAMANT blockchain. You can use command-line interface (CLI) or JSON-RPC on your choice. This page describes JSON RPC commands. It can be useful to look [alternative CLI commands](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands/) also.
+
+To run commands with JSON-RPC, daemon should be started, and [Adamant-console should be installed and configured](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration).
+
 ## Starting JSON-RPC daemon
 
 To start JSON-RPC daemon you need to run Adamant-console with [[rpc server|Available-Commands#server]] command.
 
 ## Curl examples explained
 
-*curl* examples below might return a response with error because of default content type, set on machine. On some servers `--data` option set to `application/x-www-form-urlencoded` by default, but we need `application/json`. To fix this, set header by placing `-H "Content-Type: application/json"` for any command you run.
+*curl* examples below might return a response with error because of default content type, set on machine. On some servers `--data` option set to `application/x-www-form-urlencoded` by default, but `application/json` is needed. To fix this, set header by placing `-H "Content-Type: application/json"` for any command you run.
 
 Here is an example:
 ```
 curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}' -H "Content-Type: application/json"
 ```
 
-The examples below suppose you run locally installed Adamant-console with port number set in configuration file. If you want to override it, set the last argument given to `curl`, like `http://127.0.0.1:5080`. 
+Examples below also suppose you run locally installed Adamant-console with port number set in configuration file. If you want to override it, set the last argument given to `curl` like `http://127.0.0.1:5080`. 
 
 Here is an example:
 ```
@@ -41,17 +45,17 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 
 #### accountNew
 
-It creates new ADAMANT account and provide account data.
+It creates new ADAMANT account and provides account data.
 
 ##### Parameters
 none
 
 ##### Returns
 
-* `address` - Generated wallet address
-* `passPhrase` - Generated wallet passphrase
-* `publicKey` - Generated wallet publicKey
-* `privateKey`- Generated wallet privateKey
+* `address` — Generated wallet's address
+* `passPhrase` — Generated wallet's passphrase
+* `publicKey` — Generated wallet's publicKey
+* `privateKey`— Generated wallet's privateKey
 
 ##### Example
 ```js
@@ -75,14 +79,14 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 
 #### clientVersion
 
-Returns current client version
+Returns current client (Adamant-console) version number.
 
 ##### Parameters
 none
 
 ##### Returns
 
-`String` - client version
+`String` result — client version
 
 ##### Example
 ```js
@@ -101,7 +105,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clientVersion","params":[],"id":
 
 #### getAddress
 
-Returns information about specific ADAMANT address. 
+Returns information about specific ADAMANT address (account). 
+
+Address must be registered in network, it means it should have at least one income transaction. 
+
+Public key will be `null` if adress has no outcome transations, such accounts are not [initilized](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd). It is impossible to send messages to uninitilized accounts.
 
 Please note that if account hasn't made any receiving/sending transaction, it can throw not found error.
 
