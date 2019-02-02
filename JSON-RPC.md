@@ -55,7 +55,7 @@ none
 * `address` — generated wallet's address
 * `passPhrase` — generated wallet's passphrase
 * `publicKey` — generated wallet's publicKey
-* `privateKey`— generated wallet's privateKey
+* `privateKey` — generated wallet's privateKey
 
 ##### Example
 ```js
@@ -434,7 +434,7 @@ Returns transactions within specific Block by its height.
 
 ##### Returns
 
-Array of [transactions](#getTransaction)
+Array of [transactions](#getTransaction).
 
 ##### Example
 ```js
