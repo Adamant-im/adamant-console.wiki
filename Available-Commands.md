@@ -169,7 +169,9 @@ This command returns information about ADAMANT network address (account), inform
 ### Command Format
 ``` get address <address> ```
 
-Address must be [initialized address in ADAMANT network](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd).  
+Address must be registered in network, it means it should have at least one income transaction. 
+
+Public key will be `null` if adress has no outcome transations, such accounts are not [initilized](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd). It is impossible to send messages to uninitilized accounts.
 
 ### Example
 ```
