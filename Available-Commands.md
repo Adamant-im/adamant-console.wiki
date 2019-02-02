@@ -416,7 +416,7 @@ To run [[JSON RPC]] server, you can user `rpc server` command. It starts JSON-RP
 
 When you start RPC server, machine will turn into listening mode and bash will be unavailable. To run JSON RPC commands from the same machine, you should use run new instance/ terminal window.
 
-To stop RPC server, press `Cltl + C`.
+To stop RPC server, press `Ctrl + C`.
 
 ### Command Format
 ``` rpc server ```
