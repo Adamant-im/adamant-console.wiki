@@ -357,7 +357,7 @@ Answer example:
 }
 ```
 # Node
-Node related commands
+Commands to get Height and Version info from connected to Adamant-console node.
 
 ## height
 ### Description
