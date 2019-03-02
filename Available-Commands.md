@@ -443,7 +443,7 @@ To send message from account, you can use `send message` command.
 
 To set sender account, you can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
 
-`address` must be an address in ADAMANT network. It is a recipient of tokens.
+`address` must be an address in ADAMANT network. It is a recipient of message.
 
 `text` text message to send
 
