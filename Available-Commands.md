@@ -18,6 +18,7 @@ Table of contents:
 - [RPC](#rpc)
 	- [server](#server)
 - [Send](#send)
+	- [message](#message)
 	- [tokens](#tokens)
 - [Vote](#vote)
 	- [for](#for)
@@ -432,6 +433,36 @@ JSON-RPC server listening on port 5080
 ```
 
 # Send
+## message
+### Description
+To send message from account, you can use `send message` command.
+
+### Command Format
+
+``` send message <address> <text> ```
+
+To set sender account, you can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
+
+`address` must be an address in ADAMANT network. It is a recipient of tokens.
+
+`text` text message to send
+
+### Example
+```
+adm send message U15531909278942872097 "Hello Man" --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
+```
+
+Answer example:
+```
+{
+    "success": true,
+    "nodeTimestamp": 37486967,
+    "transactionId": "18412470054836757895"
+}
+```
+
+Then, with `transactionId` you can get transaction's details.
+
 ## tokens
 ### Description
 To send tokens from account, you can use `send tokens` command.
@@ -442,7 +473,7 @@ To send tokens from account, you can use `send tokens` command.
 
 To set sender account, you can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
 
-`address` must be an address in ADAMANT network. It is a recepient of tokens.
+`address` must be an address in ADAMANT network. It is a recipient of tokens.
 
 `amount` can be written in two ways. If you add *ADM* to amount, it will transfer amount of ADM tokens (simple to understand). If you omit it, integer amount of 1/10^8 tokens will be transfered (1 ADM = 100000000).
 
