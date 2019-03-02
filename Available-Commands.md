@@ -443,7 +443,7 @@ To send message from account, you can use `send message` command.
 
 To set sender account, you can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
 
-`address` must be an address in ADAMANT network. It is a recipient of message.
+`address` must be an [initialized address](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd) in ADAMANT network. It is a recipient of message. If address is not initialized, recipient's public key can't be fetched and node will return `{"success":false, "error":"Unknown Address"}`.
 
 `text` text message to send
 
