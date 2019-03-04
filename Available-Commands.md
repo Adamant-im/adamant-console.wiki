@@ -445,11 +445,11 @@ To set sender account, you can do it [in two ways](https://github.com/Adamant-im
 
 `address` must be an [initialized address](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd) in ADAMANT network. It is a recipient of message. If address is not initialized, recipient's public key can't be fetched and node will return `{"success":false, "error":"Unknown Address"}`.
 
-`text` text message to send. Text will be encrypted as specified in [AIP-4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4). Node accepts maximum encrypted text length of 20480 hex symbols, so approximate maximum unencrypted text length is about 13000 utf-8 symbols. Transaction fee depends on text length, 0.001 ADM per 255 encrypted hex symbols.
+`text` text message to send. Text will be encrypted as specified in [AIP-4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4). Node accepts maximum encrypted text length of 20480 hex symbols, so approximate maximum unencrypted text length is about 13000 utf-8 symbols. Transaction fee depends on text length, and approximately 0.001 ADM per 255 unencrypted symbols.
 
 ### Example
 ```
-adm send message U15531909278942872097 "Hello Man" --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
+adm send message U15531909278942872097 "🅼🅰🅺🅴 🅰 🆂🅼🅸🅻🅴, 🆈🅾🆄'🆁🅴 🅾🅽 🅲🅰🅽🅳🅸🅳 🅲🅰🅼🅴🆁🅰!" --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
 
 Answer example:
