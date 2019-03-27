@@ -469,7 +469,7 @@ Then, with `transactionId` you can get transaction's details.
 adm send message U15531909278942872097 "First line\lineSecond line" --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
 
-This commands sends a message:
+This command sends a message:
 ```
 First line
 Second line
