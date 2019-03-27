@@ -447,7 +447,7 @@ To set sender account, you can do it [in two ways](https://github.com/Adamant-im
 
 `text` text message to send. Text will be encrypted as specified in [AIP-4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4). Node accepts maximum encrypted text length of 20480 hex symbols, so approximate maximum unencrypted text length is about 13000 utf-8 symbols. Transaction fee depends on text length, and approximately 0.001 ADM per 255 unencrypted symbols. 
 
-To send message with new lines you should replace all newline symbols with `\line`.
+To insert in `text` a Newline (\n, line ending or line break), insert `\line`.
 
 ### Example
 ```
@@ -464,6 +464,19 @@ Answer example:
 ```
 
 Then, with `transactionId` you can get transaction's details.
+
+```
+adm send message U15531909278942872097 "First line\lineSecond line" --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
+```
+
+This commands sends a message:
+```
+First line
+Second line
+```
+
+
+
 
 ## tokens
 ### Description
