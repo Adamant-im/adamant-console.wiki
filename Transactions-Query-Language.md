@@ -9,9 +9,7 @@ All parameters are *joined with "OR" by default*. To join with "AND" specify `an
 * `blockId`: Block id of transaction (String)
 
 > Example: 
-
 > `blockId=7917597195203393333` 
-
 > Will show transactions from block 7917597195203393333
 
 * `fromHeight`: Starting height of transaction (integer)
