@@ -16,19 +16,25 @@ All parameters are *joined with "OR" by default*. To join with "AND" specify `an
 
 * `fromHeight`: Starting height of transaction (integer)
 
-Example: 
+> Example: 
 
-`fromHeight=10` 
+> `fromHeight=10` 
 
-Will show transactions starting from block with height 10
+> Will show transactions starting from block with height 10
 
 * `minAmount`: Transactions with amount not less than specified (integer)
 
-Example: 
+> Example: 
 
-`minAmount=5000000` 
+> `minAmount=5000000` 
 
-Will show transactions with minimum transferred amount 0.5 ADM
+> Will show transactions with minimum transferred amount 0.5 ADM
+
+> Example: 
+
+> `minAmount=1` 
+
+> Will show all token transfer transactions, including both direct transfers, and In-Chat transfers
 
 * `maxAmount`: Transactions with amount not more than specified (integer)
 
