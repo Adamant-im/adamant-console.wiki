@@ -2,17 +2,17 @@ Query language used to filter transactions for [`get transactions` command](http
 
 Transaction queries consist of multiple pairs of keys and values, with `,` as separator.
 
-All parameters are joined with "OR" by default. To join with "AND" specify `AND:` in front of key-value pair.
+All parameters are *joined with "OR" by default*. To join with "AND" specify `and:` in front of key-value pair.
 
 ## Available parameters for Transaction Filter
 
 * `blockId`: Block id of transaction (String)
 
-Example: 
+> Example: 
 
-`blockId=7917597195203393333` 
+> `blockId=7917597195203393333` 
 
-Will show transactions from block 7917597195203393333
+> Will show transactions from block 7917597195203393333
 
 * `fromHeight`: Starting height of transaction (integer)
 
