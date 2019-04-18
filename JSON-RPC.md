@@ -359,7 +359,7 @@ Array of [transactions](#getTransaction).
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactions","params":["inId=U7972131227889954319","type=0","limit=1","orderBy=timestamp:desc"],"id":70}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactions","params":["inId=U7972131227889954319","and:type=0","limit=1","orderBy=timestamp:desc"],"id":70}'
 
 // Result
 {
