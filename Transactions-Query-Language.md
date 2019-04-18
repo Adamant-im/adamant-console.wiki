@@ -1,4 +1,4 @@
-Query language used to filter transactions for [`get transactions` command](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands#transactions).
+Query language used to filter transactions for [`get transactions`](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands#transactions) command.
 
 Transaction queries consist of multiple pairs of keys and values, with `,` as separator.
 
@@ -127,9 +127,13 @@ Example:
 
 ## Complex query examples
 
-`get transactions "inId=U15423595369615486571,type=0,limit=1,orderBy=timestamp:desc"`
+`get transactions "inId=U15423595369615486571,and:minAmount=1,orderBy=timestamp:desc"`
 
-Will get 1 last token transfer transaction where address U15423595369615486571 is recipient or sender.
+Will get all token transfer transactions (including both direct transfers, and In-Chat transfers) where address U15423595369615486571 is recipient or sender.
+
+`get transactions "inId=U15423595369615486571,and:type=0,limit=1,orderBy=timestamp:desc"`
+
+Will get 1 last token transfer transaction where address U15423595369615486571 is recipient or sender. Note: In-Chat token transfer transactions will not be considered, as they are `type=8`.
 
 `get transactions "blockId=7917597195203393333,and:recipientId=U18322695495053155871,orderBy=timestamp:asc"`
 
