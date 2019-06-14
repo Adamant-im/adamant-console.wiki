@@ -32,6 +32,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 - [getBlock](#getBlock)
 - [getBlocks](#getBlocks)
 - [getDelegate](#getDelegate)
+- [getMessage](#getMessage)
 - [getTransaction](#getTransaction)
 - [getTransactions](#getTransactions)
 - [getTransactionsInBlockById](#getTransactionsInBlockById)
@@ -286,6 +287,64 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getDelegate","params":["lake"],"
 		"rank": 106,
 		"approval": 0.02,
 		"productivity": 0
+	}
+}
+```
+
+***
+#### getMessage
+
+Returns information about specific message with decoding it if keys are available. Returns error if message can't be decoded, or if this is not chat transaction
+
+##### Parameters
+`txId`: transaction id
+
+##### Returns
+
+* `id` — transaction id
+* `timestamp` — transaction timestamp
+* `height` — transaction height
+* `type` — transaction type
+* `amount` — transaction amount
+* `fee` — transaction fee
+* `senderId` — sender Address
+* `senderPublicKey` — sender's publicKey
+* `recipientId` — recipient Address (if transaction has recipient)
+* `recipientPublicKey` — recipient's publicKey (if transaction has recipient)
+* `signature` — transaction signature
+* `confirmations` — confirmations number
+* `asset` - message asset
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getMessage","params":["9032456563660766013"],"id":69}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 69,
+	"result": {
+		"id": "9032456563660766013",
+		"height": 6470038,
+		"blockId": "8498563092326573696",
+		"type": 8,
+		"timestamp": 39557274,
+		"senderPublicKey": "741d3d1f52e609eef981e9ab370ec1e7c3ff70cafad94691937a2bb6d84bbff2",
+		"senderId": "U9203183357885757380",
+		"recipientId": null,
+		"recipientPublicKey": null,
+		"amount": 0,
+		"fee": 100000,
+		"signature": "c8508a7acc9056e485ec40e9ef3805dd113e4f6ac8088e1ee12ac468b2531e987dff50227b73ea725ab46d1a05f0e9615a1525191b174a4e786871df0c77710f",
+		"signatures": [],
+		"confirmations": 886,
+		"asset": {
+                     "chat": {
+                         "message": "test\ntest\ntest",
+                         "type": 1
+                      }
+                }
 	}
 }
 ```
