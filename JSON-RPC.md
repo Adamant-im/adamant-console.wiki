@@ -294,10 +294,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getDelegate","params":["lake"],"
 ***
 #### getMessage
 
-Returns information about specific message with decoding it if keys are available. Returns error if message can't be decoded, or if this is not chat transaction
+Returns information about specific message and decoded it if passPhrase provided. Returns error if message can't be decoded, or if transaction is not of [chat type 8](https://aips.adamant.im/AIPS/aip-10#transaction-types).
 
 ##### Parameters
-`txId`: transaction id
+* `txId`: transaction id
+* `passPhrase` (optional): passphrase of account able to decrypt. If not set, passPhrase form config file is used
 
 ##### Returns
 
@@ -313,7 +314,9 @@ Returns information about specific message with decoding it if keys are availabl
 * `recipientPublicKey` — recipient's publicKey (if transaction has recipient)
 * `signature` — transaction signature
 * `confirmations` — confirmations number
-* `asset` - message asset
+* `asset` — message decoded contents
+
+`asset` can be [Basic Encrypted Message](https://aips.adamant.im/AIPS/aip-4), or may include [Rich Text Asset](https://aips.adamant.im/AIPS/aip-5).
 
 ##### Example
 ```js
