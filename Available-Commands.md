@@ -278,12 +278,17 @@ Answer example:
 
 ## message
 ### Description
-Returns information about message, decoding it. Return data is in [[JSON format|JSON-Answer-formats#transaction]].
+Returns information about message and the message itself decoded. Return data is in [[JSON format|JSON-Answer-formats#transaction]]. Works the same way as [get transaction](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands#transaction), but returns `asset` decoded.
+
+`asset` can be [Basic Encrypted Message](https://aips.adamant.im/AIPS/aip-4), or may include [Rich Text Asset](https://aips.adamant.im/AIPS/aip-5).
+
 ### Command Format
 
 ``` get message <transaction id> ```
 
-Where `transaction id` is unique number, identifying transaction in ADAMANT network. 
+Where `transaction id` is unique number, identifying transaction in ADAMANT network. Transaction should be of [`type 8`](https://aips.adamant.im/AIPS/aip-10#transaction-types). 
+
+To decode message, provide `passPhrase`. You can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
 
 ### Example
 ```
