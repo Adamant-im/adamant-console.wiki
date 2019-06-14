@@ -10,6 +10,7 @@ Table of contents:
 	- [address](#address)
 	- [block](#block)
 	- [delegate](#delegate-1)
+	- [message](#message)
 	- [transaction](#transaction)
 	- [transactions](#transactions)
 - [Node](#node)
@@ -18,7 +19,7 @@ Table of contents:
 - [RPC](#rpc)
 	- [server](#server)
 - [Send](#send)
-	- [message](#message)
+	- [message](#message-1)
 	- [tokens](#tokens)
 - [Vote](#vote)
 	- [for](#for)
@@ -275,6 +276,49 @@ Answer example:
 }
 ```
 
+## message
+### Description
+Returns information about message, decoding it. Return data is in [[JSON format|JSON-Answer-formats#transaction]].
+### Command Format
+
+``` get message <transaction id> ```
+
+Where `transaction id` is unique number, identifying transaction in ADAMANT network. 
+
+### Example
+```
+adm get message 8478242028679662520
+```
+
+Answer example:
+```
+{
+    "success": true,
+    "nodeTimestamp": 56149592,
+    "transaction": {
+        "id": "84782420286796422521",
+        "height": 5435334,
+        "blockId": "1232363614186036243",
+        "type": 8,
+        "timestamp": 0149531,
+        "senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
+        "senderId": "U15423595369615486571",
+        "recipientId": "U18322695495053155871",
+        "recipientPublicKey": "51a0ade2c0184d0049130c06911bbf30dc79de715ba29b7496ab443cf49ea5d7",
+        "amount": 0,
+        "fee": 100000,
+        "signature": "6aa73a67d30ae31638254752d7f4314bda3c0959072034bd598e34e7c6d171256dfc7b3c94346e65eaaedab1c1f398be53bbe102a87d53103e9090cadd9bb405",
+        "signatures": [],
+        "confirmations": 2,
+        "asset": {
+            "chat": {
+                "message": "test\ntest\ntest",
+                "type": 1
+            }
+        }
+    }
+}
+```
 ## transaction
 ### Description
 Provides information about specific transaction. Return data is in [[JSON format|JSON-Answer-formats#transaction]].
