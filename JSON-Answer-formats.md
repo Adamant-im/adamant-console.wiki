@@ -16,9 +16,9 @@ If there is an error, explanation will be available in `error` field:
 ## new
 Result of [[account new|Available-Commands#new]] command. 
 
-It returns `account` field with address/publicKey/privateKey/passPhrase parameters. 
+It returns `account` field with address/publicKey/privateKey/passPhrase parameters. Account is created locally, and passPhrase/ privateKey created locally. It is safe.
 
-**Important:** Do not share `passPhrase` and `privateKey` with anyone. Also, you are resposible for saving and backup of this data. Is is *necessary* to have them to access account.
+**Important:** Do not share `passPhrase` and `privateKey` with anyone. Also, you are responsible for saving and backup of this data. Is is *necessary* to have them to access account.
  
 ```
 {
@@ -31,6 +31,7 @@ It returns `account` field with address/publicKey/privateKey/passPhrase paramete
     }
 }
 ```
+
 # Client
 ## version
 Result of [[client version|Available-Commands#version]] command. 
