@@ -31,7 +31,7 @@ It returns `account` field with address/publicKey/privateKey/passPhrase paramete
     }
 }
 ```
-# Cient
+# Client
 ## version
 Result of [[client version|Available-Commands#version]] command. 
 It returns `version` field with current client version.
