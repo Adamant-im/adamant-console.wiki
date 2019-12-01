@@ -1,10 +1,32 @@
 # Installation of Adamant-console
 
-## Install using npm directly
+## Install using npm
 
 Command below will install adamant-console globally:
 ```
 npm install -g adamant-console
+```
+
+### Update using npm
+
+For update, check you currently installed adamant-console:
+```
+npm list -g adamant-console | grep adamant
+```
+
+or the same using Console:
+```
+adm client version
+```
+
+Check latest available adamant-console in npm:
+```
+npm view adamant-console version
+```
+
+If newer version is available, update adamant-console:
+```
+npm update -g adamant-console
 ```
 
 ## Build Adamant-console from source
@@ -16,7 +38,7 @@ chmod a+x index.js #making executable
 link index.js /usr/local/bin/adm #create symlink
 ``` 
 
-Then you can use Adamant-console as **adm**, alternatively you can run it without making executable:
+Then you can use Adamant-console as `adm`, alternatively you can run it without making executable:
 ```
 node index.js
 
