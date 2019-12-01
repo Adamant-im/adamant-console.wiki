@@ -289,7 +289,7 @@ Returns information about message and the message itself decoded. Return data is
 
 Where `transaction id` is unique number, identifying transaction in ADAMANT network. Transaction should be of [`type 8`](https://aips.adamant.im/AIPS/aip-10#transaction-types). 
 
-To decode a message, provide `passPhrase`. You can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with). If wrong passPhare, an error will occur.
+To decode a message, provide `passPhrase`. You can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with). If wrong passPhare used to decrypt a message, an error will occur.
 
 ### Example
 ```
@@ -490,7 +490,7 @@ To send message from account, you can use `send message` command.
 
 ### Command Format
 
-``` send message <address> <text> ```
+``` send message <address> <text> <amount> ```
 
 To set sender account, you can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
 
@@ -499,6 +499,8 @@ To set sender account, you can do it [in two ways](https://github.com/Adamant-im
 `text` text message to send. Text will be encrypted as specified in [AIP-4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4). Node accepts maximum encrypted text length of 20480 hex symbols, so approximate maximum unencrypted text length is about 13000 utf-8 symbols. Transaction fee depends on text length, and approximately 0.001 ADM per 255 unencrypted symbols. 
 
 To insert in `text` a Newline (\n, line ending or line break), insert `\line`.
+
+`amount` is optional parameter, which allows to [send tokens](#tokens) with a `text` comment. `amount` can be written in two ways. If you add *ADM* to amount, it will transfer amount of ADM tokens (simple to understand). If you omit it, integer amount of 1/10^8 tokens will be transfered (1 ADM = 100000000).
 
 ### Example
 ```
@@ -524,6 +526,16 @@ This command sends a message:
 ```
 First line
 Second line
+```
+
+Examples of sending ADM tokens with comment:
+
+```
+adm send message U16189664252187503076 "Any comment here" 1.2ADM
+```
+
+```
+adm send message U16189664252187503076 "Any comment here" 120000000
 ```
 
 ## rich or signal
@@ -560,6 +572,8 @@ Answer example:
 ## tokens
 ### Description
 To send tokens from account, you can use `send tokens` command.
+
+Note: to send tokens with comment, use [send message](#message-1) instead.
 
 ### Command Format
 
