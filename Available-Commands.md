@@ -20,6 +20,7 @@ Table of contents:
 	- [server](#server)
 - [Send](#send)
 	- [message](#message-1)
+	- [rich or signal](#rich-or-signal)
 	- [tokens](#tokens)
 - [Vote](#vote)
 	- [for](#for)
@@ -288,7 +289,7 @@ Returns information about message and the message itself decoded. Return data is
 
 Where `transaction id` is unique number, identifying transaction in ADAMANT network. Transaction should be of [`type 8`](https://aips.adamant.im/AIPS/aip-10#transaction-types). 
 
-To decode message, provide `passPhrase`. You can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
+To decode a message, provide `passPhrase`. You can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with). If wrong passPhare, an error will occur.
 
 ### Example
 ```
@@ -324,6 +325,7 @@ Answer example:
     }
 }
 ```
+
 ## transaction
 ### Description
 Provides information about specific transaction. Return data is in [[JSON format|JSON-Answer-formats#transaction]].
@@ -524,7 +526,35 @@ First line
 Second line
 ```
 
+## rich or signal
+### Description
+Additionally to [send message](#message-1), Console offers to send [rich and signal messages](https://github.com/Adamant-im/adamant/wiki/Message-Types).
 
+To send rich message, use `send rich` command.
+
+To send signal message, use `send signal` command.
+
+### Command Format
+
+``` send rich <address> <json> ```
+
+``` send signal <address> <json> ```
+
+It works like [send message](#message-1), but instead of `text` you should pass `json` string, describing rich message. JSON will be encrypted before broadcasting transaction.
+
+### Example
+```
+adm send rich U16189664252187503076 "{ 'type': 'eth_transaction', 'text_fallback': 'Ether transactions are not supported by application yet', 'amount': '0.002', 'comments': 'I like to send it, send it', 'hash': '0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb'}"
+```
+
+Answer example:
+```
+{
+    "success": true,
+    "nodeTimestamp": 70840622,
+    "transactionId": "11985354806437345831"
+}
+```
 
 
 ## tokens

@@ -7,9 +7,11 @@ Command below will install adamant-console globally:
 npm install -g adamant-console
 ```
 
+Console will be installed to the `/usr/lib/node_modules/adamant-console/` path.
+
 ### Update using npm
 
-For update, check you currently installed adamant-console:
+For update, check currently installed adamant-console:
 ```
 npm list -g adamant-console | grep adamant
 ```
