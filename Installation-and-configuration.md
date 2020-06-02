@@ -53,13 +53,15 @@ Config is in JSON format.
 System searches for custom config file in these locations (order priority): 
 `~/.adm/config.json`, `./config.json`.
 
-If no config is found, `config.default.json` is taken.
+If no config is found, `config.default.json` is taken. Data in custom config is merged with `config.default.json`, so you don't need to define already defined values, if you don't want to override them.
 
-Data in custom config is merged with `config.default.json`, so you don't need to define already defined values, if you don't want to override them.
+When installed using npm, config path is `/home/adamant/.nvm/versions/node/$(node -v)/lib/node_modules/adamant-console/config.default.json`. To make your own config, copy `config.default.json` to `~/.adm` and edit this file:
 
-Config file name (config.json) can be overwritten using **ADM_CONFIG_FILENAME** environment variable.
+``` bash
+mkdir ~/.adm && cp /home/adamant/.nvm/versions/node/$(node -v)/lib/node_modules/adamant-console/config.default.json ~/.adm/config.json && nano ~/.adm/config.json
+```
 
-Default config file name location (~/.adm) can be overwritten using **ADM_CONFIG_PATH** environment variable.
+Config file name (config.json) can be overwritten using **ADM_CONFIG_FILENAME** environment variable. Default config file name location (~/.adm) can be overwritten using **ADM_CONFIG_PATH** environment variable.
 
 ### Setting network and nodes
 
