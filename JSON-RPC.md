@@ -4,9 +4,9 @@ To run commands with JSON-RPC, daemon should be started, and [Adamant-console sh
 
 ## Starting JSON-RPC daemon
 
-To start JSON-RPC daemon you need to run Adamant-console with [[rpc server|Available-Commands#server]] command.
+To start JSON-RPC daemon you need to run Adamant-console with [[RPC server|Available-Commands#server]] command.
 
-It is **highly recommended** to run RPC server locally, as commands and results will contain sensetive data like passPhrase.
+It is **highly recommended** to run RPC server locally, as commands and results will contain sensitive data like passPhrase.
 
 ## Curl examples explained
 
@@ -64,6 +64,7 @@ none
 - `privateKey` — generated wallet's privateKey
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}'
@@ -88,6 +89,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 Returns current client (Adamant-console) version number.
 
 ##### Parameters
+
 none
 
 ##### Returns
@@ -95,6 +97,7 @@ none
 `String` result — client version
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"clientVersion","params":[],"id":83}'
@@ -111,11 +114,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clientVersion","params":[],"id":
 
 #### getAddress
 
-Returns information about specific ADAMANT address (account). 
+Returns information about specific ADAMANT address (account).
 
 Address must be registered in network, it means it should have at least one income transaction. Other way method will throw `not found` error.
 
-Public key will be `null` if adress has no outcome transations, such accounts are not [initilized](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd). It is impossible to send messages to uninitilized accounts.
+Public key will be `null` if address has no outcome transactions, such accounts are not [initialized](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd). It is impossible to send messages to uninitialized accounts.
 
 ##### Parameters
 
@@ -129,6 +132,7 @@ Public key will be `null` if adress has no outcome transations, such accounts ar
 - publicKey` — account public key
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getAddress","params":["U7972131227889954319"],"id":66}'
@@ -158,25 +162,27 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getAddress","params":["U79721312
 Returns information about specific block in blockchain.
 
 ##### Parameters
+
 `block`: block number
 
 ##### Returns
 
-- id` — block number
-- timestamp` — block timestamp
-- height` — block height
-- previousBlock` — previous block number
-- numberOfTransactions` — number of transactions in block
-- totalAmount` — total amount transferred in block
-- totalFee` — total fee for all transactions in block
-- reward` — reward of this block forger
-- totalForged` — totalFee + reward
-- generatorPublicKey` — public key of block forger
-- generatorId` — address of block forger
-- blockSignature` — block signature
-- confirmations` — confirmations by network
+- `id` — block number
+- `timestamp` — block timestamp
+- `height` — block height
+- `previousBlock` — previous block number
+- `numberOfTransactions` — number of transactions in block
+- `totalAmount` — total amount transferred in block
+- `totalFee` — total fee for all transactions in block
+- `reward` — reward of this block forger
+- `totalForged` — totalFee + reward
+- `generatorPublicKey` — public key of block forger
+- `generatorId` — address of block forger
+- `blockSignature` — block signature
+- `confirmations` — confirmations by network
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getBlock","params":["14889898444351917543"],"id":67}'
@@ -205,15 +211,15 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlock","params":["14889898444
 	}
 }
 ```
-***
 
+***
 
 #### getBlocks
 
 Returns blocks for the defined criteria. Conditions are written in [[Transactions-Query-Language|Transactions-Query-Language]].
 
-
 ##### Parameters
+
 `condition`: array of conditions
 
 ##### Returns
@@ -221,6 +227,7 @@ Returns blocks for the defined criteria. Conditions are written in [[Transaction
 Array of [blocks](#getBlock).
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getBlocks","params":["height=1","orderBy=timestamp:desc"],"id":96}'
@@ -249,28 +256,30 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlocks","params":["height=1",
 	}]
 }
 ```
+
 ***
 
 #### getDelegate
 
 Returns information about specific delegate.
 
-
 ##### Parameters
+
 `delegate`: delegate name
 
 ##### Returns
 
-- username` — delegate's Username
-- address` — delegate's Address
-- publicKey` — delegate's publicKey
-- vote` — vote weight in older system (not used)
-- votesWeight` — vote weight in Fair dPoS
-- producedblocks` — number of forged block
-- missedblocks` — number of missed blocks
-- rank` — position in delegate rating
+- `username` — delegate's Username
+- `address` — delegate's Address
+- `publicKey` — delegate's publicKey
+- `vote` — vote weight in older system (not used)
+- `votesWeight` — vote weight in Fair dPoS
+- `producedblocks` — number of forged block
+- `missedblocks` — number of missed blocks
+- `rank` — position in delegate rating
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getDelegate","params":["lake"],"id":68}'
@@ -296,33 +305,36 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getDelegate","params":["lake"],"
 ```
 
 ***
+
 #### getMessage
 
 Returns information about specific message and decoded it if passPhrase provided. Returns error if message can't be decoded, or if transaction is not of [chat type 8](https://aips.adamant.im/AIPS/aip-10#transaction-types).
 
 ##### Parameters
-- txId`: transaction id
-- passPhrase` (optional): passphrase of account able to decrypt. If not set, passPhrase form config file is used
+
+- `txId`: transaction id
+- `passPhrase` (optional): passphrase of account able to decrypt. If not set, passPhrase form config file is used
 
 ##### Returns
 
-- id` — transaction id
-- timestamp` — transaction timestamp
-- height` — transaction height
-- type` — transaction type
-- amount` — transaction amount
-- fee` — transaction fee
-- senderId` — sender Address
-- senderPublicKey` — sender's publicKey
-- recipientId` — recipient Address (if transaction has recipient)
-- recipientPublicKey` — recipient's publicKey (if transaction has recipient)
-- signature` — transaction signature
-- confirmations` — confirmations number
-- asset` — message decoded contents
+- `id` — transaction id
+- `timestamp` — transaction timestamp
+- `height` — transaction height
+- `type` — transaction type
+- `amount` — transaction amount
+- `fee` — transaction fee
+- `senderId` — sender Address
+- `senderPublicKey` — sender's publicKey
+- `recipientId` — recipient Address (if transaction has recipient)
+- `recipientPublicKey` — recipient's publicKey (if transaction has recipient)
+- `signature` — transaction signature
+- `confirmations` — confirmations number
+- `asset` — message decoded contents
 
 `asset` can be [Basic Encrypted Message](https://aips.adamant.im/AIPS/aip-4), or may include [Rich Text Asset](https://aips.adamant.im/AIPS/aip-5).
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getMessage","params":["9032456563660766013"],"id":69}'
@@ -363,24 +375,26 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getMessage","params":["903245656
 Returns information about specific transaction.
 
 ##### Parameters
+
 `txId`: transaction id
 
 ##### Returns
 
-- id` — transaction id
-- timestamp` — transaction timestamp
-- height` — transaction height
-- type` — transaction type
-- amount` — transaction amount
-- fee` — transaction fee
-- senderId` — sender Address
-- senderPublicKey` — sender's publicKey
-- recipientId` — recipient Address (if transaction has recipient)
-- recipientPublicKey` — recipient's publicKey (if transaction has recipient)
-- signature` — transaction signature
-- confirmations` — confirmations number
+- `id` — transaction id
+- `timestamp` — transaction timestamp
+- `height` — transaction height
+- `type` — transaction type
+- `amount` — transaction amount
+- `fee` — transaction fee
+- `senderId` — sender Address
+- `senderPublicKey` — sender's publicKey
+- `recipientId` — recipient Address (if transaction has recipient)
+- `recipientPublicKey` — recipient's publicKey (if transaction has recipient)
+- `signature` — transaction signature
+- `confirmations` — confirmations number
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getTransaction","params":["9032456563660766013"],"id":69}'
@@ -416,6 +430,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransaction","params":["90324
 Returns transactions with the defined criteria. Conditions are written in [[Transactions-Query-Language|Transactions-Query-Language]].
 
 ##### Parameters
+
 `condition`: array of conditions
 
 ##### Returns
@@ -423,6 +438,7 @@ Returns transactions with the defined criteria. Conditions are written in [[Tran
 Array of [transactions](#getTransaction).
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactions","params":["inId=U7972131227889954319","and:type=0","limit=1","orderBy=timestamp:desc"],"id":70}'
@@ -450,12 +466,15 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactions","params":["inId
 	}]
 }
 ```
+
 ***
+
 #### getTransactionsInBlockById
 
 Returns transactions within specific Block by BlockId.
 
 ##### Parameters
+
 `blockId`: block id to fetch transactions for
 
 ##### Returns
@@ -463,6 +482,7 @@ Returns transactions within specific Block by BlockId.
 Array of [transactions](#getTransaction).
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsInBlockById","params":["5404511181402858957"],"id":94}'
@@ -498,6 +518,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsInBlockById","par
 Returns transactions within specific Block by its height.
 
 ##### Parameters
+
 `height`: height of the block to fetch transactions for
 
 ##### Returns
@@ -505,6 +526,7 @@ Returns transactions within specific Block by its height.
 Array of [transactions](#getTransaction).
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsInBlockByHeight","params":["6627558"],"id":95}'
@@ -540,6 +562,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsInBlockByHeight",
 Returns received transactions for specific ADAMANT address.
 
 ##### Parameters
+
 `address`: ADAMANT address to fetch information for
 
 ##### Returns
@@ -547,6 +570,7 @@ Returns received transactions for specific ADAMANT address.
 Array of [transactions](#getTransaction).
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsReceivedByAddress","params":["U9781760580710719871"],"id":80}'
@@ -598,6 +622,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsReceivedByAddress
 Returns current node height.
 
 ##### Parameters
+
 none
 
 ##### Returns
@@ -605,6 +630,7 @@ none
 `Number` result — node height
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"nodeHeight","params":[],"id":81}'
@@ -624,14 +650,16 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"nodeHeight","params":[],"id":81}
 Returns node version.
 
 ##### Parameters
+
 none
 
 ##### Returns
 
-- commit` — Git commit hash for current node build
-- version` — current node version
+- `commit` — Git commit hash for current node build
+- `version` — current node version
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"nodeVersion","params":[],"id":82}'
@@ -654,15 +682,17 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"nodeVersion","params":[],"id":82
 Send tokens to specific ADAMANT address.
 
 ##### Parameters
-- address`: ADAMANT address to send tokens to
-- amount`: amount to send. It is integer amount of 1/10^8 ADM tokens (1 ADM = 100000000)
-- passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
+
+- `address`: ADAMANT address to send tokens to
+- `amount`: amount to send. It is integer amount of 1/10^8 ADM tokens (1 ADM = 100000000)
+- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
 
 ##### Returns
 
 `Number` — transaction Id
 
 ##### Example
+
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"sendTokens","params":{"address":"U7972131227889954319", "amount":"10000000"},"id":65}'
