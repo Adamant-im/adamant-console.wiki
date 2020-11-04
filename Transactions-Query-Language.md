@@ -4,77 +4,95 @@ Note: Transaction queries consist of multiple pairs of keys and values, with `,`
 
 ## Available parameters for Transaction Filter
 
-### `blockId`: Block id of transaction (String)
+### `blockId`
+
+Block id of transaction (String).
 
 Example:
 
 `blockId=7917597195203393333`
 
-Will show transactions in block 7917597195203393333
+Will show transactions in block 7917597195203393333.
 
-### `fromHeight`: Starting height of transaction (integer)
+### `fromHeight`
+
+Starting height of transaction (integer).
 
 Example:
 
 `fromHeight=1000`
 
-Will show transactions starting from block with height 1000
+Will show transactions starting from block with height 1000.
 
-- `toHeight`: Finishing height of transaction (integer)
+### `toHeight`
+
+Finishing height of transaction (integer).
 
 Example:
 
 `toHeight=2000`
 
-Will show transactions ending at block with height 2000
+Will show transactions ending at block with height 2000.
 
-- minAmount`: Transactions with amount not less than specified. Integer value of 1/10^8 tokens (1 ADM = 100000000).
+### `minAmount`
+
+Transactions with amount not less than specified. Integer value of 1/10^8 tokens (1 ADM = 100000000).
 
 Example:
 
 `minAmount=5000000`
 
-Will show transactions with minimum transferred amount of 0.5 ADM
+Will show transactions with minimum transferred amount of 0.5 ADM.
 
 Example:
 
 `minAmount=1`
 
-Will show all token transfer transactions (including both direct transfers, and In-Chat transfers)
+Will show all token transfer transactions (including both direct transfers, and In-Chat transfers).
 
-- maxAmount`: Transactions with amount not more than specified. Integer value of 1/10^8 tokens (1 ADM = 100000000).
+### `maxAmount`
+
+Transactions with amount not more than specified. Integer value of 1/10^8 tokens (1 ADM = 100000000).
 
 Example:
 
 `maxAmount=5000000`
 
-Will show transactions with maximum transferred amount of 0.5 ADM
+Will show transactions with maximum transferred amount of 0.5 ADM.
 
-- senderId`: Sender address (String)
+### `senderId`
+
+Sender address (String).
 
 Example:
 
 `senderId=U15423595369615486571`
 
-Will show transactions sent from address U15423595369615486571
+Will show transactions sent from address U15423595369615486571.
 
-- recipientId`: Recipient address (String)
+### `recipientId`
+
+Recipient address (String).
 
 Example:
 
 `recipientId=U18322695495053155871`
 
-Will show transactions sent to address U18322695495053155871
+Will show transactions sent to address U18322695495053155871.
 
-- inId`: Recipient or sender address (String)
+### `inId`
+
+Recipient or sender address (String).
 
 Example:
 
 `inId=U15423595369615486571`
 
-Will show transactions from or to address U15423595369615486571
+Will show transactions from or to address U15423595369615486571.
 
-- `type`: Transaction type (Number)
+### `type`
+
+Transaction type (Number).
 
 Example:
 
@@ -86,30 +104,35 @@ If `type` is not set, query will choose all types of transactions. You can learn
 
 ## Available parameters for Blocks Filter
 
-- blockId`: Block id of transaction (String)
+### `blockId`
+
+Block id of transaction (String).
 
 Example:
 
 `blockId=7917597195203393333`
 
-Will show transactions from block 7917597195203393333
+Will show transactions from block 7917597195203393333.
 
-- `generatorPublicKey`: PublicKey of block generator
+### `generatorPublicKey`
+
+PublicKey of block generator (delegate).
 
 Example:
 
-`generatorPublicKey=150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6` 
+`generatorPublicKey=150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6`
 
-Will return blocks forged by delegate with publicKey "150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6"
+Will return blocks forged by delegate with publicKey "150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6".
 
+### `height`
 
-- height`: Height of block (integer)
+Height of block (integer).
 
 Example:
 
 `height=100`
 
-Will show block with height 100
+Will show block with height 100.
 
 ## Available options
 
