@@ -4,7 +4,7 @@ Note: Transaction queries consist of multiple pairs of keys and values, with `,`
 
 ## Available parameters for Transaction Filter
 
-- `blockId`: Block id of transaction (String)
+### `blockId`: Block id of transaction (String)
 
 Example:
 
@@ -12,7 +12,7 @@ Example:
 
 Will show transactions in block 7917597195203393333
 
-- `fromHeight`: Starting height of transaction (integer)
+### `fromHeight`: Starting height of transaction (integer)
 
 Example:
 
