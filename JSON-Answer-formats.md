@@ -13,13 +13,15 @@ If there is an error, explanation will be available in `error` field:
 ```
 
 # Account commands
+
 ## new
-Result of [[account new|Available-Commands#new]] command. 
+
+Result of [[account new|Available-Commands#new]] command.
 
 It returns `account` field with address/publicKey/privateKey/passPhrase parameters. Account is created locally, and passPhrase/ privateKey created locally. It is safe.
 
 **Important:** Do not share `passPhrase` and `privateKey` with anyone. Also, you are responsible for saving and backup of this data. Is is *necessary* to have them to access account.
- 
+
 ```
 {
     "success": true,
@@ -33,8 +35,10 @@ It returns `account` field with address/publicKey/privateKey/passPhrase paramete
 ```
 
 # Client
+
 ## version
-Result of [[client version|Available-Commands#version]] command. 
+
+Result of [[client version|Available-Commands#version]] command.
 It returns `version` field with current client version.
 
 ```
@@ -45,9 +49,10 @@ It returns `version` field with current client version.
 ```
 
 # Get commands
+
 ## address
 
-Result of [[get address|Available-Commands#address]] command. 
+Result of [[get address|Available-Commands#address]] command.
 
 ```
 {
@@ -68,7 +73,8 @@ Result of [[get address|Available-Commands#address]] command.
 ```
 
 ## block
-Result of [[get block|Available-Commands#block]] command. 
+
+Result of [[get block|Available-Commands#block]] command.
 
 ```
 {
@@ -97,7 +103,7 @@ Result of [[get block|Available-Commands#block]] command.
 
 ## delegate
 
-Result of [[get delegate|Available-Commands#delegate-1]] command. 
+Result of [[get delegate|Available-Commands#delegate-1]] command.
 
 ```
 {
@@ -120,7 +126,8 @@ Result of [[get delegate|Available-Commands#delegate-1]] command.
 ```
 
 ## transaction
-Result of [[get transaction|Available-Commands#transaction]] command. 
+
+Result of [[get transaction|Available-Commands#transaction]] command.
 
 ```
 {
@@ -147,7 +154,8 @@ Result of [[get transaction|Available-Commands#transaction]] command.
 ```
 
 ## transactions
-Result of [[get transactions|Available-Commands#transaction]] command. 
+
+Result of [[get transactions|Available-Commands#transaction]] command.
 
 ```
 {
@@ -177,11 +185,13 @@ Result of [[get transactions|Available-Commands#transaction]] command.
 ```
 
 # Node commands
-## height
-Result of [[node height|Available-Commands#height]] command. 
 
-It returns `height` field with current node height value
- 
+## height
+
+Result of [[node height|Available-Commands#height]] command.
+
+It returns `height` field with current node height value:
+
 ```
 {
     "success": true,
@@ -189,11 +199,13 @@ It returns `height` field with current node height value
     "height": 6502691
 }
 ```
+
 ## version
-Result of [[node version|Available-Commands#version-1]] command. 
+
+Result of [[node version|Available-Commands#version-1]] command.
 
 It returns `version` field with current node version value, and `commit` field with hash of current build GitHub commit. Commit data can be retrieved from GitHub via link github.com/Adamant-im/adamant/commit/[COMMIT_HASH].
- 
+
 ```
 {
     "success": true,
@@ -204,12 +216,13 @@ It returns `version` field with current node version value, and `commit` field w
 }
 ```
 
-
 # Send commands
-## tokens
-Result of [[send tokens|Available-Commands#tokens]] command. 
 
-Then, with `transactionId` you can get transaction's details. 
+## tokens
+
+Result of [[send tokens|Available-Commands#tokens]] command.
+
+Then, with `transactionId` you can get transaction's details.
 
 ```
 {
@@ -217,13 +230,16 @@ Then, with `transactionId` you can get transaction's details.
     "nodeTimestamp": 37486967,
     "transactionId": "18412470054836757895"
 }
-``` 
+```
 
 # Delegate commands
+
 ## new
-Result of [[delegate new|Available-Commands#new-1]] command. 
+
+Result of [[delegate new|Available-Commands#new-1]] command.
 
 It returns [Transaction format](#transaction) object. Delegate's data is available in `asset` field.
+
 ```
 {
     "success": true,
@@ -247,4 +263,4 @@ It returns [Transaction format](#transaction) object. Delegate's data is availab
         "receivedAt": "2018-11-10T14:38:11.224Z"
     }
 }
-``` 
+```

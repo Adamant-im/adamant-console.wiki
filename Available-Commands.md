@@ -46,7 +46,9 @@ Account is created locally, and passPhrase/ privateKey created locally. It is sa
 
 ### Command Format
 
-```account new```
+```
+account new
+```
 
 No options or parameters are available.
 
@@ -82,7 +84,9 @@ To get current client version, you can use `client version` command. Return data
 
 ### Command Format
 
-``` client version ```
+```
+client version
+```
 
 ### Example
 
@@ -112,7 +116,9 @@ It registers new ADAMANT delegate, if user has enough tokens (the registration f
 
 ### Command Format
 
-``` delegate new <name> ```
+```
+delegate new <name>
+```
 
 Name is delegate name you want to register with. It must be unique in ADAMANT blockchain. It should not be similar to ADAMANT address. Delegate name can only contain alphanumeric characters and symbols !@$&_.
 
@@ -163,11 +169,15 @@ To vote for delegate in ADAMANT blockchain, you can use `vote for` command.
 
 Vote for delegates:
 
-``` vote for <publickeys...> ```
+```
+vote for <publickeys...>
+```
 
 Remove votes from delegates:
 
-``` vote for -<publickeys...> ```
+```
+vote for -<publickeys...>
+```
 
 To vote (or remove vote) for delegate, you must provide their public keys separated by spaces, you can vote for 32 delegates in one command.
 
@@ -199,7 +209,9 @@ This command returns information about ADAMANT network address (account), inform
 
 ### Command Format
 
-``` get address <address> ```
+```
+get address <address>
+```
 
 Address must be registered in network, it means it should have at least one income transaction.
 
@@ -239,7 +251,9 @@ Returns block information, which contains information about forger (`generatorId
 
 ### Command Format
 
-```get block <block Id>```
+```
+get block <block Id>
+```
 
 `Block id` is block number in ADAMANT network.
 
@@ -284,7 +298,9 @@ Returns information about delegate and it's productivity. Return data is in [[JS
 
 ### Command Format
 
-``` get delegate <delegate name> ```
+```
+get delegate <delegate name>
+```
 
 Where `delegate name` is registered delegate name in ADAMANT network.
 
@@ -326,7 +342,9 @@ Returns information about message and the message itself decoded. Return data is
 
 ### Command Format
 
-```get message <transaction id>```
+```
+get message <transaction id>
+```
 
 Where `transaction id` is unique number, identifying transaction in ADAMANT network. Transaction should be of [`type 8`](https://aips.adamant.im/AIPS/aip-10#transaction-types).
 
@@ -377,7 +395,9 @@ Provides information about specific transaction. Return data is in [[JSON format
 
 ### Command Format
 
-```get transaction <transaction id>```
+```
+get transaction <transaction id>
+```
 
 Where `transaction id` is unique number, identifying transaction in ADAMANT network.
 
@@ -421,7 +441,9 @@ Gives you ability to perform [[complex queries|Transactions Query Language]] to 
 
 ### Command Format
 
-``` get  transactions <query> ```
+```
+get  transactions <query>
+```
 
 Query must be set of conditions and operators to choose transactions you need. They must follow [[rules|Transactions Query Language]].
 
@@ -472,7 +494,9 @@ Returns current node height. Data returned in [[JSON format|JSON-Answer-formats#
 
 ### Command Format
 
-``` node height ```
+```
+node height
+```
 
 ### Example
 
@@ -498,7 +522,9 @@ Returns current node version. Data returned in [[JSON format|JSON-Answer-formats
 
 ### Command Format
 
-``` node version ```
+```
+node version
+```
 
 ### Example
 
@@ -534,7 +560,9 @@ To stop RPC server, press `Ctrl + C`.
 
 ### Command Format
 
-``` rpc server ```
+```
+rpc server
+```
 
 ### Example
 
@@ -558,7 +586,9 @@ To send message from account, you can use `send message` command.
 
 ### Command Format
 
-``` send message <address> <text> [amount] ```
+```
+send message <address> <text> [amount]
+```
 
 To set sender account, you can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
 
@@ -621,9 +651,13 @@ To send signal message, use `send signal` command.
 
 ### Command Format
 
-``` send rich <address> <json> ```
+```
+send rich <address> <json>
+```
 
-``` send signal <address> <json> ```
+```
+send signal <address> <json>
+```
 
 It works like [send message](#message-1), but instead of `text` you should pass `json` string, describing rich message. JSON will be encrypted before broadcasting transaction.
 
@@ -653,7 +687,9 @@ Note: to send tokens with comment, use [send message](#message-1) instead.
 
 ### Command Format
 
-``` send tokens <address> <amount> ```
+```
+send tokens <address> <amount>
+```
 
 To set sender account, you can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
 

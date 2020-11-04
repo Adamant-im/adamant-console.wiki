@@ -13,13 +13,15 @@ It is **highly recommended** to run RPC server locally, as commands and results 
 *curl* examples below might return a response with error because of default content type, set on machine. On some servers `--data` option set to `application/x-www-form-urlencoded` by default, but `application/json` is needed. To fix this, set header by placing `-H "Content-Type: application/json"` for any command you run.
 
 Here is an example:
+
 ```
 curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}' -H "Content-Type: application/json"
 ```
 
-Examples below also suppose you run locally installed Adamant-console with port number set in configuration file. If you want to override it, set the last argument given to `curl` like `http://127.0.0.1:5080`. 
+Examples below also suppose you run locally installed Adamant-console with port number set in configuration file. If you want to override it, set the last argument given to `curl` like `http://127.0.0.1:5080`.
 
 Here is an example:
+
 ```
 curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}' -H "Content-Type: application/json" http://127.0.0.1:5080
 ```
@@ -44,21 +46,22 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 
 ## JSON RPC API Reference
 
-***
+### Commands
 
 #### accountNew
 
 It creates new ADAMANT account and provides account data.
 
 ##### Parameters
+
 none
 
 ##### Returns
 
-* `address` — generated wallet's address
-* `passPhrase` — generated wallet's passphrase
-* `publicKey` — generated wallet's publicKey
-* `privateKey` — generated wallet's privateKey
+- `address` — generated wallet's address
+- `passPhrase` — generated wallet's passphrase
+- `publicKey` — generated wallet's publicKey
+- `privateKey` — generated wallet's privateKey
 
 ##### Example
 ```js
@@ -115,14 +118,15 @@ Address must be registered in network, it means it should have at least one inco
 Public key will be `null` if adress has no outcome transations, such accounts are not [initilized](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd). It is impossible to send messages to uninitilized accounts.
 
 ##### Parameters
+
 `address`: ADAMANT address to fetch information for
 
 ##### Returns
 
-* `address` — address (account) id, like U1575910021083268491
-* `unconfirmedBalance` — unconfirmed (pending) balance
-* `balance` — confirmed balance
-* `publicKey` — account public key
+- address` — address (account) id, like U1575910021083268491
+- unconfirmedBalance` — unconfirmed (pending) balance
+- balance` — confirmed balance
+- publicKey` — account public key
 
 ##### Example
 ```js
@@ -158,19 +162,19 @@ Returns information about specific block in blockchain.
 
 ##### Returns
 
-* `id` — block number
-* `timestamp` — block timestamp
-* `height` — block height
-* `previousBlock` — previous block number
-* `numberOfTransactions` — number of transactions in block
-* `totalAmount` — total amount transferred in block
-* `totalFee` — total fee for all transactions in block
-* `reward` — reward of this block forger
-* `totalForged` — totalFee + reward
-* `generatorPublicKey` — public key of block forger
-* `generatorId` — address of block forger
-* `blockSignature` — block signature
-* `confirmations` — confirmations by network
+- id` — block number
+- timestamp` — block timestamp
+- height` — block height
+- previousBlock` — previous block number
+- numberOfTransactions` — number of transactions in block
+- totalAmount` — total amount transferred in block
+- totalFee` — total fee for all transactions in block
+- reward` — reward of this block forger
+- totalForged` — totalFee + reward
+- generatorPublicKey` — public key of block forger
+- generatorId` — address of block forger
+- blockSignature` — block signature
+- confirmations` — confirmations by network
 
 ##### Example
 ```js
@@ -257,14 +261,14 @@ Returns information about specific delegate.
 
 ##### Returns
 
-* `username` — delegate's Username
-* `address` — delegate's Address
-* `publicKey` — delegate's publicKey
-* `vote` — vote weight in older system (not used)
-* `votesWeight` — vote weight in Fair dPoS
-* `producedblocks` — number of forged block
-* `missedblocks` — number of missed blocks
-* `rank` — position in delegate rating
+- username` — delegate's Username
+- address` — delegate's Address
+- publicKey` — delegate's publicKey
+- vote` — vote weight in older system (not used)
+- votesWeight` — vote weight in Fair dPoS
+- producedblocks` — number of forged block
+- missedblocks` — number of missed blocks
+- rank` — position in delegate rating
 
 ##### Example
 ```js
@@ -297,24 +301,24 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getDelegate","params":["lake"],"
 Returns information about specific message and decoded it if passPhrase provided. Returns error if message can't be decoded, or if transaction is not of [chat type 8](https://aips.adamant.im/AIPS/aip-10#transaction-types).
 
 ##### Parameters
-* `txId`: transaction id
-* `passPhrase` (optional): passphrase of account able to decrypt. If not set, passPhrase form config file is used
+- txId`: transaction id
+- passPhrase` (optional): passphrase of account able to decrypt. If not set, passPhrase form config file is used
 
 ##### Returns
 
-* `id` — transaction id
-* `timestamp` — transaction timestamp
-* `height` — transaction height
-* `type` — transaction type
-* `amount` — transaction amount
-* `fee` — transaction fee
-* `senderId` — sender Address
-* `senderPublicKey` — sender's publicKey
-* `recipientId` — recipient Address (if transaction has recipient)
-* `recipientPublicKey` — recipient's publicKey (if transaction has recipient)
-* `signature` — transaction signature
-* `confirmations` — confirmations number
-* `asset` — message decoded contents
+- id` — transaction id
+- timestamp` — transaction timestamp
+- height` — transaction height
+- type` — transaction type
+- amount` — transaction amount
+- fee` — transaction fee
+- senderId` — sender Address
+- senderPublicKey` — sender's publicKey
+- recipientId` — recipient Address (if transaction has recipient)
+- recipientPublicKey` — recipient's publicKey (if transaction has recipient)
+- signature` — transaction signature
+- confirmations` — confirmations number
+- asset` — message decoded contents
 
 `asset` can be [Basic Encrypted Message](https://aips.adamant.im/AIPS/aip-4), or may include [Rich Text Asset](https://aips.adamant.im/AIPS/aip-5).
 
@@ -363,18 +367,18 @@ Returns information about specific transaction.
 
 ##### Returns
 
-* `id` — transaction id
-* `timestamp` — transaction timestamp
-* `height` — transaction height
-* `type` — transaction type
-* `amount` — transaction amount
-* `fee` — transaction fee
-* `senderId` — sender Address
-* `senderPublicKey` — sender's publicKey
-* `recipientId` — recipient Address (if transaction has recipient)
-* `recipientPublicKey` — recipient's publicKey (if transaction has recipient)
-* `signature` — transaction signature
-* `confirmations` — confirmations number
+- id` — transaction id
+- timestamp` — transaction timestamp
+- height` — transaction height
+- type` — transaction type
+- amount` — transaction amount
+- fee` — transaction fee
+- senderId` — sender Address
+- senderPublicKey` — sender's publicKey
+- recipientId` — recipient Address (if transaction has recipient)
+- recipientPublicKey` — recipient's publicKey (if transaction has recipient)
+- signature` — transaction signature
+- confirmations` — confirmations number
 
 ##### Example
 ```js
@@ -624,8 +628,8 @@ none
 
 ##### Returns
 
-* `commit` — Git commit hash for current node build
-* `version` — current node version
+- commit` — Git commit hash for current node build
+- version` — current node version
 
 ##### Example
 ```js
@@ -650,9 +654,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"nodeVersion","params":[],"id":82
 Send tokens to specific ADAMANT address.
 
 ##### Parameters
-* `address`: ADAMANT address to send tokens to
-* `amount`: amount to send. It is integer amount of 1/10^8 ADM tokens (1 ADM = 100000000)
-* `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
+- address`: ADAMANT address to send tokens to
+- amount`: amount to send. It is integer amount of 1/10^8 ADM tokens (1 ADM = 100000000)
+- passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
 
 ##### Returns
 
