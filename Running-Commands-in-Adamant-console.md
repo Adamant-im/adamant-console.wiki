@@ -1,6 +1,6 @@
-To run commands in ADAMANT blockchain, [Adamant-console should be installed and configured](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration). If you want to work with mainnet, set the value of `network` parameter to `mainnet` in config-file.
+To run commands in ADAMANT blockchain, [Adamant-console should be installed and configured](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration).
 
-There are two ways of interacting with ADAMANT blockchain. You can use *command-line interface (CLI)* or *JSON-RPC* on your choice.
+There are two ways of interacting with ADAMANT blockchain using Adamant-console. You can use *command-line interface (CLI)* or *JSON-RPC* on your choice.
 
 # Adamant-console modes for CLI
 
@@ -14,10 +14,10 @@ adm #will run interactive mode
 
 Then, to exit Adamant-console, press Ctrl+C twice.
 
-If you run Adamant-console with parameters, it will make chosen action and exit.
+If you run Adamant-console with a particular command, it will make an action and then return to bash.
 
 ```
-adm account new #will create new ADAMANT account and exit
+adm account new #will create new ADAMANT account and return to bash
 ```
 
 # Choosing ADAMANT account to interact with
@@ -31,6 +31,8 @@ Example:
 ```
 adm send tokens U15531909278942872097 1ADM --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
+
+Sends 1 ADM to U15531909278942872097.
 
 # Running commands in CLI
 
