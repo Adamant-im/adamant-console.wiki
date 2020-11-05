@@ -115,6 +115,8 @@ Expected:
 
 If the command doesn't work, make sure you installed Node.js and adamant-console correctly.
 
+Then run bash command:
+
 ```
 adm get address U15531909278942872097
 ```
@@ -139,7 +141,4 @@ Expected result:
 }
 ```
 
-
-If you PopsicleError: Unable to connect to "http://127.0.0.1:36667/api/accounts?address=U15531909278942872097"
-
-
+If you get *PopsicleError: Unable to connect to "http://127.0.0.1:36667/api/accounts?address=U15531909278942872097"* error, check if you configured Console correctly—it seems you want to interact with the mainnet, but `testnet` is set in the config file.
