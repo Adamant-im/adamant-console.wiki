@@ -49,9 +49,10 @@ If you want to build it from source, clone the repository and install dependenci
 
 ```
 git clone https://github.com/Adamant-im/adamant-console/ #fetching code from github
+cd adamant-console
 npm install #installing dependencies
 chmod a+x index.js #making executable
-link index.js /usr/bin/adm #create symlink
+ln -s ~/adamant-console/index.js /usr/bin/adm #create symlink. make sure you set correct path to index.js
 ```
 
 Then you can use Adamant-console as `adm`, alternatively you can run it without making executable:
