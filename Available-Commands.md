@@ -9,6 +9,7 @@ Table of contents:
 - [Get](#get)
   - [address](#address)
   - [block](#block)
+  - [blocks](#blocks)
   - [delegate](#delegate-1)
   - [message](#message)
   - [transaction](#transaction)
@@ -240,6 +241,91 @@ Answer example:
         "multisignatures": [],
         "u_multisignatures": []
     }
+}
+```
+
+## blocks
+
+### Description
+
+Returns array of blocks in ADAMANT chain from newest to oldest. Each block contains information about forger (`generatorId`), timestamp, signatures, and other fields. See [[JSON format|JSON-Answer-formats#block]] description.
+
+### Command Format
+
+```
+get blocks <query>
+```
+
+Query must be set of conditions and operators to choose transactions you need. They must follow [[rules|Transactions Query Language]].
+
+### Example
+
+```
+adm get blocks limit=3,offset=10
+```
+
+Answer example:
+
+```
+{
+  "success": true,
+  "nodeTimestamp": 140489254,
+  "blocks": [
+    {
+      "id": "10228865240959251437",
+      "version": 0,
+      "timestamp": 140489200,
+      "height": 26382316,
+      "previousBlock": "1738436573277520995",
+      "numberOfTransactions": 0,
+      "totalAmount": 0,
+      "totalFee": 0,
+      "reward": 35000000,
+      "payloadLength": 0,
+      "payloadHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatorPublicKey": "cc1ca549413b942029c4742a6e6ed69767c325f8d989f7e4b71ad82a164c2ada",
+      "generatorId": "U1467838112172792705",
+      "blockSignature": "e3e456632c9fe48702bb8208d028a4b06c5af4dc98bcf58df66530996979196b461bb6db0d137a17482a8e378ebea0fef0458fb76533fdf18bad753236db5705",
+      "confirmations": 11,
+      "totalForged": "35000000"
+    },
+    {
+      "id": "1738436573277520995",
+      "version": 0,
+      "timestamp": 140489195,
+      "height": 26382315,
+      "previousBlock": "14150452377069444732",
+      "numberOfTransactions": 0,
+      "totalAmount": 0,
+      "totalFee": 0,
+      "reward": 35000000,
+      "payloadLength": 0,
+      "payloadHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatorPublicKey": "14816769682ce2530824678f52beb276749c63d9f446b9394246ab6e000fc07c",
+      "generatorId": "U6293997245789349224",
+      "blockSignature": "88f7477d50382ef505bd5fe9f775c4ed2904e0f033edd98d5a23d0181bf37bca4bddc0cfe87fdef9c7b7ac2b17ddd9db4c8151baf4059357647f221f49252b02",
+      "confirmations": 12,
+      "totalForged": "35000000"
+    },
+    {
+      "id": "14150452377069444732",
+      "version": 0,
+      "timestamp": 140489190,
+      "height": 26382314,
+      "previousBlock": "16331197076263690393",
+      "numberOfTransactions": 0,
+      "totalAmount": 0,
+      "totalFee": 0,
+      "reward": 35000000,
+      "payloadLength": 0,
+      "payloadHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatorPublicKey": "6db519ac5ff7c62f91616bb742228450dd2d570be350b106c9b420f11df0894b",
+      "generatorId": "U6088790812027214960",
+      "blockSignature": "ad496ad00559e0b5bf6205cf0566e81bd0b17521f95a78d7ce416eebeaa3e98c3d968b46b5a03b70f328f0b0977472c0c51a6cf7881b901347321b22a13b4e0c",
+      "confirmations": 13,
+      "totalForged": "35000000"
+    }
+  ]
 }
 ```
 
