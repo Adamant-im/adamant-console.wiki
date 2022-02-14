@@ -168,19 +168,17 @@ To vote for delegate in ADAMANT blockchain, you can use `vote for` command.
 
 ### Command Format
 
-Vote for delegates:
+Vote (or remove vote) for delegates:
 
 ```
-vote for <publickeys...>
+vote for -- <ids...>
 ```
 
-Remove votes from delegates:
+To vote (or remove vote) for delegate, you must provide their public keys or ADM addresses or delegate names separated by spaces, you can vote for 32 delegates in one command.
 
-```
-vote for -<publickeys...>
-```
+For upvote, add leading + to delegate's id. For downvote, add leading - to delegate's id.
 
-To vote (or remove vote) for delegate, you must provide their public keys separated by spaces, you can vote for 32 delegates in one command.
+Note: It would be more efficient to pass publicKey, otherwise the api will make additional queries.
 
 Current fee for voting is .., it does not depend on parameters (delegates) count, and paid for running one command. Removing votes should be paid as well.
 
@@ -189,13 +187,13 @@ Current fee for voting is .., it does not depend on parameters (delegates) count
 Vote for delegates:
 
 ```
-vote for d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb b0b4d346382aa07b23c0b733d040424532201b9eb22004b66a79d4b44e9d1449
+vote for -- d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb lynx
 ```
 
 Remove votes from delegates:
 
 ```
-vote for -d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb -b0b4d346382aa07b23c0b733d040424532201b9eb22004b66a79d4b44e9d1449
+vote for -- -d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb -lynx
 ```
 
 # Get
