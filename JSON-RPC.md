@@ -30,6 +30,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 
 - [accountNew](#accountNew)
 - [clientVersion](#clientVersion)
+- [delegateNew](#delegateNew)
 - [getAddress](#getAddress)
 - [getBlock](#getBlock)
 - [getBlocks](#getBlocks)
@@ -108,6 +109,61 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clientVersion","params":[],"id":
 	"id": 83,
 	"result": "1.4.0"
 }
+```
+
+***
+
+#### delegateNew
+
+Registers new ADAMANT delegate, if user has enough tokens (the registration fee) on account. Return data is in JSON format.
+
+Current fee for registering as delegate is 3000 ADM.
+
+##### Parameters
+
+`username`: Delegate name you want to register with. It must be unique in ADAMANT blockchain. It should not be similar to ADAMANT address. Delegate name can only contain alphanumeric characters and symbols `!@$&_`.
+
+##### Returns
+
+- `type` — transaction type
+- `timestamp` — transaction timestamp
+- `asset` — delegate's data
+- `id` — transaction id
+- `fee` — transaction fee
+- `senderId` — sender Address
+- `signature` — transaction signature
+- `senderPublicKey` — sender's publicKey
+
+##### Example
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"delegateNew","params":["delegate_name"],"id":38}'
+
+// Result
+{
+	"success": true,
+	"nodeTimestamp": 37489091,
+	"transaction": {
+		"type": 2,
+		"amount": 0,
+		"timestamp": 37489091,
+		"asset": {
+			"delegate": {
+				"username": "delegate_name",
+				"publicKey": "ae1cf99ade40ba4b94c8408ad440754e037b1837da256549d9b878629af23150"
+			}
+		},
+		"senderPublicKey": "ae1cf99ade40ba4b94c8408ad440754e037b1837da256549d9b878629af23150",
+		"senderId": "U2509016256839651561",
+		"signature": "fe0b4747c698f9c01abd1680bb5087b8247719c20ec48522b16bc88ab54bf1f7871f2dc21cc5d8060fb10cc0ce520f43fa9e92bfc356449dbe9a9c7ca69ca604",
+		"id": "6132068325824063462",
+		"fee": 300000000000,
+		"relays": 1,
+		"receivedAt": "2018-11-10T14:38:11.224Z"
+	}
+}
+
 ```
 
 ***
