@@ -765,6 +765,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendTokens","params":{"address":
 }
 ```
 
+***
+
 #### sendMessage
 
 Send message to specific ADAMANT address.
@@ -794,6 +796,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendMessage","params":{"address"
 }
 ```
 
+***
+
 #### sendRich
 
 Additionally to send message, Console offers to send [rich messages](https://github.com/Adamant-im/adamant/wiki/Message-Types).
@@ -822,6 +826,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendRich","params":{"address":"U
 }
 ```
 
+***
+
 #### sendSignal
 
 Additionally to send message, Console offers to send [signal messages](https://github.com/Adamant-im/adamant/wiki/Message-Types).
@@ -849,6 +855,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendSignal","params":{"address":
   "transactionId": "18412470054836757895"
 }
 ```
+
+***
 
 #### voteFor
 
