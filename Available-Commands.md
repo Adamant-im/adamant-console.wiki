@@ -2,7 +2,7 @@ Table of contents:
 
 - [Account](#account)
   - [new](#new)
-- [Client](#clietn)
+- [Client](#client)
   - [version](#version)
 - [Delegate](#delegate)
   - [new](#new-1)
