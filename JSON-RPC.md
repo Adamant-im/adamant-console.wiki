@@ -44,6 +44,10 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
 - [nodeHeight](#nodeHeight)
 - [nodeVersion](#nodeVersion)
 - [sendTokens](#sendTokens)
+- [sendMessage](#sendMessage)
+- [sendRich](#sendRich)
+- [sendSignal](#sendSignal)
+- [voteFor](#voteFor)
 
 ## JSON RPC API Reference
 
@@ -758,5 +762,125 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendTokens","params":{"address":
 	"jsonrpc": "2.0",
 	"id": 65,
 	"result": "4730418426961061259"
+}
+```
+
+***
+
+#### sendMessage
+
+Send message to specific ADAMANT address.
+
+##### Parameters
+
+- `address`: ADAMANT address to send tokens to
+- `message`: text message to send. Text will be encrypted as specified in [AIP-4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4). Node accepts maximum encrypted text length of 20480 hex symbols, so approximate maximum unencrypted text length is about 13000 UTF-8 symbols. Transaction fee depends on text length, and approximately 0.001 ADM per 255 unencrypted symbols.
+- `amountString`: amount to send. It is string amount of 1/10^8 ADM tokens (1 ADM = 100000000)
+- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
+
+##### Returns
+
+`transactionId` — transaction Id
+
+##### Example
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendMessage","params":{"address":"U7972131227889954319", "amount":"10000000", "message": "Hello, world!" },"id":65}'
+
+// Result
+{
+  "success": true,
+  "nodeTimestamp": 37486967,
+  "transactionId": "18412470054836757895"
+}
+```
+
+***
+
+#### sendRich
+
+Additionally to send message, Console offers to send [rich messages](https://github.com/Adamant-im/adamant/wiki/Message-Types).
+
+##### Parameters
+
+- `address`: ADAMANT address to send tokens to
+- `json`: An object describing rich message. JSON will be encrypted before broadcasting transaction.
+- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
+
+##### Returns
+
+`transactionId` — transaction Id
+
+##### Example
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendRich","params":{"address":"U7972131227889954319", "json": { "type": "eth_transaction", "text_fallback": "Ether transactions are not supported by application yet", "amount": "0.002", "comments": "I like to send it, send it", "hash": "0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb"} },"id":65}'
+
+// Result
+{
+  "success": true,
+  "nodeTimestamp": 37486967,
+  "transactionId": "18412470054836757895"
+}
+```
+
+***
+
+#### sendSignal
+
+Additionally to send message, Console offers to send [signal messages](https://github.com/Adamant-im/adamant/wiki/Message-Types).
+
+##### Parameters
+
+- `address`: ADAMANT address to send tokens to
+- `json`: An object describing signal message. JSON will be encrypted before broadcasting transaction.
+- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
+
+##### Returns
+
+`transactionId` — transaction Id
+
+##### Example
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendSignal","params":{"address":"U7972131227889954319", "json": { "type": "eth_transaction", "text_fallback": "Ether transactions are not supported by application yet", "amount": "0.002", "comments": "I like to send it, send it", "hash": "0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb"} },"id":65}'
+
+// Result
+{
+  "success": true,
+  "nodeTimestamp": 37486967,
+  "transactionId": "18412470054836757895"
+}
+```
+
+***
+
+#### voteFor
+
+Vote for delegate in ADAMANT blockchain.
+
+##### Parameters
+
+- `votes`: Array of delegates' public keys or ADM addresses or delegate names. For upvote, add leading + to delegate's id. For downvote, add leading - to delegate's id.
+- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
+
+##### Returns
+
+`transactionId` — transaction Id
+
+##### Example
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"voteFor","params":{ "votes": ["+d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb", "-lynx", "+U777355171330060015" ] },"id":65}'
+
+// Result
+{
+  "success": true,
+  "nodeTimestamp": 37486967,
+  "transactionId": "18412470054836757895"
 }
 ```

@@ -1,886 +1,800 @@
-There are two ways of interacting with ADAMANT blockchain. You can use command-line interface (CLI) or JSON-RPC on your choice. This page describes JSON RPC commands. It can be useful to look at [alternative CLI commands](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands/) also.
+Table of contents:
 
-To run commands with JSON-RPC, daemon should be started, and [Adamant-console should be installed and configured](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration).
+- [Account](#account)
+  - [new](#new)
+- [Client](#clietn)
+  - [version](#version)
+- [Delegate](#delegate)
+  - [new](#new-1)
+- [Get](#get)
+  - [address](#address)
+  - [block](#block)
+  - [blocks](#blocks)
+  - [delegate](#delegate-1)
+  - [message](#message)
+  - [transaction](#transaction)
+  - [transactions](#transactions)
+- [Node](#node)
+  - [height](#height)
+  - [version](#version-1)
+- [RPC](#rpc)
+  - [server](#server)
+- [Send](#send)
+  - [message](#message-1)
+  - [rich or signal](#rich-or-signal)
+  - [tokens](#tokens)
+- [Vote](#vote)
+  - [for](#for)
 
-## Starting JSON-RPC daemon
+# Mastering Adamant-console commands
 
-To start JSON-RPC daemon you need to run Adamant-console with [[RPC server|Available-Commands#server]] command.
+These commands refer to *CLI* way of interaction. You can use an alternative way, [[JSON RPC]].
 
-It is **highly recommended** to run RPC server locally, as commands and results will contain sensitive data like passPhrase.
+To understand how commands work in general, see [Running commands in Adamant-console](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console).
 
-## Curl examples explained
+# Account
 
-*curl* examples below might return a response with error because of default content type, set on machine. On some servers `--data` option set to `application/x-www-form-urlencoded` by default, but `application/json` is needed. To fix this, set header by placing `-H "Content-Type: application/json"` for any command you run.
+Interacting with ADAMANT accounts.
 
-Here is an example:
+## new
+
+### Description
+
+Command can be executed as `account new`, it doesn't require any options.
+It creates new ADAMANT account and provide account data in [[JSON format|JSON-Answer-formats#new]].
+
+Account is created locally, and passPhrase/ privateKey created locally. It is safe.
+
+### Command Format
 
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}' -H "Content-Type: application/json"
+account new
 ```
 
-Examples below also suppose you run locally installed Adamant-console with port number set in configuration file. If you want to override it, set the last argument given to `curl` like `http://127.0.0.1:5080`.
+No options or parameters are available.
 
-Here is an example:
+### Example
 
 ```
-curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}' -H "Content-Type: application/json" http://127.0.0.1:5080
+adm account new
 ```
 
-## JSON-RPC methods
+Answer example:
 
-- [accountNew](#accountNew)
-- [clientVersion](#clientVersion)
-- [delegateNew](#delegateNew)
-- [getAddress](#getAddress)
-- [getBlock](#getBlock)
-- [getBlocks](#getBlocks)
-- [getDelegate](#getDelegate)
-- [getMessage](#getMessage)
-- [getTransaction](#getTransaction)
-- [getTransactions](#getTransactions)
-- [getTransactionsInBlockById](#getTransactionsInBlockById)
-- [getTransactionsInBlockByHeight](#getTransactionsInBlockByHeight)
-- [getTransactionsReceivedByAddress](#getTransactionsReceivedByAddress)
-- [nodeHeight](#nodeHeight)
-- [nodeVersion](#nodeVersion)
-- [sendTokens](#sendTokens)
-- [sendMessage](#sendMessage)
-- [sendRich](#sendRich)
-- [sendSignal](#sendSignal)
-- [voteFor](#voteFor)
-
-## JSON RPC API Reference
-
-### Commands
-
-#### accountNew
-
-It creates new ADAMANT account and provides account data.
-
-##### Parameters
-
-none
-
-##### Returns
-
-- `address` — generated wallet's address
-- `passPhrase` — generated wallet's passphrase
-- `publicKey` — generated wallet's publicKey
-- `privateKey` — generated wallet's privateKey
-
-##### Example
-
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}'
-
-// Result
+```
 {
-	"jsonrpc": "2.0",
-	"id": 64,
-	"result": {
-		"address": "U9258211749743252159",
-		"passPhrase": "inherit subject velvet trick air naive tobacco slide voyage urge absurd wheat",
-		"publicKey": "e980d3f88768c143ac78469c64cdea5637e2da7578a46e12d8aba64dbe3da4c5",
-		"privateKey": "d4f8f839513bb20801c132e7993245bc67a564c28b300181bd3abc196cb827c6e980d3f88768c143ac78469c64cdea5637e2da7578a46e12d8aba64dbe3da4c5"
-	}
+    "success": true,
+    "account": {
+        "address": "U17503614588421099901",
+        "passPhrase": "shift credit run sea order flower tribe invest march govern blanket absorb",
+        "publicKey": "d4934ceb46d7325c29df3723d3d7191387d417f43ecd3d235e7cda002161e98b",
+        "privateKey": "414006a9af3cc4d97c3cb329c0abaabc70a6c234f6c1145b92f924987d2dbd17d4934ceb46d7325c29df3723d3d7191387d417f43ecd3d235e7cda002161e98b"
+    }
 }
 ```
 
-***
+# Client
 
-#### clientVersion
+Client (ADAMANT-console) related commands.
 
-Returns current client (Adamant-console) version number.
+## version
 
-##### Parameters
+### Description
 
-none
+To get current client version, you can use `client version` command. Return data is in [[JSON format|JSON-Answer-formats#version-1]].
 
-##### Returns
+### Command Format
 
-`String` result — client version
+```
+client version
+```
 
-##### Example
+### Example
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"clientVersion","params":[],"id":83}'
+```
+adm client version
+```
 
-// Result
+Answer example:
+
+```
 {
-	"jsonrpc": "2.0",
-	"id": 83,
-	"result": "1.4.0"
+    "success": true,
+    "version": "1.4.0"
 }
 ```
 
-***
+# Delegate
 
-#### delegateNew
+Delegates related commands.
 
-Registers new ADAMANT delegate, if user has enough tokens (the registration fee) on account. Return data is in JSON format.
+## new
+
+### Description
+
+To register user account as delegate, you can use `delegate new` command.
+It registers new ADAMANT delegate, if user has enough tokens (the registration fee) on account. Return data is in [[JSON format|JSON-Answer-formats#new-1]].
+
+### Command Format
+
+```
+delegate new <name>
+```
+
+Name is delegate name you want to register with. It must be unique in ADAMANT blockchain. It should not be similar to ADAMANT address. Delegate name can only contain alphanumeric characters and symbols !@$&_.
 
 Current fee for registering as delegate is 3000 ADM.
 
-##### Parameters
-
-`username`: Delegate name you want to register with. It must be unique in ADAMANT blockchain. It should not be similar to ADAMANT address. Delegate name can only contain alphanumeric characters and symbols `!@$&_`.
-
-##### Returns
-
-- `type` — transaction type
-- `timestamp` — transaction timestamp
-- `asset` — delegate's data
-- `id` — transaction id
-- `fee` — transaction fee
-- `senderId` — sender Address
-- `signature` — transaction signature
-- `senderPublicKey` — sender's publicKey
-
-##### Example
-
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"delegateNew","params":["delegate_name"],"id":38}'
-
-// Result
-{
-	"success": true,
-	"nodeTimestamp": 37489091,
-	"transaction": {
-		"type": 2,
-		"amount": 0,
-		"timestamp": 37489091,
-		"asset": {
-			"delegate": {
-				"username": "delegate_name",
-				"publicKey": "ae1cf99ade40ba4b94c8408ad440754e037b1837da256549d9b878629af23150"
-			}
-		},
-		"senderPublicKey": "ae1cf99ade40ba4b94c8408ad440754e037b1837da256549d9b878629af23150",
-		"senderId": "U2509016256839651561",
-		"signature": "fe0b4747c698f9c01abd1680bb5087b8247719c20ec48522b16bc88ab54bf1f7871f2dc21cc5d8060fb10cc0ce520f43fa9e92bfc356449dbe9a9c7ca69ca604",
-		"id": "6132068325824063462",
-		"fee": 300000000000,
-		"relays": 1,
-		"receivedAt": "2018-11-10T14:38:11.224Z"
-	}
-}
+### Example
 
 ```
+adm delegate new "tkf"
+```
 
-***
+Answer example:
 
-#### getAddress
+```
+{
+    "success": true,
+    "nodeTimestamp": 37489091,
+    "transaction": {
+        "type": 2,
+        "amount": 0,
+        "timestamp": 37489091,
+        "asset": {
+            "delegate": {
+                "username": "tkf",
+                "publicKey": "ae1cf99ade40ba4b94c8408ad440754e037b1837da256549d9b878629af23150"
+            }
+        },
+        "senderPublicKey": "ae1cf99ade40ba4b94c8408ad440754e037b1837da256549d9b878629af23150",
+        "senderId": "U2509016256839651561",
+        "signature": "fe0b4747c698f9c01abd1680bb5087b8247719c20ec48522b16bc88ab54bf1f7871f2dc21cc5d8060fb10cc0ce520f43fa9e92bfc356449dbe9a9c7ca69ca604",
+        "id": "6132068325824063462",
+        "fee": 300000000000,
+        "relays": 1,
+        "receivedAt": "2018-11-10T14:38:11.224Z"
+    }
+}
+```
 
-Returns information about specific ADAMANT address (account).
+# Vote
 
-Address must be registered in network, it means it should have at least one income transaction. Other way method will throw `not found` error.
+## for
+
+### Description
+
+To vote for delegate in ADAMANT blockchain, you can use `vote for` command.
+
+### Command Format
+
+Vote (or remove vote) for delegates:
+
+```
+vote for -- <ids...>
+```
+
+To vote (or remove vote) for delegate, you must provide their public keys or ADM addresses or delegate names separated by spaces, you can vote for 32 delegates in one command.
+
+For upvote, add leading + to delegate's id. For downvote, add leading - to delegate's id.
+
+Note: It would be more efficient to pass publicKey, otherwise the api will make additional queries.
+
+Current fee for voting is .., it does not depend on parameters (delegates) count, and paid for running one command. Removing votes should be paid as well.
+
+### Examples
+
+Vote for delegates:
+
+```
+vote for -- d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb lynx
+```
+
+Remove votes from delegates:
+
+```
+vote for -- -d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb -lynx
+```
+
+# Get
+
+Get command provides easy ability to fetch data from the network, they has following subcommands, that target the type of content to receive:
+
+## address
+
+### Description
+
+This command returns information about ADAMANT network address (account), information returned consists of balance and publicKey. Return data is in [[JSON format|JSON-Answer-formats#address]].
+
+### Command Format
+
+```
+get address <address>
+```
+
+Address must be registered in network, it means it should have at least one income transaction.
 
 Public key will be `null` if address has no outcome transactions, such accounts are not [initialized](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd). It is impossible to send messages to uninitialized accounts.
 
-##### Parameters
+### Example
 
-`address`: ADAMANT address to fetch information for
+```
+adm get address U15531909278942872097
+```
 
-##### Returns
+Answer example:
 
-- address` — address (account) id, like U1575910021083268491
-- unconfirmedBalance` — unconfirmed (pending) balance
-- balance` — confirmed balance
-- publicKey` — account public key
-
-##### Example
-
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getAddress","params":["U7972131227889954319"],"id":66}'
-
-// Result
+```
 {
-	"jsonrpc": "2.0",
-	"id": 66,
-	"result": {
-		"address": "U7972131227889954319",
-		"unconfirmedBalance": "103730137053",
-		"balance": "103730137053",
-		"publicKey": "d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb",
-		"unconfirmedSignature": 0,
-		"secondSignature": 0,
-		"secondPublicKey": null,
-		"multisignatures": [],
-		"u_multisignatures": []
-	}
+    "success": true,
+    "nodeTimestamp": 37656647,
+    "account": {
+        "address": "U15531909278942872097",
+        "unconfirmedBalance": "29869323848614",
+        "balance": "29869323848614",
+        "publicKey": "fb736e72b4df38d973f0f8dfccbece763ab0d9603897dfa8f1167fa50018a8e0",
+        "unconfirmedSignature": 0,
+        "secondSignature": 0,
+        "secondPublicKey": null,
+        "multisignatures": [],
+        "u_multisignatures": []
+    }
 }
 ```
 
-***
+## blocks
 
-#### getBlock
+### Description
 
-Returns information about specific block in blockchain.
+Returns array of blocks in ADAMANT chain from newest to oldest. Each block contains information about forger (`generatorId`), timestamp, signatures, and other fields. See [[JSON format|JSON-Answer-formats#block]] description.
 
-##### Parameters
+### Command Format
 
-`block`: block number
+```
+get blocks <query>
+```
 
-##### Returns
+Query must be set of conditions and operators to choose transactions you need. They must follow [[rules|Transactions Query Language]].
 
-- `id` — block number
-- `timestamp` — block timestamp
-- `height` — block height
-- `previousBlock` — previous block number
-- `numberOfTransactions` — number of transactions in block
-- `totalAmount` — total amount transferred in block
-- `totalFee` — total fee for all transactions in block
-- `reward` — reward of this block forger
-- `totalForged` — totalFee + reward
-- `generatorPublicKey` — public key of block forger
-- `generatorId` — address of block forger
-- `blockSignature` — block signature
-- `confirmations` — confirmations by network
+### Example
 
-##### Example
+```
+adm get blocks limit=3,offset=10
+```
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getBlock","params":["14889898444351917543"],"id":67}'
+Answer example:
 
-// Result
+```
 {
-	"jsonrpc": "2.0",
-	"id": 67,
-	"result": {
-		"id": "14889898444351917543",
-		"version": 0,
-		"timestamp": 39479845,
-		"height": 6454608,
-		"previousBlock": "11485783042671812125",
-		"numberOfTransactions": 1,
-		"totalAmount": 10000000,
-		"totalFee": 50000000,
-		"reward": 50000000,
-		"payloadLength": 117,
-		"payloadHash": "f031d178ea317c4a32c3e40f60f56cabd76498a3bc1b67738376f474b1d11c25",
-		"generatorPublicKey": "2fb8345eb09b9fd231727ef5f094835abac6e8001222db08f1c60187a4ea5c4d",
-		"generatorId": "U699797837045412092",
-		"blockSignature": "074cbccee8588be79a2bafaab9393047ae4389633250388461a0c571ebe188464071b01c4c4fa1b577eab544560212c4b96c164cc0ff45bc9218c817baf29707",
-		"confirmations": 54,
-		"totalForged": "100000000"
-	}
+  "success": true,
+  "nodeTimestamp": 140489254,
+  "blocks": [
+    {
+      "id": "10228865240959251437",
+      "version": 0,
+      "timestamp": 140489200,
+      "height": 26382316,
+      "previousBlock": "1738436573277520995",
+      "numberOfTransactions": 0,
+      "totalAmount": 0,
+      "totalFee": 0,
+      "reward": 35000000,
+      "payloadLength": 0,
+      "payloadHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatorPublicKey": "cc1ca549413b942029c4742a6e6ed69767c325f8d989f7e4b71ad82a164c2ada",
+      "generatorId": "U1467838112172792705",
+      "blockSignature": "e3e456632c9fe48702bb8208d028a4b06c5af4dc98bcf58df66530996979196b461bb6db0d137a17482a8e378ebea0fef0458fb76533fdf18bad753236db5705",
+      "confirmations": 11,
+      "totalForged": "35000000"
+    },
+    {
+      "id": "1738436573277520995",
+      "version": 0,
+      "timestamp": 140489195,
+      "height": 26382315,
+      "previousBlock": "14150452377069444732",
+      "numberOfTransactions": 0,
+      "totalAmount": 0,
+      "totalFee": 0,
+      "reward": 35000000,
+      "payloadLength": 0,
+      "payloadHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatorPublicKey": "14816769682ce2530824678f52beb276749c63d9f446b9394246ab6e000fc07c",
+      "generatorId": "U6293997245789349224",
+      "blockSignature": "88f7477d50382ef505bd5fe9f775c4ed2904e0f033edd98d5a23d0181bf37bca4bddc0cfe87fdef9c7b7ac2b17ddd9db4c8151baf4059357647f221f49252b02",
+      "confirmations": 12,
+      "totalForged": "35000000"
+    },
+    {
+      "id": "14150452377069444732",
+      "version": 0,
+      "timestamp": 140489190,
+      "height": 26382314,
+      "previousBlock": "16331197076263690393",
+      "numberOfTransactions": 0,
+      "totalAmount": 0,
+      "totalFee": 0,
+      "reward": 35000000,
+      "payloadLength": 0,
+      "payloadHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generatorPublicKey": "6db519ac5ff7c62f91616bb742228450dd2d570be350b106c9b420f11df0894b",
+      "generatorId": "U6088790812027214960",
+      "blockSignature": "ad496ad00559e0b5bf6205cf0566e81bd0b17521f95a78d7ce416eebeaa3e98c3d968b46b5a03b70f328f0b0977472c0c51a6cf7881b901347321b22a13b4e0c",
+      "confirmations": 13,
+      "totalForged": "35000000"
+    }
+  ]
 }
 ```
 
-***
+## block
 
-#### getBlocks
+### Description
 
-Returns blocks for the defined criteria. Conditions are written in [[Transactions-Query-Language|Transactions-Query-Language]].
+Returns block information, which contains information about forger (`generatorId`), timestamp, signatures, and other fields. See [[JSON format|JSON-Answer-formats#block]] description.
 
-##### Parameters
+### Command Format
 
-`condition`: array of conditions
+```
+get block <block Id>
+```
 
-##### Returns
+`Block id` is block number in ADAMANT network.
 
-Array of [blocks](#getBlock).
+### Example
 
-##### Example
+```
+adm get block 7917597195203393333
+```
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getBlocks","params":["height=1","orderBy=timestamp:desc"],"id":96}'
+Answer example:
 
-// Result
+```
 {
-	"jsonrpc": "2.0",
-	"id": 96,
-	"result": [{
-		"id": "13096746075322409574",
-		"version": 0,
-		"timestamp": 0,
-		"height": 1,
-		"previousBlock": null,
-		"numberOfTransactions": 207,
-		"totalAmount": 9800000000000000,
-		"totalFee": 0,
-		"reward": 0,
-		"payloadLength": 687822,
-		"payloadHash": "bd330166898377fb28743ceef5e43a5d9d0a3efd9b3451fb7bc53530bb0a6d64",
-		"generatorPublicKey": "2efef768fc41949aaf5124d7a3663ae843fec87c930494ce37a54d83383b634d",
-		"generatorId": "U13113937065479682572",
-		"blockSignature": "aefc9475863a15f31de6a3271154c4e8d8241e63965ef92ff87ec297b74ff393c6f5e1244e91a7f69033d6da4222cd2dea5df1fd631eac8f9c01c11dec917a0b",
-		"confirmations": 6630494,
-		"totalForged": "0"
-	}]
+    "success": true,
+    "nodeTimestamp": 37657689,
+    "block": {
+        "id": "7917597195203393333",
+        "version": 0,
+        "timestamp": 37656350,
+        "height": 6091604,
+        "previousBlock": "10984697155127900754",
+        "numberOfTransactions": 1,
+        "totalAmount": 10000000,
+        "totalFee": 50000000,
+        "reward": 50000000,
+        "payloadLength": 117,
+        "payloadHash": "9d83644fb374c7b1b4b9ae9f8a6ad59ed9b86241052698719a7aea6438783acc",
+        "generatorPublicKey": "d01cd1fe3e013fe669120ec0b00cac07e4c4b2fdb6153dbd56b38732b2e427fc",
+        "generatorId": "U5142625607650218363",
+        "blockSignature": "c227a41097d5d224e762299e26b88ca387d98dff73ebc3d0ef416958ef7edadccb472319d430fc1184d3a1b8c11a879763d07274ae3bedae9f8fd8beab6de008",
+        "confirmations": 268,
+        "totalForged": "100000000"
+    }
 }
 ```
 
-***
+## delegate
 
-#### getDelegate
+### Description
 
-Returns information about specific delegate.
+Returns information about delegate and it's productivity. Return data is in [[JSON format|JSON-Answer-formats#delegate]].
 
-##### Parameters
+### Command Format
 
-`delegate`: delegate name
+```
+get delegate <delegate name>
+```
 
-##### Returns
+Where `delegate name` is registered delegate name in ADAMANT network.
 
-- `username` — delegate's Username
-- `address` — delegate's Address
-- `publicKey` — delegate's publicKey
-- `vote` — vote weight in older system (not used)
-- `votesWeight` — vote weight in Fair dPoS
-- `producedblocks` — number of forged block
-- `missedblocks` — number of missed blocks
-- `rank` — position in delegate rating
+### Example
 
-##### Example
+```
+adm get delegate bash
+```
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getDelegate","params":["lake"],"id":68}'
+Answer example:
 
-// Result
+```
 {
-	"jsonrpc": "2.0",
-	"id": 68,
-	"result": {
-		"username": "lake",
-		"address": "U11733940627707637103",
-		"publicKey": "ad52d6dda80bcf930da0b467c24824d40940bbbff3a4989db4878e75ead2d260",
-		"vote": "192659479218070",
-		"votesWeight": "2268634140885",
-		"producedblocks": 61076,
-		"missedblocks": 268,
-		"rate": 106,
-		"rank": 106,
-		"approval": 0.02,
-		"productivity": 0
-	}
+    "success": true,
+    "nodeTimestamp": 37657752,
+    "delegate": {
+        "username": "bash",
+        "address": "U5142625607650218363",
+        "publicKey": "d01cd1fe3e013fe669120ec0b00cac07e4c4b2fdb6153dbd56b38732b2e427fc",
+        "vote": "20552540707898",
+        "votesWeight": "2565213987104",
+        "producedblocks": 10154,
+        "missedblocks": 15,
+        "rate": 68,
+        "rank": 68,
+        "approval": 0.03,
+        "productivity": 99.85
+    }
 }
 ```
 
-***
+## message
 
-#### getMessage
+### Description
 
-Returns information about specific message and decoded it if passPhrase provided. Returns error if message can't be decoded, or if transaction is not of [chat type 8](https://aips.adamant.im/AIPS/aip-10#transaction-types).
-
-##### Parameters
-
-- `txId`: transaction id
-- `passPhrase` (optional): passphrase of account able to decrypt. If not set, passPhrase form config file is used
-
-##### Returns
-
-- `id` — transaction id
-- `timestamp` — transaction timestamp
-- `height` — transaction height
-- `type` — transaction type
-- `amount` — transaction amount
-- `fee` — transaction fee
-- `senderId` — sender Address
-- `senderPublicKey` — sender's publicKey
-- `recipientId` — recipient Address (if transaction has recipient)
-- `recipientPublicKey` — recipient's publicKey (if transaction has recipient)
-- `signature` — transaction signature
-- `confirmations` — confirmations number
-- `asset` — message decoded contents
+Returns information about message and the message itself decoded. Return data is in [[JSON format|JSON-Answer-formats#transaction]]. Works the same way as [get transaction](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands#transaction), but returns `asset` decoded.
 
 `asset` can be [Basic Encrypted Message](https://aips.adamant.im/AIPS/aip-4), or may include [Rich Text Asset](https://aips.adamant.im/AIPS/aip-5).
 
-##### Example
+### Command Format
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getMessage","params":["9032456563660766013"],"id":69}'
+```
+get message <transaction id>
+```
 
-// Result
+Where `transaction id` is unique number, identifying transaction in ADAMANT network. Transaction should be of [`type 8`](https://aips.adamant.im/AIPS/aip-10#transaction-types).
+
+To decode a message, provide `passPhrase`. You can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with). If wrong passPhrase used to decrypt a message, an error will occur.
+
+### Example
+
+```
+adm get message 8478242028679662520
+```
+
+Answer example:
+
+```
 {
-	"jsonrpc": "2.0",
-	"id": 69,
-	"result": {
-		"id": "9032456563660766013",
-		"height": 6470038,
-		"blockId": "8498563092326573696",
-		"type": 8,
-		"timestamp": 39557274,
-		"senderPublicKey": "741d3d1f52e609eef981e9ab370ec1e7c3ff70cafad94691937a2bb6d84bbff2",
-		"senderId": "U9203183357885757380",
-		"recipientId": null,
-		"recipientPublicKey": null,
-		"amount": 0,
-		"fee": 100000,
-		"signature": "c8508a7acc9056e485ec40e9ef3805dd113e4f6ac8088e1ee12ac468b2531e987dff50227b73ea725ab46d1a05f0e9615a1525191b174a4e786871df0c77710f",
-		"signatures": [],
-		"confirmations": 886,
-		"asset": {
-                     "chat": {
-                         "message": "test\ntest\ntest",
-                         "type": 1
-                      }
-                }
-	}
+    "success": true,
+    "nodeTimestamp": 56149592,
+    "transaction": {
+        "id": "84782420286796422521",
+        "height": 5435334,
+        "blockId": "1232363614186036243",
+        "type": 8,
+        "timestamp": 0149531,
+        "senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
+        "senderId": "U15423595369615486571",
+        "recipientId": "U18322695495053155871",
+        "recipientPublicKey": "51a0ade2c0184d0049130c06911bbf30dc79de715ba29b7496ab443cf49ea5d7",
+        "amount": 0,
+        "fee": 100000,
+        "signature": "6aa73a67d30ae31638254752d7f4314bda3c0959072034bd598e34e7c6d171256dfc7b3c94346e65eaaedab1c1f398be53bbe102a87d53103e9090cadd9bb405",
+        "signatures": [],
+        "confirmations": 2,
+        "asset": {
+            "chat": {
+                "message": "test\ntest\ntest",
+                "type": 1
+            }
+        }
+    }
 }
 ```
 
-***
+## transaction
 
-#### getTransaction
+### Description
 
-Returns information about specific transaction.
+Provides information about specific transaction. Return data is in [[JSON format|JSON-Answer-formats#transaction]].
 
-##### Parameters
+### Command Format
 
-`txId`: transaction id
+```
+get transaction <transaction id>
+```
 
-##### Returns
+Where `transaction id` is unique number, identifying transaction in ADAMANT network.
 
-- `id` — transaction id
-- `timestamp` — transaction timestamp
-- `height` — transaction height
-- `type` — transaction type
-- `amount` — transaction amount
-- `fee` — transaction fee
-- `senderId` — sender Address
-- `senderPublicKey` — sender's publicKey
-- `recipientId` — recipient Address (if transaction has recipient)
-- `recipientPublicKey` — recipient's publicKey (if transaction has recipient)
-- `signature` — transaction signature
-- `confirmations` — confirmations number
+### Example
 
-##### Example
+```
+adm get transaction 12810335978558620573
+```
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getTransaction","params":["9032456563660766013"],"id":69}'
+Answer example:
 
-// Result
+```
 {
-	"jsonrpc": "2.0",
-	"id": 69,
-	"result": {
-		"id": "9032456563660766013",
-		"height": 6470038,
-		"blockId": "8498563092326573696",
-		"type": 9,
-		"timestamp": 39557274,
-		"senderPublicKey": "741d3d1f52e609eef981e9ab370ec1e7c3ff70cafad94691937a2bb6d84bbff2",
-		"senderId": "U9203183357885757380",
-		"recipientId": null,
-		"recipientPublicKey": null,
-		"amount": 0,
-		"fee": 100000,
-		"signature": "c8508a7acc9056e485ec40e9ef3805dd113e4f6ac8088e1ee12ac468b2531e987dff50227b73ea725ab46d1a05f0e9615a1525191b174a4e786871df0c77710f",
-		"signatures": [],
-		"confirmations": 886,
-		"asset": {}
-	}
+    "success": true,
+    "nodeTimestamp": 37658456,
+    "transaction": {
+        "id": "12810335978558620573",
+        "height": 6091604,
+        "blockId": "7917597195203393333",
+        "type": 0,
+        "timestamp": 37656340,
+        "senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
+        "senderId": "U15423595369615486571",
+        "recipientId": "U18322695495053155871",
+        "recipientPublicKey": "51a0ade2c0184d0049130c06911bbf30dc79de715ba29b7496ab443cf49ea5d7",
+        "amount": 10000000,
+        "fee": 50000000,
+        "signature": "1f615528f133cfaeb865b50954b5dcaaaf66d6a2746c0945d506dedb4e9b7de01317c205f832002efe5b50a7e6d5503c5b83b0eb5279caa90aea4c0cd499a00f",
+        "signatures": [],
+        "confirmations": 422,
+        "asset": {}
+    }
 }
 ```
 
-***
+## transactions
 
-#### getTransactions
+### Description
 
-Returns transactions with the defined criteria. Conditions are written in [[Transactions-Query-Language|Transactions-Query-Language]].
+Gives you ability to perform [[complex queries|Transactions Query Language]] to transactions store. Returns transaction array in [[JSON format|JSON-Answer-formats#transactions]].
 
-##### Parameters
+### Command Format
 
-`condition`: array of conditions
+```
+get  transactions <query>
+```
 
-##### Returns
+Query must be set of conditions and operators to choose transactions you need. They must follow [[rules|Transactions Query Language]].
 
-Array of [transactions](#getTransaction).
+### Example
 
-##### Example
+```
+get transactions "inId=U3496974446819433410,and:type=0"
+```
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactions","params":["inId=U7972131227889954319","and:type=0","limit=1","orderBy=timestamp:desc"],"id":70}'
+Answer example:
 
-// Result
+```
 {
-	"jsonrpc": "2.0",
-	"id": 70,
-	"result": [{
-		"id": "11851566466898162941",
-		"height": 6471819,
-		"blockId": "3727391880396723759",
-		"type": 0,
-		"timestamp": 39566268,
-		"senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
-		"senderId": "U15423595369615486571",
-		"recipientId": "U9781760580710719871",
-		"recipientPublicKey": "b0b4d346382aa07b23c0b733d040424532201b9eb22004b66a79d4b44e9d1449",
-		"amount": 10000000,
-		"fee": 50000000,
-		"signature": "093aa02d72860c6412bf7a48ca1386687fed9e2a0c0cf50d49ca87dfe88fc3a11f3984b769989212db93461e62ef3adcbac976147bf38b9eccc61bbb95f0390c",
-		"signatures": [],
-		"confirmations": 296,
-		"asset": {}
-	}]
+    "success": true,
+    "nodeTimestamp": 37658691,
+    "transactions": [
+        {
+            "id": "12211195993237103215",
+            "height": 119100,
+            "blockId": "9881997101713554805",
+            "type": 0,
+            "timestamp": 7418761,
+            "senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
+            "senderId": "U15423595369615486571",
+            "recipientId": "U3496974446819433410",
+            "recipientPublicKey": "7927b50d730eceba0b3d9cd2e19497bd738ac4db7f93e1a154362750cb47bf86",
+            "amount": 49000000,
+            "fee": 50000000,
+            "signature": "9744ba01933d068d5a6f6ff37694ee9a67a0d9ef8e047fa856c02e49ab5a4c69405138dfde0a86eb2f01d82f79c36aba2f89663af0cdccdc721494abf397dc02",
+            "signatures": [],
+            "confirmations": 5972972,
+            "asset": {}
+        }
+    ],
+    "count": "1"
 }
 ```
 
-***
+# Node
 
-#### getTransactionsInBlockById
+Commands to get Height and Version info from connected to Adamant-console node.
 
-Returns transactions within specific Block by BlockId.
+## height
 
-##### Parameters
+### Description
 
-`blockId`: block id to fetch transactions for
+Returns current node height. Data returned in [[JSON format|JSON-Answer-formats#height]].
 
-##### Returns
+### Command Format
 
-Array of [transactions](#getTransaction).
+```
+node height
+```
 
-##### Example
+### Example
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsInBlockById","params":["5404511181402858957"],"id":94}'
+```
+node height
+```
 
-// Result
+Answer example:
+
+```
 {
-	"jsonrpc": "2.0",
-	"id": 94,
-	"result": [{
-		"id": "585831903148012085",
-		"height": 6627558,
-		"blockId": "5404511181402858957",
-		"type": 0,
-		"timestamp": 40353194,
-		"senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
-		"senderId": "U15423595369615486571",
-		"recipientId": "U6403295799329051468",
-		"recipientPublicKey": null,
-		"amount": 10000000,
-		"fee": 50000000,
-		"signature": "7b15e4fa993e8a83674d499e23cc1e92e7b8e329305bd638b52b7bf8d8ef309e5e3918fe2265824569e444b8e7118e8bf7077aedf91065bb0c411545d1a49a02",
-		"signatures": [],
-		"confirmations": 2128,
-		"asset": {}
-	}]
+    "success": true,
+    "nodeTimestamp": 39727487,
+    "height": 6502691
 }
 ```
 
-***
+## version
 
-#### getTransactionsInBlockByHeight
+### Description
 
-Returns transactions within specific Block by its height.
+Returns current node version. Data returned in [[JSON format|JSON-Answer-formats#version]].
 
-##### Parameters
+### Command Format
 
-`height`: height of the block to fetch transactions for
+```
+node version
+```
 
-##### Returns
+### Example
 
-Array of [transactions](#getTransaction).
+```
+node version
+```
 
-##### Example
+Answer example:
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsInBlockByHeight","params":["6627558"],"id":95}'
-
-// Result
+```
 {
-	"jsonrpc": "2.0",
-	"id": 95,
-	"result": [{
-		"id": "585831903148012085",
-		"height": 6627558,
-		"blockId": "5404511181402858957",
-		"type": 0,
-		"timestamp": 40353194,
-		"senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
-		"senderId": "U15423595369615486571",
-		"recipientId": "U6403295799329051468",
-		"recipientPublicKey": null,
-		"amount": 10000000,
-		"fee": 50000000,
-		"signature": "7b15e4fa993e8a83674d499e23cc1e92e7b8e329305bd638b52b7bf8d8ef309e5e3918fe2265824569e444b8e7118e8bf7077aedf91065bb0c411545d1a49a02",
-		"signatures": [],
-		"confirmations": 2200,
-		"asset": {}
-	}]
+    "success": true,
+    "nodeTimestamp": 39727482,
+    "build": "",
+    "commit": "3b02193d470640ba841ea941f93a042095f6fc60",
+    "version": "0.4.0"
 }
 ```
 
-***
+# RPC
 
-#### getTransactionsReceivedByAddress
+[[JSON RPC]] is an alternative way to interact with ADAMANT blockchain. To use JSON-RPC, you need to start RPC daemon on Adamant-console.
 
-Returns received transactions for specific ADAMANT address.
+## server
 
-##### Parameters
+### Description
 
-`address`: ADAMANT address to fetch information for
+To run [[JSON RPC]] server, you can user `rpc server` command. It starts JSON-RPC server on port defined in [configuration file](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration#setting-network-and-nodes).
 
-##### Returns
+When you start RPC server, machine will turn into listening mode and bash will be unavailable. To run JSON RPC commands from the same machine, you should use run new instance/ terminal window.
 
-Array of [transactions](#getTransaction).
+To stop RPC server, press `Ctrl + C`.
 
-##### Example
+### Command Format
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsReceivedByAddress","params":["U9781760580710719871"],"id":80}'
+```
+rpc server
+```
 
-// Result
+### Example
+
+```
+adm rpc server
+```
+
+Answer example:
+
+```
+JSON-RPC server listening on port 5080
+```
+
+# Send
+
+## message
+
+### Description
+
+To send message from account, you can use `send message` command.
+
+### Command Format
+
+```
+send message <address> <text> [amount]
+```
+
+To set sender account, you can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
+
+`address` must be an [initialized address](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd) in ADAMANT network. It is a recipient of message. If address is not initialized, recipient's public key can't be fetched and node will return `{"success":false, "error":"Unknown Address"}`.
+
+`text` text message to send. Text will be encrypted as specified in [AIP-4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4). Node accepts maximum encrypted text length of 20480 hex symbols, so approximate maximum unencrypted text length is about 13000 UTF-8 symbols. Transaction fee depends on text length, and approximately 0.001 ADM per 255 unencrypted symbols.
+
+To insert in `text` a Newline (\n, line ending or line break), insert `\line`.
+
+`amount` is optional parameter, which allows to [send tokens](#tokens) with a `text` comment. `amount` can be written in two ways. If you add *ADM* to amount, it will transfer amount of ADM tokens (simple to understand). If you omit it, integer amount of 1/10^8 tokens will be transfered (1 ADM = 100000000).
+
+### Example
+
+```
+adm send message U15531909278942872097 "🅼🅰🅺🅴 🅰 🆂🅼🅸🅻🅴, 🆈🅾🆄'🆁🅴 🅾🅽 🅲🅰🅽🅳🅸🅳 🅲🅰🅼🅴🆁🅰!" --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
+```
+
+Answer example:
+
+```
 {
-	"jsonrpc": "2.0",
-	"id": 80,
-	"result": [{
-		"id": "7998779498446428408",
-		"height": 6484755,
-		"blockId": "5826271645701856620",
-		"type": 0,
-		"timestamp": 39633602,
-		"senderPublicKey": "d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb",
-		"senderId": "U7972131227889954319",
-		"recipientId": "U9781760580710719871",
-		"recipientPublicKey": "b0b4d346382aa07b23c0b733d040424532201b9eb22004b66a79d4b44e9d1449",
-		"amount": 10000000,
-		"fee": 50000000,
-		"signature": "1d0eafa1256c1fcb8b366c202ff7b1547c66f61db4c466a9a2999d23e7621c8bbc1e1f40a6ffc9341c9d10c3cda964fad53e3ada0f39272ef5b55d8237df2b0f",
-		"signatures": [],
-		"confirmations": 167,
-		"asset": {}
-	}, {
-		"id": "11851566466898162941",
-		"height": 6471819,
-		"blockId": "3727391880396723759",
-		"type": 0,
-		"timestamp": 39566268,
-		"senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
-		"senderId": "U15423595369615486571",
-		"recipientId": "U9781760580710719871",
-		"recipientPublicKey": "b0b4d346382aa07b23c0b733d040424532201b9eb22004b66a79d4b44e9d1449",
-		"amount": 10000000,
-		"fee": 50000000,
-		"signature": "093aa02d72860c6412bf7a48ca1386687fed9e2a0c0cf50d49ca87dfe88fc3a11f3984b769989212db93461e62ef3adcbac976147bf38b9eccc61bbb95f0390c",
-		"signatures": [],
-		"confirmations": 13103,
-		"asset": {}
-	}]
+    "success": true,
+    "nodeTimestamp": 37486967,
+    "transactionId": "18412470054836757895"
 }
 ```
 
-***
+Then, with `transactionId` you can get transaction's details.
 
-#### nodeHeight
+```
+adm send message U15531909278942872097 "First line\lineSecond line" --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
+```
 
-Returns current node height.
+The command above sends a message:
 
-##### Parameters
+```
+First line
+Second line
+```
 
-none
+Examples of sending ADM tokens with comment:
 
-##### Returns
+```
+adm send message U16189664252187503076 "Any comment here" 1.2ADM
+```
 
-`Number` result — node height
+```
+adm send message U16189664252187503076 "Any comment here" 120000000
+```
 
-##### Example
+## rich or signal
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"nodeHeight","params":[],"id":81}'
+### Description
 
-// Result
+Additionally to [send message](#message-1), Console offers to send [rich and signal messages](https://github.com/Adamant-im/adamant/wiki/Message-Types).
+
+To send rich message, use `send rich` command.
+
+To send signal message, use `send signal` command.
+
+### Command Format
+
+```
+send rich <address> <json>
+```
+
+```
+send signal <address> <json>
+```
+
+It works like [send message](#message-1), but instead of `text` you should pass `json` string, describing rich message. JSON will be encrypted before broadcasting transaction.
+
+### Example
+
+```
+adm send rich U16189664252187503076 "{ 'type': 'eth_transaction', 'text_fallback': 'Ether transactions are not supported by application yet', 'amount': '0.002', 'comments': 'I like to send it, send it', 'hash': '0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb'}"
+```
+
+Answer example:
+
+```
 {
-	"jsonrpc": "2.0",
-	"id": 81,
-	"result": 6504672
+    "success": true,
+    "nodeTimestamp": 70840622,
+    "transactionId": "11985354806437345831"
 }
 ```
 
-***
+## tokens
 
-#### nodeVersion
+### Description
 
-Returns node version.
+To send tokens from account, you can use `send tokens` command.
 
-##### Parameters
+Note: to send tokens with comment, use [send message](#message-1) instead.
 
-none
+### Command Format
 
-##### Returns
+```
+send tokens <address> <amount>
+```
 
-- `commit` — Git commit hash for current node build
-- `version` — current node version
+To set sender account, you can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with).
 
-##### Example
+`address` must be an address in ADAMANT network. It is a recipient of tokens.
 
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"nodeVersion","params":[],"id":82}'
+`amount` can be written in two ways. If you add *ADM* to amount, it will transfer amount of ADM tokens (simple to understand). If you omit it, integer amount of 1/10^8 tokens will be transferred (1 ADM = 100000000).
 
-// Result
+### Example
+
+```
+adm send tokens U15531909278942872097 1ADM --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
+```
+
+Answer example:
+
+```
 {
-	"jsonrpc": "2.0",
-	"id": 82,
-	"result": {
-		"commit": "f78450287405a8787b727f88cc08c81f60c95efb",
-		"version": "0.4.1"
-	}
+    "success": true,
+    "nodeTimestamp": 37486967,
+    "transactionId": "18412470054836757895"
 }
 ```
 
-***
-
-#### sendTokens
-
-Send tokens to specific ADAMANT address.
-
-##### Parameters
-
-- `address`: ADAMANT address to send tokens to
-- `amount`: amount to send. It is integer amount of 1/10^8 ADM tokens (1 ADM = 100000000)
-- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
-
-##### Returns
-
-`Number` — transaction Id
-
-##### Example
-
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"sendTokens","params":{"address":"U7972131227889954319", "amount":"10000000"},"id":65}'
-
-// Result
-{
-	"jsonrpc": "2.0",
-	"id": 65,
-	"result": "4730418426961061259"
-}
-```
-
-***
-
-#### sendMessage
-
-Send message to specific ADAMANT address.
-
-##### Parameters
-
-- `address`: ADAMANT address to send tokens to
-- `message`: text message to send. Text will be encrypted as specified in [AIP-4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4). Node accepts maximum encrypted text length of 20480 hex symbols, so approximate maximum unencrypted text length is about 13000 UTF-8 symbols. Transaction fee depends on text length, and approximately 0.001 ADM per 255 unencrypted symbols.
-- `amountString`: amount to send. It is string amount of 1/10^8 ADM tokens (1 ADM = 100000000)
-- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
-
-##### Returns
-
-`transactionId` — transaction Id
-
-##### Example
-
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"sendMessage","params":{"address":"U7972131227889954319", "amount":"10000000", "message": "Hello, world!" },"id":65}'
-
-// Result
-{
-  "success": true,
-  "nodeTimestamp": 37486967,
-  "transactionId": "18412470054836757895"
-}
-```
-
-***
-
-#### sendRich
-
-Additionally to send message, Console offers to send [rich messages](https://github.com/Adamant-im/adamant/wiki/Message-Types).
-
-##### Parameters
-
-- `address`: ADAMANT address to send tokens to
-- `json`: An object describing rich message. JSON will be encrypted before broadcasting transaction.
-- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
-
-##### Returns
-
-`transactionId` — transaction Id
-
-##### Example
-
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"sendRich","params":{"address":"U7972131227889954319", "json": { "type": "eth_transaction", "text_fallback": "Ether transactions are not supported by application yet", "amount": "0.002", "comments": "I like to send it, send it", "hash": "0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb"} },"id":65}'
-
-// Result
-{
-  "success": true,
-  "nodeTimestamp": 37486967,
-  "transactionId": "18412470054836757895"
-}
-```
-
-***
-
-#### sendSignal
-
-Additionally to send message, Console offers to send [signal messages](https://github.com/Adamant-im/adamant/wiki/Message-Types).
-
-##### Parameters
-
-- `address`: ADAMANT address to send tokens to
-- `json`: An object describing signal message. JSON will be encrypted before broadcasting transaction.
-- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
-
-##### Returns
-
-`transactionId` — transaction Id
-
-##### Example
-
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"sendSignal","params":{"address":"U7972131227889954319", "json": { "type": "eth_transaction", "text_fallback": "Ether transactions are not supported by application yet", "amount": "0.002", "comments": "I like to send it, send it", "hash": "0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb"} },"id":65}'
-
-// Result
-{
-  "success": true,
-  "nodeTimestamp": 37486967,
-  "transactionId": "18412470054836757895"
-}
-```
-
-***
-
-#### voteFor
-
-Vote for delegate in ADAMANT blockchain.
-
-##### Parameters
-
-- `votes`: Array of delegates' public keys or ADM addresses or delegate names. For upvote, add leading + to delegate's id. For downvote, add leading - to delegate's id.
-- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
-
-##### Returns
-
-`transactionId` — transaction Id
-
-##### Example
-
-```js
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"voteFor","params":{ "votes": ["+d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb", "-lynx", "+U777355171330060015" ] },"id":65}'
-
-// Result
-{
-  "success": true,
-  "nodeTimestamp": 37486967,
-  "transactionId": "18412470054836757895"
-}
-```
+Then, with `transactionId` you can get transaction's details.
