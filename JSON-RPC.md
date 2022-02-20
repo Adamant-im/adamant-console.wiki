@@ -249,26 +249,30 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlock","params":["14889898444
 
 // Result
 {
-	"jsonrpc": "2.0",
-	"id": 67,
-	"result": {
-		"id": "14889898444351917543",
-		"version": 0,
-		"timestamp": 39479845,
-		"height": 6454608,
-		"previousBlock": "11485783042671812125",
-		"numberOfTransactions": 1,
-		"totalAmount": 10000000,
-		"totalFee": 50000000,
-		"reward": 50000000,
-		"payloadLength": 117,
-		"payloadHash": "f031d178ea317c4a32c3e40f60f56cabd76498a3bc1b67738376f474b1d11c25",
-		"generatorPublicKey": "2fb8345eb09b9fd231727ef5f094835abac6e8001222db08f1c60187a4ea5c4d",
-		"generatorId": "U699797837045412092",
-		"blockSignature": "074cbccee8588be79a2bafaab9393047ae4389633250388461a0c571ebe188464071b01c4c4fa1b577eab544560212c4b96c164cc0ff45bc9218c817baf29707",
-		"confirmations": 54,
-		"totalForged": "100000000"
-	}
+    "jsonrpc": "2.0",
+    "id": 64,
+    "result": {
+        "success": true,
+        "nodeTimestamp": 140998096,
+        "block": {
+            "id": "14889898444351917543",
+            "version": 0,
+            "timestamp": 39479845,
+            "height": 6454608,
+            "previousBlock": "11485783042671812125",
+            "numberOfTransactions": 1,
+            "totalAmount": 10000000,
+            "totalFee": 50000000,
+            "reward": 50000000,
+            "payloadLength": 117,
+            "payloadHash": "f031d178ea317c4a32c3e40f60f56cabd76498a3bc1b67738376f474b1d11c25",
+            "generatorPublicKey": "2fb8345eb09b9fd231727ef5f094835abac6e8001222db08f1c60187a4ea5c4d",
+            "generatorId": "U699797837045412092",
+            "blockSignature": "074cbccee8588be79a2bafaab9393047ae4389633250388461a0c571ebe188464071b01c4c4fa1b577eab544560212c4b96c164cc0ff45bc9218c817baf29707",
+            "confirmations": 20028451,
+            "totalForged": "100000000"
+        }
+    }
 }
 ```
 
