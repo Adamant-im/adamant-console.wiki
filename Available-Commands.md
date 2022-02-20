@@ -6,6 +6,8 @@ Table of contents:
   - [version](#version)
 - [Delegate](#delegate)
   - [new](#new-1)
+- [Vote](#vote)
+  - [for](#for)
 - [Get](#get)
   - [address](#address)
   - [block](#block)
@@ -23,8 +25,6 @@ Table of contents:
   - [message](#message-1)
   - [rich or signal](#rich-or-signal)
   - [tokens](#tokens)
-- [Vote](#vote)
-  - [for](#for)
 
 # Mastering Adamant-console commands
 
