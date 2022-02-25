@@ -249,30 +249,26 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlock","params":["14889898444
 
 // Result
 {
-    "jsonrpc": "2.0",
-    "id": 64,
-    "result": {
-        "success": true,
-        "nodeTimestamp": 140998096,
-        "block": {
-            "id": "14889898444351917543",
-            "version": 0,
-            "timestamp": 39479845,
-            "height": 6454608,
-            "previousBlock": "11485783042671812125",
-            "numberOfTransactions": 1,
-            "totalAmount": 10000000,
-            "totalFee": 50000000,
-            "reward": 50000000,
-            "payloadLength": 117,
-            "payloadHash": "f031d178ea317c4a32c3e40f60f56cabd76498a3bc1b67738376f474b1d11c25",
-            "generatorPublicKey": "2fb8345eb09b9fd231727ef5f094835abac6e8001222db08f1c60187a4ea5c4d",
-            "generatorId": "U699797837045412092",
-            "blockSignature": "074cbccee8588be79a2bafaab9393047ae4389633250388461a0c571ebe188464071b01c4c4fa1b577eab544560212c4b96c164cc0ff45bc9218c817baf29707",
-            "confirmations": 20028451,
-            "totalForged": "100000000"
-        }
-    }
+  "jsonrpc": "2.0",
+  "id": 64,
+  "result": {
+    "id": "14889898444351917543",
+    "version": 0,
+    "timestamp": 39479845,
+    "height": 6454608,
+    "previousBlock": "11485783042671812125",
+    "numberOfTransactions": 1,
+    "totalAmount": 10000000,
+    "totalFee": 50000000,
+    "reward": 50000000,
+    "payloadLength": 117,
+    "payloadHash": "f031d178ea317c4a32c3e40f60f56cabd76498a3bc1b67738376f474b1d11c25",
+    "generatorPublicKey": "2fb8345eb09b9fd231727ef5f094835abac6e8001222db08f1c60187a4ea5c4d",
+    "generatorId": "U699797837045412092",
+    "blockSignature": "074cbccee8588be79a2bafaab9393047ae4389633250388461a0c571ebe188464071b01c4c4fa1b577eab544560212c4b96c164cc0ff45bc9218c817baf29707",
+    "confirmations": 20028451,
+    "totalForged": "100000000"
+  }
 }
 ```
 
@@ -299,25 +295,25 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlocks","params":["height=1",
 // Result
 {
 	"jsonrpc": "2.0",
-	"id": 96,
-	"result": [{
-		"id": "13096746075322409574",
+	"id": 64,
+	"result": {
+		"id": "14889898444351917543",
 		"version": 0,
-		"timestamp": 0,
-		"height": 1,
-		"previousBlock": null,
-		"numberOfTransactions": 207,
-		"totalAmount": 9800000000000000,
-		"totalFee": 0,
-		"reward": 0,
-		"payloadLength": 687822,
-		"payloadHash": "bd330166898377fb28743ceef5e43a5d9d0a3efd9b3451fb7bc53530bb0a6d64",
-		"generatorPublicKey": "2efef768fc41949aaf5124d7a3663ae843fec87c930494ce37a54d83383b634d",
-		"generatorId": "U13113937065479682572",
-		"blockSignature": "aefc9475863a15f31de6a3271154c4e8d8241e63965ef92ff87ec297b74ff393c6f5e1244e91a7f69033d6da4222cd2dea5df1fd631eac8f9c01c11dec917a0b",
-		"confirmations": 6630494,
-		"totalForged": "0"
-	}]
+		"timestamp": 39479845,
+		"height": 6454608,
+		"previousBlock": "11485783042671812125",
+		"numberOfTransactions": 1,
+		"totalAmount": 10000000,
+		"totalFee": 50000000,
+		"reward": 50000000,
+		"payloadLength": 117,
+		"payloadHash": "f031d178ea317c4a32c3e40f60f56cabd76498a3bc1b67738376f474b1d11c25",
+		"generatorPublicKey": "2fb8345eb09b9fd231727ef5f094835abac6e8001222db08f1c60187a4ea5c4d",
+		"generatorId": "U699797837045412092",
+		"blockSignature": "074cbccee8588be79a2bafaab9393047ae4389633250388461a0c571ebe188464071b01c4c4fa1b577eab544560212c4b96c164cc0ff45bc9218c817baf29707",
+		"confirmations": 20028451,
+		"totalForged": "100000000"
+	}
 }
 ```
 
