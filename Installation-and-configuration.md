@@ -61,6 +61,8 @@ Then you can use Adamant-console as `adm`, alternatively you can run it without 
 node index.js
 ```
 
+You can also run `npm link` in the adamant-console directory to use `adm` CLI.
+
 ## Configuration of Adamant-console
 
 Config is in JSON format.
