@@ -526,7 +526,7 @@ Gives you ability to perform [[complex queries|Transactions Query Language]] to 
 ### Command Format
 
 ```
-get  transactions <query>
+get transactions <query>
 ```
 
 Query must be set of conditions and operators to choose transactions you need. They must follow [[rules|Transactions Query Language]].
@@ -685,7 +685,7 @@ To set sender account, you can do it [in two ways](https://github.com/Adamant-im
 ### Example
 
 ```
-adm send message U15531909278942872097 "🅼🅰🅺🅴 🅰 🆂🅼🅸🅻🅴, 🆈🅾🆄'🆁🅴 🅾🅽 🅲🅰🅽🅳🅸🅳 🅲🅰🅼🅴🆁🅰!" --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
+adm send message U15531909278942872097 " 🅼🅰🅺🅴 🅰 🆂🅼🅸🅻🅴, 🆈🅾🆄'🆁🅴 🅾🅽 🅲🅰🅽🅳🅸🅳 🅲🅰🅼🅴🆁🅰! " --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
 
 Answer example:
