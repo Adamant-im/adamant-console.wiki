@@ -7,6 +7,7 @@ To begin with, you need to install and configure adamant-console (see [wiki](htt
 ```js
 const adamantApi = require('adamant-console');
 ```
+
 Example of using:
 
 ```js
@@ -19,6 +20,7 @@ adamantApi.getNodeVersion()
   })
   .catch((err) => console.error(err));
 ```
+
 ### Account
 
 #### createAccount: () => Object
@@ -40,6 +42,7 @@ console.log(res);
 Registers user account as delegate
 
 Parameters:
+
 - `username` - Delegate name you want to register with. It must be unique in ADAMANT blockchain. It should not be similar to ADAMANT address. Delegate name can only contain alphanumeric characters and symbols !@$&_.
 - `passPhrase` - (optional, if set in the config) account pass phrase
 
@@ -57,6 +60,7 @@ adamantApi.createDelegate('username')
 Gets actual account's information in ADAMANT blockchain
 
 Parameters:
+
 - `address` - ADAMANT address starting with `U`, string
 
 Example:
@@ -71,6 +75,7 @@ adamantApi.getAddress('U777355171330060015')
 Gets full information about special block of ADAMANT chain
 
 Parameters:
+
 - `id` - block's id
 
 Example:
@@ -85,6 +90,7 @@ adamantApi.getBlock('11114690216332606721')
 Gets list of blocks in ADAMANT chain
 
 Parameters:
+
 - `...queries` - parameters for getting request in the format `limit=1`. See (Transactions Query Language)[https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language]
 
 Example:
@@ -99,6 +105,7 @@ adamantApi.getBlocks('limit=5', 'offset=12')
 Gets delegate
 
 Parameters:
+
 - `username` - delegate's username
 
 Example:
@@ -113,6 +120,7 @@ adamantApi.getDelegate('lynx')
 Gets information about specific transaction's **asset** with transaction `id` as a parameter.
 
 Parameters:
+
 - `id` - transaction id
 
 Example:
@@ -127,6 +135,7 @@ adamantApi.getMessage('12154642911137703318')
 Gets information about specific transaction with transaction `id` as a parameter.
 
 Parameters:
+
 - `id` - transaction id
 
 Example:
@@ -141,6 +150,7 @@ adamantApi.getTransaction('12154642911137703318')
 Gets information about the transactions.
 
 Parameters:
+
 - `...queries` - parameters for getting request in the format `limit=1`. See (Transactions Query Language)[https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language]
 
 Example:
@@ -155,6 +165,8 @@ adamantApi.getTransactions('limit=1')
 Gets information about the transactions in the specified block by id.
 
 Parameters:
+
+
 - `blockId` - block's id
 
 Example:
@@ -169,6 +181,7 @@ adamantApi.getTransactionsInBlockById('12154642911137703318')
 Gets information about the transactions in the specified block by height.
 
 Parameters:
+
 - `height` - block's height
 
 Example:
@@ -183,6 +196,7 @@ adamantApi.getTransactionsInBlockByHeight('12154642911137703318')
 Gets information about the received transactions by address.
 
 Parameters:
+
 - `address` - block's address
 
 Example:
@@ -232,7 +246,6 @@ adamantApi.sendTokens(
 )
   .then((res) => console.log(res));
 ```
-
 
 #### sendMessage: (address: String, message: String, amountString?: String, passPhrase?: String) => Promise<Object>
 
