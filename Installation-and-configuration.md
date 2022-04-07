@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- Ubuntu 16 / Ubuntu 18 (didn't test other)
-- NodeJS v 10+
+- Ubuntu 18 / Ubuntu 20 (didn't test other)
+- NodeJS v 14+
 
 ## Install using npm
 
@@ -109,8 +109,8 @@ Expected:
 
 ```
 {
-    "success": true,
-    "version": "1.5.0"
+  "success": true,
+  "version": "1.5.0"
 }
 ```
 
@@ -126,20 +126,20 @@ Expected result:
 
 ```
 {
-    "success": true,
-    "nodeTimestamp": 37656647,
-    "account": {
-        "address": "U15531909278942872097",
-        "unconfirmedBalance": "29869323848614",
-        "balance": "29869323848614",
-        "publicKey": "fb736e72b4df38d973f0f8dfccbece763ab0d9603897dfa8f1167fa50018a8e0",
-        "unconfirmedSignature": 0,
-        "secondSignature": 0,
-        "secondPublicKey": null,
-        "multisignatures": [],
-        "u_multisignatures": []
-    }
+  "success": true,
+  "nodeTimestamp": 37656647,
+  "account": {
+    "address": "U15531909278942872097",
+    "unconfirmedBalance": "29869323848614",
+    "balance": "29869323848614",
+    "publicKey": "fb736e72b4df38d973f0f8dfccbece763ab0d9603897dfa8f1167fa50018a8e0",
+    "unconfirmedSignature": 0,
+    "secondSignature": 0,
+    "secondPublicKey": null,
+    "multisignatures": [],
+    "u_multisignatures": []
+  }
 }
 ```
 
-If you get *PopsicleError: Unable to connect to "http://127.0.0.1:36667/api/accounts?address=U15531909278942872097"* error, check if you configured Console correctly—it seems you want to interact with the mainnet, but `testnet` is set in the config file.
+If you get `"error": "Error: connect ECONNREFUSED 127.0.0.1:36667"` error, check if you configured Console correctly—it seems you want to interact with the mainnet, but `testnet` is set in the config file.
