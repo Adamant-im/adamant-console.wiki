@@ -3,6 +3,7 @@ See [general description](https://github.com/Adamant-im/adamant-console/) of thi
 
 * [[Installation and configuration]]
 * [[Running commands in Adamant-console]]
+* [[Running commands in Adamant-library]]
 * [[Available commands]]
 * [[JSON Answer formats]]
 * [[JSON RPC]]

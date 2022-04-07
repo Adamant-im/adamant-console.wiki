@@ -166,7 +166,6 @@ Gets information about the transactions in the specified block by id.
 
 Parameters:
 
-
 - `blockId` - block's id
 
 Example:
