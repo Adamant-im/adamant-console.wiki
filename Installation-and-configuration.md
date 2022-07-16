@@ -2,20 +2,20 @@
 
 ## Requirements
 
-- Ubuntu 18 / Ubuntu 20 (didn't test other)
-- NodeJS v 14+
+- Ubuntu 18+ (didn't test other)
+- NodeJS 14+
 
-## Install using npm
+## Install globally using npm
 
-To install adamant-console globally as `root` user:
+To install adamant-console globally:
 
 ```
 npm install -g adamant-console
 ```
 
-This will install Console to `/usr/lib/node_modules/adamant-console/` directory and create symlink `/usr/bin/@adm` to `index.js`.
+If NodeJS installed with nvm, you can run this command as non-sudo user. It will install Console to `~/.nvm/versions/node/$(node -v)/lib/node_modules/adamant-console/` and create symlink at `~/.nvm/versions/node/$(node -v)/bin/@adm`.
 
-If you use nvm, this command will install Console to `~/.nvm/versions/node/$(node -v)/lib/node_modules/adamant-console/` and create symlink at `~/.nvm/versions/node/$(node -v)/lib/bin/@adm`.
+If NodeJS installed with a general package manager, you probably have to run this command with sudo permissions. This will install Console to `/usr/lib/node_modules/adamant-console/` directory and create symlink `/usr/bin/@adm` to `/usr/lib/node_modules/adamant-console/bin/adamant.js`.
 
 ### Update using npm
 
@@ -45,23 +45,26 @@ npm update -g adamant-console
 
 ## Build Adamant-console from source
 
-If you want to build it from source, clone the repository and install dependencies.
+If you want to build it from source, clone the repository and install dependencies. You can do it as a non-sudo user.
 
 ```
 git clone https://github.com/Adamant-im/adamant-console/ #fetching code from github
 cd adamant-console
 npm install #installing dependencies
-chmod a+x index.js #making executable
-ln -s ~/adamant-console/index.js /usr/bin/adm #create symlink. make sure you set correct path to index.js
+npm link #creates a symlink `/usr/bin/@adm` to `./bin/adamant.js`. Sudo permissions needed.
 ```
 
-Then you can use Adamant-console as `adm`, alternatively you can run it without making executable:
+Then you can use Adamant-console as `adm`. Alternatively you can run commands without making executable:
 
 ```
-node index.js
+node ./bin/adamant.js client version
 ```
 
-You can also run `npm link` in the adamant-console directory to use `adm` CLI.
+Or run Console in interactive mode:
+
+```
+node ./bin/adamant.js
+```
 
 ## Configuration of Adamant-console
 
@@ -69,14 +72,24 @@ Config is in JSON format.
 
 Adamant-console searches for custom config file in these locations (order priority): `~/.adm/config.json`, `./config.json`. If no config is found, `config.default.json` taken. Console merges data in custom config with `config.default.json`, so you don't need to define already defined values, if you don't want to override them.
 
-Here is an example how to make custom config. Copy `config.default.json` to `~/.adm` and edit this file:
+Here is an example how to make custom config. Copy `config.default.json` to `~/.adm` and edit this file.
+
+If NodeJS installed with nvm:
 
 ``` bash
-# If you Adamant-console path is /usr/lib/node_modules/adamant-console/
-mkdir ~/.adm && cp /usr/lib/node_modules/adamant-console/config.default.json ~/.adm/config.json && nano ~/.adm/config.json
-
-# If you Adamant-console path is ~/.nvm/versions/node/$(node -v)/lib/node_modules/adamant-console/
 mkdir ~/.adm && cp ~/.nvm/versions/node/$(node -v)/lib/node_modules/adamant-console/config.default.json ~/.adm/config.json && nano ~/.adm/config.json
+```
+
+If NodeJS installed with a general package manager:
+
+``` bash
+mkdir ~/.adm && cp /usr/lib/node_modules/adamant-console/config.default.json ~/.adm/config.json && nano ~/.adm/config.json
+```
+
+If you've built Console from source:
+
+```
+mkdir ~/.adm && cp ~/adamant-console/config.default.json ~/.adm/config.json && nano ~/.adm/config.json
 ```
 
 Config file name (config.json) can be overwritten using `ADM_CONFIG_FILENAME` environment variable. Default config file name location (~/.adm) can be overwritten using `ADM_CONFIG_PATH` environment variable. Here is bash command example:
@@ -89,7 +102,7 @@ ADM_CONFIG_PATH="/home/adamant/console" adm get address U15531909278942872097
 
 By default, `network` parameter set to `testnet`. If you want to work with mainnet, set the value to `mainnet`.
 
-Adamant-console connects to ADAMANT nodes on your choice, it can be any node, locally installed on your machine, or from other side of the Earth. As Console doesn’t transfer passphrases to nodes, it is safe to connect to any node. Important thing, node you connect should have [API enabled](https://medium.com/adamant-im/how-to-run-your-adamant-node-on-ubuntu-990e391e8fcc#fe7e).
+Adamant-console connects to ADAMANT nodes on your choice, it can be any node, locally installed on your machine, or from other side of the Earth. As Console doesn’t transfer passphrases to nodes, it is safe to connect to any node. Node you connect should have [API enabled](https://medium.com/adamant-im/how-to-run-your-adamant-node-on-ubuntu-990e391e8fcc#fe7e).
 
 So, you do not need ADAMANT node installed, while you still can do that to [support decentralization](https://github.com/Adamant-im/adamant/wiki/Best-Practices).
 
@@ -97,7 +110,7 @@ If you prefer to use [[JSON RPC]], you may set port for communication using `rpc
 
 ### Setting a passPhrase
 
-You can choose ADAMANT account (wallet) to interact with (i. e., to send tokens from) by setting `passPhrase` parameter in config, or specify `--passPhrase` command parameter. See [[Running commands in Adamant-console]].
+You can choose default ADAMANT account (wallet) to interact with (i. e., to send tokens from) by setting `passPhrase` parameter in config, or specify `--passPhrase` command parameter. See [[Running commands in Adamant-console]].
 
 ## Test Adamant-console installation
 
@@ -112,7 +125,7 @@ Expected:
 ```
 {
   "success": true,
-  "version": "1.5.0"
+  "version": "2.0.0"
 }
 ```
 
