@@ -25,7 +25,7 @@ For update, check currently installed adamant-console:
 npm list -g adamant-console | grep adamant
 ```
 
-or using Console:
+Or using Console:
 
 ```
 adm client version
