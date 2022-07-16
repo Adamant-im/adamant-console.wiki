@@ -1,4 +1,4 @@
-There are two ways of interacting with ADAMANT blockchain. You can use command-line interface (CLI) or JSON-RPC on your choice. This page describes JSON RPC commands. It can be useful to look at [alternative CLI commands](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands/) also.
+There are 3 ways of interacting with ADAMANT blockchain. You can use command-line interface (CLI), JSON-RPC, or as a JS library. This page describes JSON RPC commands.
 
 To run commands with JSON-RPC, daemon should be started, and [Adamant-console should be installed and configured](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration).
 
