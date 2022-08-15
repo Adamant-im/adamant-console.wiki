@@ -17,6 +17,8 @@ If NodeJS installed with nvm, you can run this command as non-sudo user. It will
 
 If NodeJS installed with a general package manager, you probably have to run this command with sudo permissions. This will install Console to `/usr/lib/node_modules/adamant-console/` directory and create symlink `/usr/bin/@adm` to `/usr/lib/node_modules/adamant-console/bin/adamant.js`.
 
+If NodeJS installed with Homebrew (macOS), it will install Console to `/opt/homebrew/lib/node_modules/adamant-console/` and create symlink at `/opt/homebrew/bin/@adm`.
+
 ### Update using npm
 
 For update, check currently installed adamant-console:
@@ -72,7 +74,7 @@ Config is in JSON format.
 
 Adamant-console searches for custom config file in these locations (order priority): `~/.adm/config.json`, `./config.json`. If no config is found, `config.default.json` taken. Console merges data in custom config with `config.default.json`, so you don't need to define already defined values, if you don't want to override them.
 
-Here is an example how to make custom config. Copy `config.default.json` to `~/.adm` and edit this file.
+Here is an example how to make custom config. Copy `config.default.json` to `~/.adm` and edit this file (or edit `config.default.json` directly).
 
 If NodeJS installed with nvm:
 
@@ -90,6 +92,12 @@ If you've built Console from source:
 
 ```
 mkdir ~/.adm && cp ~/adamant-console/config.default.json ~/.adm/config.json && nano ~/.adm/config.json
+```
+
+If NodeJS installed with Homebrew (macOS):
+
+``` bash
+nano /opt/homebrew/lib/node_modules/adamant-console/config.default.json
 ```
 
 Config file name (config.json) can be overwritten using `ADM_CONFIG_FILENAME` environment variable. Default config file name location (~/.adm) can be overwritten using `ADM_CONFIG_PATH` environment variable. Here is bash command example:
