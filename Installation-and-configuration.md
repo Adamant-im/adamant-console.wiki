@@ -10,7 +10,7 @@
 To install adamant-console globally:
 
 ```
-sudo npm install -g adamant-console
+npm install -g adamant-console
 ```
 
 If NodeJS installed with nvm, you can run this command as non-sudo user. It will install Console to `~/.nvm/versions/node/$(node -v)/lib/node_modules/adamant-console/` and create symlink at `~/.nvm/versions/node/$(node -v)/bin/@adm`.
