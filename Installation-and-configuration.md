@@ -2,8 +2,16 @@
 
 ## Requirements
 
-- Ubuntu 18+ (didn't test other)
-- NodeJS 14+
+- Ubuntu 18+ (didn't test others)
+- NodeJS 16+
+
+## Console—ADAMANT Node architecture
+
+Install ADAMANT Console on the same machine where you make requests from. It’s not required to install an ADAMANT blockchain node, as you can request a public node, for example, lake.adamant.im.
+
+All these three architectures are correct:
+
+[[images/architecture.png]]
 
 ## Install globally using npm
 

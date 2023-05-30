@@ -91,7 +91,7 @@ Gets list of blocks in ADAMANT chain
 
 Parameters:
 
-- `...queries` - parameters for getting request in the format `limit=1`. See (Transactions Query Language)[https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language]
+- `...queries` - parameters for getting request in the format `limit=1`. See [Transactions Query Language](https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language)
 
 Example:
 
@@ -151,7 +151,7 @@ Gets information about the transactions.
 
 Parameters:
 
-- `...queries` - parameters for getting request in the format `limit=1`. See (Transactions Query Language)[https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language]
+- `...queries` - parameters for getting request in the format `limit=1`. See [Transactions Query Language](https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language)
 
 Example:
 
