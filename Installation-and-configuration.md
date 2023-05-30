@@ -13,6 +13,8 @@ All these three architectures are correct:
 
 [[images/architecture.png]]
 
+Still, you can install ADAMANT Console on another machine, if you run the Console in [[JSON RPC mode]] and set up a correspondent webserver configuration to forward requests.
+
 ## Install globally using npm
 
 To install adamant-console globally:
