@@ -26,26 +26,26 @@ Table of contents:
   - [rich or signal](#rich-or-signal)
   - [tokens](#tokens)
 
-# Mastering Adamant-console commands
+## Mastering Adamant-console commands
 
 These commands refer to *CLI* way of interaction. You can use an alternative way, [[JSON RPC]].
 
 To understand how commands work in general, see [Running commands in Adamant-console](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console).
 
-# Account
+## Account
 
 Interacting with ADAMANT accounts.
 
-## new
+### new
 
-### Description
+#### Description
 
 Command can be executed as `account new`, it doesn't require any options.
 It creates new ADAMANT account and provide account data in [[JSON format|JSON-Answer-formats#new]].
 
 Account is created locally, and passPhrase/ privateKey created locally. It is safe.
 
-### Command Format
+#### Command Format
 
 ```
 account new
@@ -53,7 +53,7 @@ account new
 
 No options or parameters are available.
 
-### Example
+#### Example
 
 ```
 adm account new
@@ -61,7 +61,7 @@ adm account new
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "account": {
@@ -73,23 +73,23 @@ Answer example:
 }
 ```
 
-# Client
+## Client
 
 Client (ADAMANT-console) related commands.
 
-## version
+### version
 
-### Description
+#### Description
 
 To get current client version, you can use `client version` command. Return data is in [[JSON format|JSON-Answer-formats#version-1]].
 
-### Command Format
+#### Command Format
 
 ```
 client version
 ```
 
-### Example
+#### Example
 
 ```
 adm client version
@@ -97,25 +97,25 @@ adm client version
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "version": "1.4.0"
 }
 ```
 
-# Delegate
+## Delegate
 
 Delegates related commands.
 
-## new
+### new
 
-### Description
+#### Description
 
 To register user account as delegate, you can use `delegate new` command.
 It registers new ADAMANT delegate, if user has enough tokens (the registration fee) on account. Return data is in [[JSON format|JSON-Answer-formats#new-1]].
 
-### Command Format
+#### Command Format
 
 ```
 delegate new <name>
@@ -125,7 +125,7 @@ Name is delegate name you want to register with. It must be unique in ADAMANT bl
 
 Current fee for registering as delegate is 3000 ADM.
 
-### Example
+#### Example
 
 ```
 adm delegate new "tkf"
@@ -133,7 +133,7 @@ adm delegate new "tkf"
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37489091,
@@ -158,15 +158,15 @@ Answer example:
 }
 ```
 
-# Vote
+## Vote
 
-## for
+### for
 
-### Description
+#### Description
 
 To vote for delegate in ADAMANT blockchain, you can use `vote for` command.
 
-### Command Format
+#### Command Format
 
 Vote (or remove vote) for delegates:
 
@@ -182,7 +182,7 @@ Note: It would be more efficient to pass publicKey, otherwise the api will make 
 
 Current fee for voting is .., it does not depend on parameters (delegates) count, and paid for running one command. Removing votes should be paid as well.
 
-### Examples
+#### Examples
 
 Vote for delegates:
 
@@ -196,17 +196,17 @@ Remove votes from delegates:
 vote for -- -d2885bc8d4aa68f0f4c919077c1edcb9c9020a715f20cb6db7578cd6f68055bb -lynx
 ```
 
-# Get
+## Get
 
 Get command provides easy ability to fetch data from the network, they has following subcommands, that target the type of content to receive:
 
-## address
+### address
 
-### Description
+#### Description
 
 This command returns information about ADAMANT network address (account), information returned consists of balance and publicKey. Return data is in [[JSON format|JSON-Answer-formats#address]].
 
-### Command Format
+#### Command Format
 
 ```
 get address <address>
@@ -216,7 +216,7 @@ Address must be registered in network, it means it should have at least one inco
 
 Public key will be `null` if address has no outcome transactions, such accounts are not [initialized](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd). It is impossible to send messages to uninitialized accounts.
 
-### Example
+#### Example
 
 ```
 adm get address U15531909278942872097
@@ -224,7 +224,7 @@ adm get address U15531909278942872097
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37656647,
@@ -242,13 +242,13 @@ Answer example:
 }
 ```
 
-## blocks
+### blocks
 
-### Description
+#### Description
 
 Returns array of blocks in ADAMANT chain from newest to oldest. Each block contains information about forger (`generatorId`), timestamp, signatures, and other fields. See [[JSON format|JSON-Answer-formats#block]] description.
 
-### Command Format
+#### Command Format
 
 ```
 get blocks <query>
@@ -256,7 +256,7 @@ get blocks <query>
 
 Query must be set of conditions and operators to choose transactions you need. They must follow [[rules|Transactions Query Language]].
 
-### Example
+#### Example
 
 ```
 adm get blocks limit=3,offset=10
@@ -264,7 +264,7 @@ adm get blocks limit=3,offset=10
 
 Answer example:
 
-```
+```js
 {
   "success": true,
   "nodeTimestamp": 140489254,
@@ -327,13 +327,13 @@ Answer example:
 }
 ```
 
-## block
+### block
 
-### Description
+#### Description
 
 Returns block information, which contains information about forger (`generatorId`), timestamp, signatures, and other fields. See [[JSON format|JSON-Answer-formats#block]] description.
 
-### Command Format
+#### Command Format
 
 ```
 get block <block Id>
@@ -341,7 +341,7 @@ get block <block Id>
 
 `Block id` is block number in ADAMANT network.
 
-### Example
+#### Example
 
 ```
 adm get block 7917597195203393333
@@ -349,7 +349,7 @@ adm get block 7917597195203393333
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37657689,
@@ -374,13 +374,13 @@ Answer example:
 }
 ```
 
-## delegate
+### delegate
 
-### Description
+#### Description
 
 Returns information about delegate and it's productivity. Return data is in [[JSON format|JSON-Answer-formats#delegate]].
 
-### Command Format
+#### Command Format
 
 ```
 get delegate <delegate name>
@@ -388,7 +388,7 @@ get delegate <delegate name>
 
 Where `delegate name` is registered delegate name in ADAMANT network.
 
-### Example
+#### Example
 
 ```
 adm get delegate bash
@@ -396,7 +396,7 @@ adm get delegate bash
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37657752,
@@ -416,15 +416,15 @@ Answer example:
 }
 ```
 
-## message
+### message
 
-### Description
+#### Description
 
 Returns information about message and the message itself decoded. Return data is in [[JSON format|JSON-Answer-formats#transaction]]. Works the same way as [get transaction](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands#transaction), but returns `asset` decoded.
 
 `asset` can be [Basic Encrypted Message](https://aips.adamant.im/AIPS/aip-4), or may include [Rich Text Asset](https://aips.adamant.im/AIPS/aip-5).
 
-### Command Format
+#### Command Format
 
 ```
 get message <transaction id>
@@ -434,7 +434,7 @@ Where `transaction id` is unique number, identifying transaction in ADAMANT netw
 
 To decode a message, provide `passPhrase`. You can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with). If wrong passPhrase used to decrypt a message, an error will occur.
 
-### Example
+#### Example
 
 ```
 adm get message 8478242028679662520
@@ -442,7 +442,7 @@ adm get message 8478242028679662520
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 56149592,
@@ -471,13 +471,13 @@ Answer example:
 }
 ```
 
-## transaction
+### transaction
 
-### Description
+#### Description
 
 Provides information about specific transaction. Return data is in [[JSON format|JSON-Answer-formats#transaction]].
 
-### Command Format
+#### Command Format
 
 ```
 get transaction <transaction id>
@@ -485,7 +485,7 @@ get transaction <transaction id>
 
 Where `transaction id` is unique number, identifying transaction in ADAMANT network.
 
-### Example
+#### Example
 
 ```
 adm get transaction 12810335978558620573
@@ -493,7 +493,7 @@ adm get transaction 12810335978558620573
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37658456,
@@ -517,13 +517,13 @@ Answer example:
 }
 ```
 
-## transactions
+### transactions
 
-### Description
+#### Description
 
 Gives you ability to perform [[complex queries|Transactions Query Language]] to transactions store. Returns transaction array in [[JSON format|JSON-Answer-formats#transactions]].
 
-### Command Format
+#### Command Format
 
 ```
 get transactions <query>
@@ -531,7 +531,7 @@ get transactions <query>
 
 Query must be set of conditions and operators to choose transactions you need. They must follow [[rules|Transactions Query Language]].
 
-### Example
+#### Example
 
 ```
 get transactions "inId=U3496974446819433410,and:type=0"
@@ -539,7 +539,7 @@ get transactions "inId=U3496974446819433410,and:type=0"
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37658691,
@@ -566,17 +566,17 @@ Answer example:
 }
 ```
 
-# Node
+## Node
 
 Commands to get Height and Version info from connected to Adamant-console node.
 
-## height
+### height
 
-### Description
+#### Description
 
 Returns current node height. Data returned in [[JSON format|JSON-Answer-formats#height]].
 
-### Command Format
+#### Command Format
 
 ```
 node height
@@ -590,7 +590,7 @@ node height
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 39727487,
@@ -618,7 +618,7 @@ node version
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 39727482,
@@ -628,13 +628,13 @@ Answer example:
 }
 ```
 
-# RPC
+## RPC
 
 [[JSON RPC]] is an alternative way to interact with ADAMANT blockchain. To use JSON-RPC, you need to start RPC daemon on Adamant-console.
 
-## server
+### server
 
-### Description
+#### Description
 
 To run [[JSON RPC]] server, you can user `rpc server` command. It starts JSON-RPC server on port defined in [configuration file](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration#setting-network-and-nodes).
 
@@ -642,13 +642,13 @@ When you start RPC server, machine will turn into listening mode and bash will b
 
 To stop RPC server, press `Ctrl + C`.
 
-### Command Format
+#### Command Format
 
 ```
 rpc server
 ```
 
-### Example
+#### Example
 
 ```
 adm rpc server
@@ -660,15 +660,15 @@ Answer example:
 JSON-RPC server listening on port 5080
 ```
 
-# Send
+## Send
 
-## message
+### message
 
-### Description
+#### Description
 
 To send message from account, you can use `send message` command.
 
-### Command Format
+#### Command Format
 
 ```
 send message <address> <text> [amount]
@@ -682,7 +682,7 @@ To set sender account, you can do it [in two ways](https://github.com/Adamant-im
 
 `amount` is optional parameter, which allows to [send tokens](#tokens) with a `text` comment. `amount` can be written in two ways. If you add *ADM* to amount, it will transfer amount of ADM tokens (simple to understand). If you omit it, integer amount of 1/10^8 tokens will be transferred (1 ADM = 100000000).
 
-### Example
+#### Example
 
 ```
 adm send message U15531909278942872097 " 🅼🅰🅺🅴 🅰 🆂🅼🅸🅻🅴, 🆈🅾🆄'🆁🅴 🅾🅽 🅲🅰🅽🅳🅸🅳 🅲🅰🅼🅴🆁🅰! " --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
@@ -690,7 +690,7 @@ adm send message U15531909278942872097 " 🅼🅰🅺🅴 🅰 🆂🅼🅸🅻�
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37486967,
@@ -722,9 +722,9 @@ adm send message U16189664252187503076 "Any comment here" 1.2ADM
 adm send message U16189664252187503076 "Any comment here" 120000000
 ```
 
-## rich or signal
+### rich or signal
 
-### Description
+#### Description
 
 Additionally to [send message](#message-1), Console offers to send [rich and signal messages](https://github.com/Adamant-im/adamant/wiki/Message-Types).
 
@@ -732,7 +732,7 @@ To send rich message, use `send rich` command.
 
 To send signal message, use `send signal` command.
 
-### Command Format
+#### Command Format
 
 ```
 send rich <address> <json>
@@ -744,7 +744,7 @@ send signal <address> <json>
 
 It works like [send message](#message-1), but instead of `text` you should pass `json` string, describing rich message. JSON will be encrypted before broadcasting transaction.
 
-### Example
+#### Example
 
 ```
 adm send rich U16189664252187503076 "{ 'type': 'eth_transaction', 'text_fallback': 'Ether transactions are not supported by application yet', 'amount': '0.002', 'comments': 'I like to send it, send it', 'hash': '0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb'}"
@@ -752,7 +752,7 @@ adm send rich U16189664252187503076 "{ 'type': 'eth_transaction', 'text_fallback
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 70840622,
@@ -760,15 +760,15 @@ Answer example:
 }
 ```
 
-## tokens
+### tokens
 
-### Description
+#### Description
 
 To send tokens from account, you can use `send tokens` command.
 
 Note: to send tokens with comment, use [send message](#message-1) instead.
 
-### Command Format
+#### Command Format
 
 ```
 send tokens <address> <amount>
@@ -780,7 +780,7 @@ To set sender account, you can do it [in two ways](https://github.com/Adamant-im
 
 `amount` can be written in two ways. If you add *ADM* to amount, it will transfer amount of ADM tokens (simple to understand). If you omit it, integer amount of 1/10^8 tokens will be transferred (1 ADM = 100000000).
 
-### Example
+#### Example
 
 ```
 adm send tokens U15531909278942872097 1ADM --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
@@ -788,7 +788,7 @@ adm send tokens U15531909278942872097 1ADM --passPhrase "shift credit run sea or
 
 Answer example:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37486967,
