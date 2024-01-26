@@ -4,7 +4,7 @@ Answer consists of required field `success` that states the result of operation,
 
 If there is an error, explanation will be available in `error` field:
 
-```
+```js
 {
     "success": false,
     "nodeTimestamp": 37489382,
@@ -12,49 +12,49 @@ If there is an error, explanation will be available in `error` field:
 }
 ```
 
-# Account commands
+## Account commands
 
-## new
+### new
 
 Result of [[account new|Available-Commands#new]] command.
 
-It returns `account` field with address/publicKey/privateKey/passPhrase parameters. Account is created locally, and passPhrase/ privateKey created locally. It is safe.
+It returns `account` field with address/publicKey/privateKey/passphrase parameters. Account is created locally, and passphrase/ privateKey created locally. It is safe.
 
-**Important:** Do not share `passPhrase` and `privateKey` with anyone. Also, you are responsible for saving and backup of this data. Is is *necessary* to have them to access account.
+**Important:** Do not share `passphrase` and `privateKey` with anyone. Also, you are responsible for saving and backup of this data. Is is *necessary* to have them to access account.
 
-```
+```js
 {
     "success": true,
     "account": {
         "address": "U17503614588421099901",
-        "passPhrase": "shift credit run sea order flower tribe invest march govern blanket absorb",
+        "passphrase": "shift credit run sea order flower tribe invest march govern blanket absorb",
         "publicKey": "d4934ceb46d7325c29df3723d3d7191387d417f43ecd3d235e7cda002161e98b",
         "privateKey": "414006a9af3cc4d97c3cb329c0abaabc70a6c234f6c1145b92f924987d2dbd17d4934ceb46d7325c29df3723d3d7191387d417f43ecd3d235e7cda002161e98b"
     }
 }
 ```
 
-# Client
+## Client
 
-## version
+### version
 
 Result of [[client version|Available-Commands#version]] command.
 It returns `version` field with current client version.
 
-```
+```js
 {
     "success": true,
     "version": "1.4.0"
 }
 ```
 
-# Get commands
+## Get commands
 
-## address
+### address
 
 Result of [[get address|Available-Commands#address]] command.
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37656647,
@@ -72,11 +72,11 @@ Result of [[get address|Available-Commands#address]] command.
 }
 ```
 
-## block
+### block
 
 Result of [[get block|Available-Commands#block]] command.
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37657689,
@@ -101,11 +101,11 @@ Result of [[get block|Available-Commands#block]] command.
 }
 ```
 
-## delegate
+### delegate
 
 Result of [[get delegate|Available-Commands#delegate-1]] command.
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37657752,
@@ -125,11 +125,11 @@ Result of [[get delegate|Available-Commands#delegate-1]] command.
 }
 ```
 
-## transaction
+### transaction
 
 Result of [[get transaction|Available-Commands#transaction]] command.
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37658456,
@@ -153,11 +153,11 @@ Result of [[get transaction|Available-Commands#transaction]] command.
 }
 ```
 
-## transactions
+### transactions
 
 Result of [[get transactions|Available-Commands#transaction]] command.
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37658691,
@@ -184,15 +184,15 @@ Result of [[get transactions|Available-Commands#transaction]] command.
 }
 ```
 
-# Node commands
+## Node commands
 
-## height
+### height
 
 Result of [[node height|Available-Commands#height]] command.
 
 It returns `height` field with current node height value:
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 39727487,
@@ -200,13 +200,13 @@ It returns `height` field with current node height value:
 }
 ```
 
-## version
+### version
 
 Result of [[node version|Available-Commands#version-1]] command.
 
 It returns `version` field with current node version value, and `commit` field with hash of current build GitHub commit. Commit data can be retrieved from GitHub via link github.com/Adamant-im/adamant/commit/[COMMIT_HASH].
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 39727482,
@@ -216,15 +216,15 @@ It returns `version` field with current node version value, and `commit` field w
 }
 ```
 
-# Send commands
+## Send commands
 
-## tokens
+### tokens
 
 Result of [[send tokens|Available-Commands#tokens]] command.
 
 Then, with `transactionId` you can get transaction's details.
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37486967,
@@ -232,15 +232,15 @@ Then, with `transactionId` you can get transaction's details.
 }
 ```
 
-# Delegate commands
+## Delegate commands
 
-## new
+### new
 
 Result of [[delegate new|Available-Commands#new-1]] command.
 
 It returns [Transaction format](#transaction) object. Delegate's data is available in `asset` field.
 
-```
+```js
 {
     "success": true,
     "nodeTimestamp": 37489091,
