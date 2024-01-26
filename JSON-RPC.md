@@ -6,7 +6,7 @@ To run commands with JSON-RPC, daemon should be started, and [Adamant-console sh
 
 To start JSON-RPC daemon you need to run Adamant-console with [[RPC server|Available-Commands#server]] command.
 
-It is **highly recommended** to run RPC server locally, as commands and results will contain sensitive data like passPhrase.
+It is **highly recommended** to run RPC server locally, as commands and results will contain sensitive data like passphrase.
 
 ## Curl examples explained
 
@@ -64,7 +64,7 @@ none
 ##### Returns
 
 - `address` — generated wallet's address
-- `passPhrase` — generated wallet's passphrase
+- `passphrase` — generated wallet's passphrase
 - `publicKey` — generated wallet's publicKey
 - `privateKey` — generated wallet's privateKey
 
@@ -80,7 +80,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accountNew","params":[],"id":64}
   "id": 64,
   "result": {
     "address": "U9258211749743252159",
-    "passPhrase": "inherit subject velvet trick air naive tobacco slide voyage urge absurd wheat",
+    "passphrase": "inherit subject velvet trick air naive tobacco slide voyage urge absurd wheat",
     "publicKey": "e980d3f88768c143ac78469c64cdea5637e2da7578a46e12d8aba64dbe3da4c5",
     "privateKey": "d4f8f839513bb20801c132e7993245bc67a564c28b300181bd3abc196cb827c6e980d3f88768c143ac78469c64cdea5637e2da7578a46e12d8aba64dbe3da4c5"
   }
@@ -368,12 +368,12 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getDelegate","params":["lake"],"
 
 #### getMessage
 
-Returns information about specific message and decoded it if passPhrase provided. Returns error if message can't be decoded, or if transaction is not of [chat type 8](https://aips.adamant.im/AIPS/aip-10#transaction-types).
+Returns information about specific message and decoded it if passphrase provided. Returns error if message can't be decoded, or if transaction is not of [chat type 8](https://aips.adamant.im/AIPS/aip-10#transaction-types).
 
 ##### Parameters
 
 - `txId`: transaction id
-- `passPhrase` (optional): passphrase of account able to decrypt. If not set, passPhrase form config file is used
+- `passphrase` (optional): passphrase of account able to decrypt. If not set, passphrase form config file is used
 
 ##### Returns
 
@@ -745,7 +745,7 @@ Send tokens to specific ADAMANT address.
 
 - `address`: ADAMANT address to send tokens to
 - `amount`: amount to send. It is integer amount of 1/10^8 ADM tokens (1 ADM = 100000000)
-- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
+- `passphrase` (optional): passphrase of account to send from. If not set, passphrase from config file is used
 
 ##### Returns
 
@@ -776,7 +776,7 @@ Send message to specific ADAMANT address.
 - `address`: ADAMANT address to send tokens to
 - `message`: text message to send. Text will be encrypted as specified in [AIP-4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4). Node accepts maximum encrypted text length of 20480 hex symbols, so approximate maximum unencrypted text length is about 13000 UTF-8 symbols. Transaction fee depends on text length, and approximately 0.001 ADM per 255 unencrypted symbols.
 - `amountString`: amount to send. It is string amount of 1/10^8 ADM tokens (1 ADM = 100000000)
-- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
+- `passphrase` (optional): passphrase of account to send from. If not set, passphrase from config file is used
 
 ##### Returns
 
@@ -806,7 +806,7 @@ Additionally to send message, Console offers to send [rich messages](https://git
 
 - `address`: ADAMANT address to send tokens to
 - `json`: An object describing rich message. JSON will be encrypted before broadcasting transaction.
-- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
+- `passphrase` (optional): passphrase of account to send from. If not set, passphrase from config file is used
 
 ##### Returns
 
@@ -836,7 +836,7 @@ Additionally to send message, Console offers to send [signal messages](https://g
 
 - `address`: ADAMANT address to send tokens to
 - `json`: An object describing signal message. JSON will be encrypted before broadcasting transaction.
-- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
+- `passphrase` (optional): passphrase of account to send from. If not set, passphrase form config file is used
 
 ##### Returns
 
@@ -865,7 +865,7 @@ Vote for delegate in ADAMANT blockchain.
 ##### Parameters
 
 - `votes`: Array of delegates' public keys or ADM addresses or delegate names. For upvote, add leading + to delegate's id. For downvote, add leading - to delegate's id.
-- `passPhrase` (optional): passphrase of account to send from. If not set, passPhrase form config file is used
+- `passphrase` (optional): passphrase of account to send from. If not set, passphrase form config file is used
 
 ##### Returns
 
