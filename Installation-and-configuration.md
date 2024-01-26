@@ -82,35 +82,35 @@ node ./bin/adamant.js
 
 Config is in JSON format.
 
-Adamant-console searches for custom config file in these locations (order priority): `~/.adm/config.json`, `./config.json`. If no config is found, `config.default.json` taken. Console merges data in custom config with `config.default.json`, so you don't need to define already defined values, if you don't want to override them.
+Adamant-console searches for custom config file in these locations (order priority): `~/.adm/config.jsonc`, `./config.jsonc`. If no config is found, `config.default.jsonc` taken. Console merges data in custom config with `config.default.jsonc`, so you don't need to define already defined values, if you don't want to override them.
 
 Here is an example how to make custom config. Copy `config.default.json` to `~/.adm` and edit this file (or edit `config.default.json` directly).
 
 If NodeJS installed with nvm:
 
 ``` bash
-mkdir ~/.adm && cp ~/.nvm/versions/node/$(node -v)/lib/node_modules/adamant-console/config.default.json ~/.adm/config.json && nano ~/.adm/config.json
+mkdir ~/.adm && cp ~/.nvm/versions/node/$(node -v)/lib/node_modules/adamant-console/config.default.jsonc ~/.adm/config.jsonc && nano ~/.adm/config.jsonc
 ```
 
 If NodeJS installed with a general package manager:
 
 ``` bash
-mkdir ~/.adm && cp /usr/lib/node_modules/adamant-console/config.default.json ~/.adm/config.json && nano ~/.adm/config.json
+mkdir ~/.adm && cp /usr/lib/node_modules/adamant-console/config.default.jsonc ~/.adm/config.jsonc && nano ~/.adm/config.jsonc
 ```
 
 If you've built Console from source:
 
 ```
-mkdir ~/.adm && cp ~/adamant-console/config.default.json ~/.adm/config.json && nano ~/.adm/config.json
+mkdir ~/.adm && cp ~/adamant-console/config.default.jsonc ~/.adm/config.jsonc && nano ~/.adm/config.jsonc
 ```
 
 If NodeJS installed with Homebrew (macOS):
 
 ``` bash
-nano /opt/homebrew/lib/node_modules/adamant-console/config.default.json
+nano /opt/homebrew/lib/node_modules/adamant-console/config.default.jsonc
 ```
 
-Config file name (config.json) can be overwritten using `ADM_CONFIG_FILENAME` environment variable. Default config file name location (~/.adm) can be overwritten using `ADM_CONFIG_PATH` environment variable. Here is bash command example:
+Config file name (`config.jsonc`) can be overwritten using `ADM_CONFIG_FILENAME` environment variable. Default config file name location (~/.adm) can be overwritten using `ADM_CONFIG_PATH` environment variable. Here is bash command example:
 
 ``` bash
 ADM_CONFIG_PATH="/home/adamant/console" adm get address U15531909278942872097
@@ -126,9 +126,9 @@ So, you do not need ADAMANT node installed, while you still can do that to [supp
 
 If you prefer to use [[JSON RPC]], you may set port for communication using `rpc` / `port` parameter. Default is 5080.
 
-### Setting a passPhrase
+### Setting a passphrase
 
-You can choose default ADAMANT account (wallet) to interact with (i. e., to send tokens from) by setting `passPhrase` parameter in config, or specify `--passPhrase` command parameter. See [[Running commands in Adamant-console]].
+You can choose default ADAMANT account (wallet) to interact with (i. e., to send tokens from) by setting `passphrase` parameter in config, or specify `--passphrase` command parameter. See [[Running commands in Adamant-console]].
 
 ## Test Adamant-console installation
 
@@ -140,7 +140,7 @@ adm client version
 
 Expected:
 
-```
+```js
 {
   "success": true,
   "version": "2.0.0"
@@ -157,7 +157,7 @@ adm get address U15531909278942872097
 
 Expected result:
 
-```
+```js
 {
   "success": true,
   "nodeTimestamp": 37656647,
