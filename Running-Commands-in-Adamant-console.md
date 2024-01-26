@@ -34,7 +34,7 @@ adm send tokens U15531909278942872097 1ADM --passphrase "shift credit run sea or
 
 Sends 1 ADM to U15531909278942872097.
 
-# Running commands in other programs
+## Running commands in other programs
 
 You can run any command from bash, or use any programming languages to interact with Adamant-console, like PHP, Python, NodeJS. Here is an example of creating new ADAMANT account in PHP:
 
