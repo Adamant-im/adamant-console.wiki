@@ -43,7 +43,7 @@ Interacting with ADAMANT accounts.
 Command can be executed as `account new`, it doesn't require any options.
 It creates new ADAMANT account and provide account data in [[JSON format|JSON-Answer-formats#new]].
 
-Account is created locally, and passPhrase/ privateKey created locally. It is safe.
+Account is created locally, and passphrase/ privateKey created locally. It is safe.
 
 #### Command Format
 
@@ -66,7 +66,7 @@ Answer example:
     "success": true,
     "account": {
         "address": "U17503614588421099901",
-        "passPhrase": "shift credit run sea order flower tribe invest march govern blanket absorb",
+        "passphrase": "shift credit run sea order flower tribe invest march govern blanket absorb",
         "publicKey": "d4934ceb46d7325c29df3723d3d7191387d417f43ecd3d235e7cda002161e98b",
         "privateKey": "414006a9af3cc4d97c3cb329c0abaabc70a6c234f6c1145b92f924987d2dbd17d4934ceb46d7325c29df3723d3d7191387d417f43ecd3d235e7cda002161e98b"
     }
@@ -432,7 +432,7 @@ get message <transaction id>
 
 Where `transaction id` is unique number, identifying transaction in ADAMANT network. Transaction should be of [`type 8`](https://aips.adamant.im/AIPS/aip-10#transaction-types).
 
-To decode a message, provide `passPhrase`. You can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with). If wrong passPhrase used to decrypt a message, an error will occur.
+To decode a message, provide `passphrase`. You can do it [in two ways](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-console#choosing-adamant-account-to-interact-with). If wrong passphrase used to decrypt a message, an error will occur.
 
 #### Example
 
@@ -685,7 +685,7 @@ To set sender account, you can do it [in two ways](https://github.com/Adamant-im
 #### Example
 
 ```
-adm send message U15531909278942872097 " 🅼🅰🅺🅴 🅰 🆂🅼🅸🅻🅴, 🆈🅾🆄'🆁🅴 🅾🅽 🅲🅰🅽🅳🅸🅳 🅲🅰🅼🅴🆁🅰! " --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
+adm send message U15531909278942872097 " 🅼🅰🅺🅴 🅰 🆂🅼🅸🅻🅴, 🆈🅾🆄'🆁🅴 🅾🅽 🅲🅰🅽🅳🅸🅳 🅲🅰🅼🅴🆁🅰! " --passphrase "shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
 
 Answer example:
@@ -702,7 +702,7 @@ Then, with `transactionId` you can get transaction's details.
 
 ```
 adm send message U15531909278942872097 "First line
-Second line" --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
+Second line" --passphrase "shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
 
 The command above sends a message:
@@ -783,7 +783,7 @@ To set sender account, you can do it [in two ways](https://github.com/Adamant-im
 #### Example
 
 ```
-adm send tokens U15531909278942872097 1ADM --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
+adm send tokens U15531909278942872097 1ADM --passphrase "shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
 
 Answer example:
