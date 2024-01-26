@@ -2,7 +2,7 @@ To run commands in ADAMANT blockchain, [Adamant-console should be installed and 
 
 There are 3 ways of interacting with ADAMANT blockchain using Adamant-console. You can use *command-line interface (CLI)*, *JSON-RPC*, or as a JS library.
 
-# Adamant-console modes for CLI
+## Adamant-console modes for CLI
 
 Commands can be run in interactive mode, or non-interactively.
 
@@ -20,16 +20,16 @@ If you run Adamant-console with a particular command, it will make an action and
 adm account new #will create new ADAMANT account and return to bash
 ```
 
-# Choosing ADAMANT account to interact with
+## Choosing ADAMANT account to interact with
 
-If command needs an account to run, f. e. `send tokens`, the account can be set in two ways, by editing [config file](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration#setting-a-passphrase), or by placing `--passPhrase` command parameter.
+If command needs an account to run, f. e. `send tokens`, the account can be set in two ways, by editing [config file](https://github.com/Adamant-im/adamant-console/wiki/Installation-and-configuration#setting-a-passphrase), or by placing `--passphrase` command parameter.
 
-Note, that `--passPhrase` command parameter has more priority, than `passPhrase` parameter in config.
+Note, that `--passphrase` command parameter has more priority, than `passphrase` parameter in config.
 
 Example:
 
 ```
-adm send tokens U15531909278942872097 1ADM --passPhrase "shift credit run sea order flower tribe invest march govern blanket absorb"
+adm send tokens U15531909278942872097 1ADM --passphrase "shift credit run sea order flower tribe invest march govern blanket absorb"
 ```
 
 Sends 1 ADM to U15531909278942872097.
@@ -55,17 +55,17 @@ $json_answer=implode('', $json_answer);
 $answer=json_decode($json_answer);
 
 if ($answer->success) {
-    echo "\n\nNew ADAMANT wallet ".$answer->account->address." is created. Its passphrase: ".$answer->account->passPhrase."\n\n";
+    echo "\n\nNew ADAMANT wallet ".$answer->account->address." is created. Its passphrase: ".$answer->account->passphrase."\n\n";
 }
 else {
     echo "\n\nWallet was not created.\n\n";
 }
 ```
 
-# Using JSON-RPC
+## Using JSON-RPC
 
 If you prefer to use *JSON-RPC* instead of CLI, welcome. See [JSON-RPC configuration and usage](https://github.com/Adamant-im/adamant-console/wiki/JSON-RPC).
 
-# Console as a JS library
+## Console as a JS library
 
 You can add Console as a [dependency in a JS project](https://github.com/Adamant-im/adamant-console/wiki/Running-Commands-in-Adamant-library).
