@@ -37,14 +37,14 @@ console.log(res);
 
 ### Delegate
 
-#### createDelegate: (username: String, passPhrase?: String) => Promise<Object>
+#### createDelegate: (username: String, passphrase?: String) => Promise<Object>
 
 Registers user account as delegate
 
 Parameters:
 
 - `username` - Delegate name you want to register with. It must be unique in ADAMANT blockchain. It should not be similar to ADAMANT address. Delegate name can only contain alphanumeric characters and symbols !@$&_.
-- `passPhrase` - (optional, if set in the config) account pass phrase
+- `passphrase` - (optional, if set in the config) account passphrase
 
 Example:
 
@@ -246,7 +246,7 @@ adamantApi.sendTokens(
   .then((res) => console.log(res));
 ```
 
-#### sendMessage: (address: String, message: String, amountString?: String, passPhrase?: String) => Promise<Object>
+#### sendMessage: (address: String, message: String, amountString?: String, passphrase?: String) => Promise<Object>
 
 Encrypts a message, creates Message transaction, signs it, and broadcasts to ADAMANT network.
 
@@ -262,7 +262,7 @@ adamantApi.sendMessage(
   .then((res) => console.log(res));
 ```
 
-#### sendRich: (address: String, json: String, passPhrase?: String) => Promise<Object>
+#### sendRich: (address: String, json: String, passphrase?: String) => Promise<Object>
 
 Encrypts a rich message, creates Message transaction, signs it, and broadcasts to ADAMANT network.
 
