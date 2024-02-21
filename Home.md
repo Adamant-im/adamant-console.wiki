@@ -1,5 +1,5 @@
 Welcome to the Adamant-console Wiki!
-See [general description](https://github.com/Adamant-im/adamant-console/) of this tool.
+See [README](https://github.com/adamant-im/adamant-console#readme) file for general description of this tool.
 
 * [[Installation and configuration]]
 * [[Running commands in Adamant-console]]
