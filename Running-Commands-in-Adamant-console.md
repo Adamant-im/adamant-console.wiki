@@ -38,7 +38,7 @@ Sends 1 ADM to U15531909278942872097.
 
 You can run any command from bash, or use any programming languages to interact with Adamant-console, like PHP, Python, NodeJS. Here is an example of creating new ADAMANT account in PHP:
 
-```
+```php
 <?php
 
 //If Adamant-console installed globally via NPM
