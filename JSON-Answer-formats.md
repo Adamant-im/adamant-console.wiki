@@ -1,14 +1,20 @@
 Here are explanations and examples of Adamant-console answers. All are in JSON format.
 
-Answer consists of required field `success` that states the result of operation, and could be either `true` or `false`. Other fields depends on command used.
-
-If there is an error, explanation will be available in `error` field:
+For successful operations, ADAMANT Console returns a JSON object with the success field set to true. Additional fields depend on the executed command, for example:
 
 ```js
 {
-    "success": false,
-    "nodeTimestamp": 37489382,
-    "error": "Account is already a delegate"
+  "success": true,
+  "version": "1.4.0"
+}
+```
+
+If there's an error, the response includes a success field set to false and an error field with a descriptive message of what went wrong:
+
+```js
+{
+  "success": false,
+  "error": "Account is already a delegate"
 }
 ```
 
