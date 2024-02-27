@@ -1,5 +1,3 @@
-Here are explanations and examples of Adamant-console answers. All are in JSON format.
-
 For successful operations, ADAMANT Console returns a JSON object with the success field set to true. Additional fields depend on the executed command, for example:
 
 ```js
