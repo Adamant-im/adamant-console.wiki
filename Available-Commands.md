@@ -1,3 +1,21 @@
+For successful operations, ADAMANT Console returns a JSON object with the success field set to true. Additional fields depend on the executed command, for example:
+
+```js
+{
+  "success": true,
+  "version": "1.4.0"
+}
+```
+
+If there's an error, the response includes a success field set to false and an error field with a descriptive message of what went wrong:
+
+```js
+{
+  "success": false,
+  "error": "Account is already a delegate"
+}
+```
+
 Table of contents:
 
 - [Account](#account)
