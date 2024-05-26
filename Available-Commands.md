@@ -438,7 +438,7 @@ Answer example:
 
 #### Description
 
-Returns information about message and the message itself decoded. Return data is in [[JSON format|JSON-Answer-formats#transaction]]. Works the same way as [get transaction](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands#transaction), but returns `asset` decoded.
+Returns information about message and the message itself decoded. Return data is in [[JSON format|JSON-Answer-formats#transaction]]. Works the same way as [get transaction](https://github.com/Adamant-im/adamant-console/wiki/Available-Commands#transaction), but additionally returns `transactionDecrypted` field with decoded message when possible.
 
 `asset` can be [Basic Encrypted Message](https://aips.adamant.im/AIPS/aip-4), or may include [Rich Text Asset](https://aips.adamant.im/AIPS/aip-5).
 
@@ -463,30 +463,33 @@ Answer example:
 ```json
 {
   "success": true,
-  "nodeTimestamp": 209441944,
+  "nodeTimestamp": 212365618,
   "transaction": {
-    "id": "5505818610983968576",
-    "height": 36944050,
-    "blockId": "6502897172497859252",
+    "id": "16723092651258984040",
+    "height": 40589982,
+    "blockId": "13954358562032326497",
     "type": 8,
-    "block_timestamp": 194049845,
-    "timestamp": 194049840,
-    "senderPublicKey": "09c93f2667728c62d2279bbb8df34c3856088290167f557c33594dc212da054a",
-    "senderId": "U8084717991279447871",
-    "recipientId": "U12605277787100066317",
-    "recipientPublicKey": "fd9e81465cc53281badadb5a40cb63c9a0d5b48cca2da07da4280982ae75b63e",
-    "amount": 0,
-    "fee": 100000,
-    "signature": "304a4cb7e11651d576e2c4dffb4100bef5385981807f18c3267c863daf60bd277706e6790157beacf5100c77b6798c4725f2f4e070ca78496ff53a4c2e437f02",
+    "block_timestamp": 212365615,
+    "timestamp": 212365610,
+    "senderPublicKey": "1ed651ec1c686c23249dadb2cb656edd5f8e7d35076815d8a81c395c3eed1a85",
+    "senderId": "U3716604363012166999",
+    "recipientId": "U15531909278942872097",
+    "recipientPublicKey": "fb736e72b4df38d973f0f8dfccbece763ab0d9603897dfa8f1167fa50018a8e0",
+    "amount": 1000000,
+    "fee": 50000000,
+    "signature": "7c42ef52a6d81dc210e85577a4b68367faaf0a1d7f24f772fbdf07ece5750d378359b8a64fd78726aa56fb2451ad8883e7a4fa31a72dda25e3bf2140b4d0f60f",
     "signatures": [],
-    "confirmations": 3062796,
+    "confirmations": 1,
     "asset": {
       "chat": {
-        "message": "7189aba904138dd1d53948ed1e5b1d18a11ba1910834",
-        "own_message": "8b717d0a9142e697cafd342c8f79f042c47a9e712e8a61b6",
+        "message": "785b2e406f94aa5e6331df085eb3a3f47f188a85957ab96484",
+        "own_message": "65068b4005663674cbad071489bfb841f69e5bb75f51bd5c",
         "type": 1
       }
     }
+  },
+  "transactionDecrypted": {
+    "message": "Hello-ADM"
   }
 }
 ```
