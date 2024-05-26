@@ -455,7 +455,7 @@ To decode a message, provide `passphrase`. You can do it [in two ways](https://g
 #### Example
 
 ```
-adm get message 5505818610983968576
+adm get message 16723092651258984040
 ```
 
 Answer example:
@@ -463,7 +463,7 @@ Answer example:
 ```json
 {
   "success": true,
-  "nodeTimestamp": 212365618,
+  "nodeTimestamp": 212366917,
   "transaction": {
     "id": "16723092651258984040",
     "height": 40589982,
@@ -479,17 +479,15 @@ Answer example:
     "fee": 50000000,
     "signature": "7c42ef52a6d81dc210e85577a4b68367faaf0a1d7f24f772fbdf07ece5750d378359b8a64fd78726aa56fb2451ad8883e7a4fa31a72dda25e3bf2140b4d0f60f",
     "signatures": [],
-    "confirmations": 1,
+    "confirmations": 260,
     "asset": {
       "chat": {
         "message": "785b2e406f94aa5e6331df085eb3a3f47f188a85957ab96484",
         "own_message": "65068b4005663674cbad071489bfb841f69e5bb75f51bd5c",
         "type": 1
       }
-    }
-  },
-  "transactionDecrypted": {
-    "message": "Hello-ADM"
+    },
+    "decoded": "Hello-ADM"
   }
 }
 ```
