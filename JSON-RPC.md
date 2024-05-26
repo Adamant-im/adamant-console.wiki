@@ -397,33 +397,36 @@ Returns information about specific message and decoded it if passphrase provided
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getMessage","params":["9032456563660766013"],"id":69}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getMessage","params":["16723092651258984040"],"id":69}'
 
 // Result
 {
   "jsonrpc": "2.0",
   "id": 69,
   "result": {
-    "id": "9032456563660766013",
-    "height": 6470038,
-    "blockId": "8498563092326573696",
+    "id": "16723092651258984040",
+    "height": 40589982,
+    "blockId": "13954358562032326497",
     "type": 8,
-    "timestamp": 39557274,
-    "senderPublicKey": "741d3d1f52e609eef981e9ab370ec1e7c3ff70cafad94691937a2bb6d84bbff2",
-    "senderId": "U9203183357885757380",
-    "recipientId": null,
-    "recipientPublicKey": null,
-    "amount": 0,
-    "fee": 100000,
-    "signature": "c8508a7acc9056e485ec40e9ef3805dd113e4f6ac8088e1ee12ac468b2531e987dff50227b73ea725ab46d1a05f0e9615a1525191b174a4e786871df0c77710f",
+    "block_timestamp": 212365615,
+    "timestamp": 212365610,
+    "senderPublicKey": "1ed651ec1c686c23249dadb2cb656edd5f8e7d35076815d8a81c395c3eed1a85",
+    "senderId": "U3716604363012166999",
+    "recipientId": "U15531909278942872097",
+    "recipientPublicKey": "fb736e72b4df38d973f0f8dfccbece763ab0d9603897dfa8f1167fa50018a8e0",
+    "amount": 1000000,
+    "fee": 50000000,
+    "signature": "7c42ef52a6d81dc210e85577a4b68367faaf0a1d7f24f772fbdf07ece5750d378359b8a64fd78726aa56fb2451ad8883e7a4fa31a72dda25e3bf2140b4d0f60f",
     "signatures": [],
-    "confirmations": 886,
+    "confirmations": 260,
     "asset": {
-                     "chat": {
-                         "message": "test\ntest\ntest",
-                         "type": 1
-                      }
-                }
+      "chat": {
+        "message": "785b2e406f94aa5e6331df085eb3a3f47f188a85957ab96484",
+        "own_message": "65068b4005663674cbad071489bfb841f69e5bb75f51bd5c",
+        "type": 1
+      }
+    },
+    "decoded": "Hello-ADM"
   }
 }
 ```
