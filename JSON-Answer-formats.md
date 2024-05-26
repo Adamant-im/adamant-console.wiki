@@ -157,6 +157,42 @@ Result of [[get transaction|Available-Commands#transaction]] command.
 }
 ```
 
+### message
+
+Result of [[get message|Available-Commands#message]] command. It has the same structure as [get transaction](#transaction), but additionally returns `decoded` field inside `transaction` with the decoded message when possible.
+
+```js
+{
+  "success": true,
+  "nodeTimestamp": 212366917,
+  "transaction": {
+    "id": "16723092651258984040",
+    "height": 40589982,
+    "blockId": "13954358562032326497",
+    "type": 8,
+    "block_timestamp": 212365615,
+    "timestamp": 212365610,
+    "senderPublicKey": "1ed651ec1c686c23249dadb2cb656edd5f8e7d35076815d8a81c395c3eed1a85",
+    "senderId": "U3716604363012166999",
+    "recipientId": "U15531909278942872097",
+    "recipientPublicKey": "fb736e72b4df38d973f0f8dfccbece763ab0d9603897dfa8f1167fa50018a8e0",
+    "amount": 1000000,
+    "fee": 50000000,
+    "signature": "7c42ef52a6d81dc210e85577a4b68367faaf0a1d7f24f772fbdf07ece5750d378359b8a64fd78726aa56fb2451ad8883e7a4fa31a72dda25e3bf2140b4d0f60f",
+    "signatures": [],
+    "confirmations": 260,
+    "asset": {
+      "chat": {
+        "message": "785b2e406f94aa5e6331df085eb3a3f47f188a85957ab96484",
+        "own_message": "65068b4005663674cbad071489bfb841f69e5bb75f51bd5c",
+        "type": 1
+      }
+    },
+    "decoded": "Hello-ADM"
+  }
+}
+```
+
 ### transactions
 
 Result of [[get transactions|Available-Commands#transaction]] command.
